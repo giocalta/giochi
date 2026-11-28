@@ -8,87 +8,63 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <style>
-    body {
-      letter-spacing: -0.01em;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    body { letter-spacing: -0.01em; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-amber-50/40 text-slate-800 font-sans min-h-screen flex flex-col">
 
-  <!-- UNICO BLOCCO FISSO IN ALTO (HEADER + BARRA RICERCA) -->
+  <!-- HEADER + BARRA RICERCA -->
   <div class="sticky top-0 z-50 shadow-md">
-
-    <!-- HEADER ARANCIONE -->
     <header class="bg-gradient-to-r from-orange-600 via-orange-600 to-amber-600 text-white border-b border-orange-700/40">
       <div class="max-w-6xl mx-auto px-2.5 py-2 flex justify-between items-center gap-2">
-
-        <!-- LOGO UFFICIALE -->
         <div class="cursor-pointer flex items-center shrink-0 group" onclick="cambiaSezione('home')">
-          <div class="flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-            <img src="logo-bianco.png" alt="GIOCALTA Logo" class="h-8 md:h-12 w-auto object-contain drop-shadow-md" loading="eager" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
-          </div>
+          <img src="logo-bianco.png" alt="GIOCALTA Logo" class="h-8 md:h-12 w-auto object-contain drop-shadow-md transition-transform duration-200 group-hover:scale-105" loading="eager" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
         </div>
 
-        <!-- NAVIGAZIONE ORIZZONTALE -->
         <nav class="flex items-center gap-1 bg-orange-900/30 p-1 rounded-md text-[11px] md:text-xs backdrop-blur-md border border-white/10 shadow-inner flex-wrap justify-end">
-          <button type="button" onclick="cambiaSezione('home')" id="nav-home" title="Home" class="px-2.5 py-1.5 rounded font-bold transition-all bg-white text-orange-600 shadow-sm flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          <button onclick="cambiaSezione('home')" id="nav-home" title="Home" class="px-2.5 py-1.5 rounded font-bold transition-all bg-white text-orange-600 shadow-sm flex items-center gap-1.5">
             <span class="hidden sm:inline">Home</span>
           </button>
-          <button type="button" onclick="apriCatalogoPuro()" id="nav-catalogo" title="Catalogo" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+          <button onclick="apriCatalogoPuro()" id="nav-catalogo" title="Catalogo" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <span class="hidden sm:inline">Catalogo</span>
           </button>
-          <button type="button" onclick="cambiaSezione('galleria')" id="nav-galleria" title="Galleria" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          <button onclick="cambiaSezione('galleria')" id="nav-galleria" title="Galleria" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <span class="hidden sm:inline">Galleria</span>
           </button>
-          <button type="button" onclick="cambiaSezione('preferiti')" id="nav-preferiti" title="Preferiti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 relative">
-            <svg class="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <button onclick="cambiaSezione('preferiti')" id="nav-preferiti" title="Preferiti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 relative">
             <span class="hidden sm:inline">Preferiti</span>
             <span id="prefCounterBadge" class="bg-rose-500 text-white text-[9px] px-1 py-0.1 rounded-full font-black hidden shadow">0</span>
           </button>
-          <button type="button" onclick="gestisciClickAreaSoci()" id="nav-registrazione" title="Area Soci" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+          <button onclick="gestisciClickAreaSoci()" id="nav-registrazione" title="Area Soci" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <span class="hidden sm:inline" id="navAreaSociText">Area Soci</span>
           </button>
-          <button type="button" onclick="cambiaSezione('info')" id="nav-info" title="Info" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <button onclick="cambiaSezione('info')" id="nav-info" title="Info" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <span class="hidden sm:inline">Info</span>
           </button>
-          <button type="button" onclick="cambiaSezione('contatti')" id="nav-contatti" title="Contatti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          <button onclick="cambiaSezione('contatti')" id="nav-contatti" title="Contatti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <span class="hidden sm:inline">Contatti</span>
           </button>
-          <button type="button" onclick="cambiaSezione('staff')" id="nav-staff" title="Staff" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          <button onclick="cambiaSezione('staff')" id="nav-staff" title="Staff" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <span class="hidden sm:inline">Staff</span>
           </button>
         </nav>
       </div>
     </header>
 
-    <!-- BARRA RICERCA & PULSANTE FILTRI -->
+    <!-- BARRA RICERCA (DIV CONTENTEDITABLE SENZA AUTOFILL PASSWORD) -->
     <div id="stickySearchContainer" class="hidden bg-amber-50/95 backdrop-blur-md py-2 border-b border-amber-200/80 relative">
       <div class="max-w-6xl mx-auto px-2.5 md:px-4 relative">
         <div class="bg-white p-1.5 md:p-2 shadow-sm border border-amber-200/80 relative">
           <div class="flex items-center gap-1.5 md:gap-2">
             <div class="relative flex-grow min-w-0">
-              <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
               <div id="searchBoxVisibile" contenteditable="true" role="searchbox" aria-label="Cerca gioco"
                    data-placeholder="Cerca gioco..."
-                   class="w-full pl-8 pr-2.5 py-1.5 md:py-2 bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white text-xs md:text-sm transition-all font-medium min-h-[34px] md:min-h-[38px] whitespace-nowrap overflow-hidden empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 cursor-text"></div>
+                   class="w-full px-3 py-1.5 md:py-2 bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white text-xs md:text-sm transition-all font-medium min-h-[34px] md:min-h-[38px] whitespace-nowrap overflow-hidden empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 cursor-text"></div>
               <input type="hidden" id="searchInput" value="">
             </div>
             <button type="button" onclick="toggleFiltriModale()" id="btnToggleFiltri" class="bg-slate-900 hover:bg-slate-950 text-white font-bold text-xs px-4 py-1.5 md:py-2 transition-all flex items-center gap-1.5 shrink-0 shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707v3.172a1 1 0 01-.553.894l-4 2A1 1 0 017 18.28v-5.172a1 1 0 00-.293-.707L.293 7.293A1 1 0 010 6.586V4z"></path></svg>
               <span>Filtri</span>
               <span id="activeFiltersBadge" class="hidden bg-white text-slate-900 text-[10px] px-1.5 py-0.2 rounded-full font-black ml-1">!</span>
             </button>
@@ -98,16 +74,12 @@
           </div>
         </div>
 
-        <!-- TENDINA DEI FILTRI -->
-        <div id="filterModal" class="hidden absolute left-2.5 right-2.5 md:left-4 md:right-4 top-full mt-1.5 bg-white shadow-2xl border border-amber-200 z-50 p-3 md:p-4">
+        <!-- TENDINA FILTRI -->
+        <div id="filterModal" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white shadow-2xl border border-amber-200 z-50 p-3 md:p-4">
           <div class="grid grid-cols-2 lg:grid-cols-8 gap-x-3 gap-y-2.5 text-xs">
-
-            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                <span>Cat. Principale</span>
-              </div>
-              <select id="mainCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+            <div class="flex flex-col gap-1">
+              <span class="text-slate-700 font-bold">Cat. Principale</span>
+              <select id="mainCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold">
                 <option value="">Tutte</option>
                 <option value="party">🎉 Party Game</option>
                 <option value="famiglia">👨‍👩‍👧‍👦 Introduttivi Family</option>
@@ -117,23 +89,15 @@
                 <option value="carte">🃏 Carte / Astratti</option>
               </select>
             </div>
-
-            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
-                <span>Genere Specifico</span>
-              </div>
-              <select id="specificCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+            <div class="flex flex-col gap-1">
+              <span class="text-slate-700 font-bold">Genere Specifico</span>
+              <select id="specificCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold">
                 <option value="">Tutti i generi</option>
               </select>
             </div>
-
-            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                <span>Giocatori</span>
-              </div>
-              <select id="playersFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+            <div class="flex flex-col gap-1">
+              <span class="text-slate-700 font-bold">Giocatori</span>
+              <select id="playersFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold">
                 <option value="">Tutti</option>
                 <option value="1">1 Giocatore</option>
                 <option value="2">2 Giocatori</option>
@@ -143,64 +107,44 @@
                 <option value="6">6+ Giocatori</option>
               </select>
             </div>
-
-            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                <span>Tempo</span>
-              </div>
-              <select id="timeFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+            <div class="flex flex-col gap-1">
+              <span class="text-slate-700 font-bold">Tempo</span>
+              <select id="timeFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold">
                 <option value="">Tutti</option>
                 <option value="30">Max 30 min</option>
                 <option value="60">Max 1 ora</option>
                 <option value="120+">Più di 2 ore</option>
               </select>
             </div>
-
-            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
-                <span>Complessità</span>
-              </div>
-              <select id="difficultyFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+            <div class="flex flex-col gap-1">
+              <span class="text-slate-700 font-bold">Complessità</span>
+              <select id="difficultyFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold">
                 <option value="">Tutti</option>
                 <option value="semplice">Semplice</option>
                 <option value="media">Media</option>
                 <option value="elevata">Elevata</option>
               </select>
             </div>
-
             <div class="flex flex-col gap-1">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <span>Voto Min.</span>
-              </div>
-              <select id="minRatingFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+              <span class="text-slate-700 font-bold">Voto Min.</span>
+              <select id="minRatingFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold">
                 <option value="">Tutti</option>
                 <option value="7">7.0+ ⭐</option>
                 <option value="7.5">7.5+ ⭐</option>
                 <option value="8">8.0+ ⭐</option>
               </select>
             </div>
-
             <div class="flex flex-col gap-1">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                <span>Stato</span>
-              </div>
-              <select id="statusFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+              <span class="text-slate-700 font-bold">Stato</span>
+              <select id="statusFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold">
                 <option value="">Tutti</option>
                 <option value="disponibile">Disponibili</option>
-                <option value="noleggiato">In prestito</option>
+                <option value="noleggiato">Noleggiati</option>
               </select>
             </div>
-
             <div class="flex flex-col gap-1">
-              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path></svg>
-                <span>Ordina per</span>
-              </div>
-              <select id="sortOrder" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-900 font-bold focus:outline-none focus:ring-1 focus:ring-slate-900">
+              <span class="text-slate-700 font-bold">Ordina per</span>
+              <select id="sortOrder" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-900 font-bold">
                 <option value="recenti">✨ Recenti</option>
                 <option value="az">🔤 A - Z</option>
                 <option value="za">🔤 Z - A</option>
@@ -208,126 +152,82 @@
               </select>
             </div>
           </div>
-
           <div class="mt-3 pt-2.5 border-t border-slate-200 flex gap-3 justify-center">
-            <button type="button" onclick="azzeraFiltriModal()" class="w-1/2 bg-white hover:bg-slate-100 text-rose-600 border border-rose-300 font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
-              Cancella
-            </button>
-            <button type="button" onclick="applicaFiltriModal()" class="w-1/2 bg-slate-900 hover:bg-slate-950 text-white font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
-              Applica
-            </button>
+            <button onclick="azzeraFiltriModal()" class="w-1/2 bg-white hover:bg-slate-100 text-rose-600 border border-rose-300 font-bold py-1.5 px-4 text-xs">Cancella</button>
+            <button onclick="applicaFiltriModal()" class="w-1/2 bg-slate-900 hover:bg-slate-950 text-white font-bold py-1.5 px-4 text-xs">Applica</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- CONTENUTO PRINCIPALE -->
   <main class="max-w-6xl mx-auto px-0 md:px-4 pt-3 pb-8 flex-grow w-full space-y-6">
-
-    <!-- SEZIONE 0: HOME -->
+    <!-- HOME -->
     <div id="viewHome" class="space-y-6">
-      <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 p-4 md:p-5 text-white shadow-md relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="space-y-1.5 text-center md:text-left z-10 flex flex-col md:flex-row items-center gap-3">
-          <div class="shrink-0">
-            <img src="logo-bianco.png" alt="GIOCALTA Logo" class="h-10 md:h-14 w-auto object-contain drop-shadow" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
-          </div>
-          <div>
-            <p class="text-amber-100 text-xs md:text-sm max-w-xl font-medium">Ludoteca e prestito giochi da tavolo per i soci a Caltagirone. Scegli il tuo titolo preferito e prenota su WhatsApp!</p>
-          </div>
+      <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 p-4 md:p-5 text-white shadow-md flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+          <img src="logo-bianco.png" alt="GIOCALTA Logo" class="h-10 md:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
+          <p class="text-amber-100 text-xs md:text-sm font-medium">Ludoteca e prestito giochi da tavolo per i soci a Caltagirone.</p>
         </div>
-        <div class="flex gap-3 z-10 shrink-0">
-          <button type="button" onclick="apriCatalogoPuro()" class="bg-slate-900 text-white hover:bg-slate-950 font-extrabold text-xs md:text-sm px-4 py-2 shadow transition-transform hover:scale-105 flex items-center gap-2">
-            <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-            Sfoglia Catalogo
-          </button>
-        </div>
+        <button onclick="apriCatalogoPuro()" class="bg-slate-900 text-white hover:bg-slate-950 font-extrabold text-xs md:text-sm px-4 py-2 shadow">Sfoglia Catalogo</button>
       </div>
 
-      <!-- 1. CAROSELLO: ULTIMI GIOCHI INSERITI -->
-      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
-        <div class="flex items-center justify-between px-2 md:px-0">
-          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
-            Ultimi Giochi Inseriti
-          </h2>
-          <button type="button" onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 hover:underline">
-            Vedi tutti ➔
-          </button>
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg md:text-xl font-black text-slate-900">Ultimi Giochi Inseriti</h2>
+          <button onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 hover:underline">Vedi tutti ➔</button>
         </div>
-        <div class="relative group">
-          <button type="button" onclick="scorriCarosello('homeRecentGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+        <div class="relative">
+          <button onclick="scorriCarosello('homeRecentGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">‹</button>
           <div id="homeRecentGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"></div>
-          <button type="button" onclick="scorriCarosello('homeRecentGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+          <button onclick="scorriCarosello('homeRecentGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">›</button>
         </div>
       </div>
 
-      <!-- 2. CAROSELLO: AGENDA & PROSSIMI EVENTI -->
-      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
-        <div class="flex items-center justify-between px-2 md:px-0">
-          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            Agenda & Prossimi Eventi
-          </h2>
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg md:text-xl font-black text-slate-900">Agenda & Prossimi Eventi</h2>
           <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1">In Sede</span>
         </div>
-        <div class="relative group">
-          <button type="button" onclick="scorriCarosello('agendaGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
-          <div id="agendaGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1">
-            <p class="text-slate-400 text-xs py-4 px-2">Caricamento eventi dall'agenda...</p>
-          </div>
-          <button type="button" onclick="scorriCarosello('agendaGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+        <div class="relative">
+          <button onclick="scorriCarosello('agendaGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">‹</button>
+          <div id="agendaGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"><p class="text-slate-400 text-xs py-4 px-2">Caricamento eventi dall'agenda...</p></div>
+          <button onclick="scorriCarosello('agendaGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">›</button>
         </div>
       </div>
 
-      <!-- 3. CAROSELLO AUTOMATICO: NEWS DAL MONDO LUDICO -->
-      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
-        <div class="flex items-center justify-between px-2 md:px-0">
-          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
-            News dal Mondo Ludico
-          </h2>
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg md:text-xl font-black text-slate-900">News dal Mondo Ludico</h2>
           <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1">Aggiornamento Auto</span>
         </div>
-        <div class="relative group" onmouseenter="fermaAutoScrollNews()" onmouseleave="avviaAutoScrollNews()">
-          <button type="button" onclick="scorriCarosello('newsGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
-          <div id="newsGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1">
-            <p class="text-slate-400 text-xs py-4 px-2">Caricamento notizie dal mondo ludico...</p>
-          </div>
-          <button type="button" onclick="scorriCarosello('newsGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+        <div class="relative" onmouseenter="fermaAutoScrollNews()" onmouseleave="avviaAutoScrollNews()">
+          <button onclick="scorriCarosello('newsGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">‹</button>
+          <div id="newsGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"><p class="text-slate-400 text-xs py-4 px-2">Caricamento notizie dal mondo ludico...</p></div>
+          <button onclick="scorriCarosello('newsGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">›</button>
         </div>
       </div>
 
-      <!-- 4. CAROSELLO: I PIÙ AMATI DALLA COMMUNITY -->
-      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
-        <div class="flex items-center justify-between px-2 md:px-0">
-          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            I Più Amati Dalla Community
-          </h2>
-          <button type="button" onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">
-            Vedi tutti ♥ ➔
-          </button>
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg md:text-xl font-black text-slate-900">I Più Amati Dalla Community</h2>
+          <button onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">Vedi tutti ♥ ➔</button>
         </div>
-        <div class="relative group">
-          <button type="button" onclick="scorriCarosello('homeFavoritesGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+        <div class="relative">
+          <button onclick="scorriCarosello('homeFavoritesGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">‹</button>
           <div id="homeFavoritesGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"></div>
-          <button type="button" onclick="scorriCarosello('homeFavoritesGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+          <button onclick="scorriCarosello('homeFavoritesGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 text-white w-9 h-9 shadow-lg font-bold">›</button>
         </div>
       </div>
 
-      <!-- 5. SONDAGGI DELLA COMMUNITY -->
       <div id="sondaggiContainerHome" class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
-        <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2 px-2 md:px-0">
-          <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-          Sondaggi della Community (Risultati)
-        </h2>
-        <div id="boxSondaggiLista" class="space-y-4 px-2 md:px-0">
-          <p class="text-slate-400 text-xs">Caricamento sondaggi in corso...</p>
-        </div>
+        <h2 class="text-lg md:text-xl font-black text-slate-900">Sondaggi della Community (Risultati)</h2>
+        <div id="boxSondaggiLista" class="space-y-4"><p class="text-slate-400 text-xs">Caricamento sondaggi in corso...</p></div>
       </div>
     </div>
 
-    <!-- SEZIONE 1: CATALOGO -->
+    <!-- CATALOGO -->
     <div id="viewCatalogo" class="hidden">
       <div id="loading" class="text-center py-16">
         <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-amber-200 border-t-orange-600 mb-3"></div>
@@ -335,1974 +235,357 @@
       </div>
       <div id="errorMessage" class="hidden text-center py-12 bg-red-50 text-red-600 border border-red-200 p-6">
         <p class="font-bold text-sm mb-1">Impossibile caricare i dati dal foglio Google.</p>
-        <p class="text-xs text-red-500">Verifica le impostazioni di condivisione del foglio.</p>
       </div>
       <div id="gamesGrid" class="flex flex-col md:grid md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6 mb-12"></div>
     </div>
 
-    <!-- SEZIONE 1.2: GALLERIA -->
+    <!-- GALLERIA -->
     <div id="viewGalleria" class="hidden space-y-6">
-      <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2.5">
-            <svg class="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            Galleria Eventi & Serate
-          </h2>
-          <p class="text-xs md:text-sm text-slate-500 mt-1">Tutti i ricordi e i momenti più belli delle serate di gioco a Caltagirone.</p>
-        </div>
+      <div class="bg-white p-6 border border-amber-200/60 shadow-sm">
+        <h2 class="text-2xl font-black text-slate-900">Galleria Eventi & Serate</h2>
       </div>
       <div id="galleriaGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-12"></div>
     </div>
 
-    <!-- SEZIONE 1.5: PREFERITI -->
+    <!-- PREFERITI -->
     <div id="viewPreferiti" class="hidden space-y-4">
       <div class="bg-white p-5 border border-amber-200/60 shadow-sm flex items-center justify-between">
-        <div>
-          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-            <svg class="w-6 h-6 text-rose-500 inline-block" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            I tuoi Giochi Preferiti
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">La tua lista personale salvata su questo dispositivo.</p>
-        </div>
-        <button type="button" onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3.5 py-2 transition-colors">
-          + Aggiungi altri giochi
-        </button>
+        <h2 class="text-xl font-extrabold text-slate-900">I tuoi Giochi Preferiti</h2>
+        <button onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 bg-orange-50 px-3.5 py-2">+ Aggiungi altri giochi</button>
       </div>
       <div id="preferitiGrid" class="flex flex-col md:grid md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6 mb-12"></div>
     </div>
 
-    <!-- SEZIONE 1.8: AREA SOCI -->
+    <!-- AREA SOCI -->
     <div id="viewRegistrazione" class="hidden space-y-6 max-w-xl mx-auto mb-12">
       <div id="boxAuthContenitore" class="space-y-6">
         <div class="flex border-b border-amber-200">
-          <button type="button" onclick="mostraTabAuth('login')" id="tabLoginBtn" class="flex-1 py-3 text-xs md:text-sm font-black text-orange-600 border-b-2 border-orange-600 bg-white">Accedi (Login)</button>
-          <button type="button" onclick="mostraTabAuth('registrazione')" id="tabRegBtn" class="flex-1 py-3 text-xs md:text-sm font-bold text-slate-500 hover:text-slate-900 bg-slate-50">Registrati</button>
+          <button onclick="mostraTabAuth('login')" id="tabLoginBtn" class="flex-1 py-3 text-xs md:text-sm font-black text-orange-600 border-b-2 border-orange-600 bg-white">Accedi (Login)</button>
+          <button onclick="mostraTabAuth('registrazione')" id="tabRegBtn" class="flex-1 py-3 text-xs md:text-sm font-bold text-slate-500 bg-slate-50">Registrati</button>
         </div>
 
-        <div id="boxFormLogin" class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
-          <div>
-            <h2 class="text-2xl font-black text-slate-900 mb-1">Bentornato Socio 👋</h2>
-            <p class="text-xs md:text-sm text-slate-600">Inserisci la tua email e password per accedere all'Area Personale.</p>
-          </div>
+        <div id="boxFormLogin" class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-5">
+          <h2 class="text-2xl font-black text-slate-900">Bentornato Socio 👋</h2>
           <form id="formLogin" onsubmit="gestisciLogin(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
-              <input type="email" id="loginEmail" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
-              <input type="password" id="loginPassword" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <button type="button" onclick="mostraTabAuth('recupero')" class="text-orange-600 font-bold hover:underline">Password dimenticata?</button>
-            </div>
-            <button type="submit" id="btnInviaLogin" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">Accedi</button>
+            <input type="email" id="loginEmail" required placeholder="Email *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+            <input type="password" id="loginPassword" required placeholder="Password *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+            <button type="button" onclick="mostraTabAuth('recupero')" class="text-xs text-orange-600 font-bold hover:underline">Password dimenticata?</button>
+            <button type="submit" id="btnInviaLogin" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 text-xs md:text-sm shadow">Accedi</button>
           </form>
           <div id="loginMessaggio" class="hidden text-center text-xs font-bold p-3"></div>
         </div>
 
-        <div id="boxFormRegistrazione" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
-          <div>
-            <h2 class="text-2xl font-black text-slate-900 mb-1">Unisciti a GIOCALTA 🎲</h2>
-            <p class="text-xs md:text-sm text-slate-600">Compila il modulo. Il tuo account verrà attivato dallo staff dopo la verifica.</p>
-          </div>
+        <div id="boxFormRegistrazione" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-5">
+          <h2 class="text-2xl font-black text-slate-900">Unisciti a GIOCALTA 🎲</h2>
           <form id="formRegistrazione" onsubmit="gestisciInvioReg(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Nome e Cognome *</label>
-              <input type="text" id="regNome" name="nome" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            <input type="text" id="regNome" name="nome" required placeholder="Nome e Cognome *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+            <input type="email" id="regEmail" name="email" required placeholder="Email *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+            <input type="tel" id="regTelefono" name="telefono" required placeholder="Telefono / WhatsApp *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+            <input type="password" id="regPassword" name="password" required minlength="6" placeholder="Password (min. 6 caratteri) *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+            <div class="bg-amber-50/80 p-3 border border-amber-200 rounded space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span>Verifica: quanto fa <span id="captchaDomanda" class="text-orange-600 font-black"></span> ? *</span>
+                <button type="button" onclick="generaCaptcha()" class="text-[11px] text-slate-500 underline">Cambia</button>
+              </div>
+              <input type="number" id="regCaptchaRisposta" required placeholder="Risposta" class="w-full px-3 py-2 bg-white border border-amber-300 text-xs md:text-sm font-bold">
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
-              <input type="email" id="regEmail" name="email" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Telefono / WhatsApp *</label>
-              <input type="tel" id="regTelefono" name="telefono" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
-              <input type="password" id="regPassword" name="password" required minlength="6" placeholder="Minimo 6 caratteri" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <div class="bg-amber-50/80 p-3.5 border border-amber-200 rounded space-y-2">
-              <label class="block text-xs font-extrabold text-slate-800 flex items-center justify-between">
-                <span>🤖 Verifica Umana: quanto fa <span id="captchaDomanda" class="text-orange-600 font-black text-sm px-1"></span> ? *</span>
-                <button type="button" onclick="generaCaptcha()" class="text-[11px] text-slate-500 hover:text-orange-600 underline">Cambia</button>
-              </label>
-              <input type="number" id="regCaptchaRisposta" required placeholder="Scrivi il risultato in numeri" class="w-full px-3 py-2 bg-white border border-amber-300 text-xs md:text-sm font-bold focus:ring-2 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <div class="flex items-start gap-2.5 bg-slate-50 p-3 border border-slate-200 rounded">
-              <input type="checkbox" id="regPrivacyAccetto" required class="mt-0.5 w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0">
-              <label for="regPrivacyAccetto" class="text-xs text-slate-700 leading-snug cursor-pointer select-none">
-                Ho letto l'<button type="button" onclick="if(window.apriInformativaGiocalta) apriInformativaGiocalta('privacy')" class="underline font-bold text-orange-700 hover:text-orange-900">Informativa Privacy</button> e acconsento al trattamento dei miei dati personali per la gestione della richiesta di iscrizione a GIOCALTA. *
-              </label>
-            </div>
-            <button type="submit" id="btnInviaReg" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">Invia Richiesta di Iscrizione</button>
+            <label class="flex items-start gap-2.5 bg-slate-50 p-3 border border-slate-200 rounded text-xs text-slate-700 cursor-pointer">
+              <input type="checkbox" id="regPrivacyAccetto" required class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0">
+              <span>Dichiaro di aver letto l'<button type="button" onclick="if(window.apriInformativaGiocalta) apriInformativaGiocalta('privacy')" class="underline font-bold text-orange-700">Informativa Privacy</button> e acconsento al trattamento dei dati. *</span>
+            </label>
+            <button type="submit" id="btnInviaReg" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 text-xs md:text-sm shadow">Invia Richiesta di Iscrizione</button>
           </form>
           <div id="regMessaggio" class="hidden text-center text-xs font-bold p-3"></div>
         </div>
 
-        <div id="boxFormRecupero" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
-          <div>
-            <h2 class="text-xl font-black text-slate-900 mb-1">Recupera Password 🔑</h2>
-            <p class="text-xs md:text-sm text-slate-600">Inserisci la tua email associata all'account.</p>
-          </div>
+        <div id="boxFormRecupero" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-5">
+          <h2 class="text-xl font-black text-slate-900">Recupera Password 🔑</h2>
           <form id="formRecupero" onsubmit="gestisciInvioRec(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">La tua Email *</label>
-              <input type="email" id="recEmail" name="email" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <button type="submit" id="btnInviaRec" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">Verifica Account</button>
+            <input type="email" id="recEmail" name="email" required placeholder="La tua Email *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+            <button type="submit" id="btnInviaRec" class="w-full bg-slate-900 text-white font-bold py-3 text-xs md:text-sm">Verifica Account</button>
           </form>
-          <div class="text-center pt-2 border-t border-slate-100">
-            <button type="button" onclick="mostraTabAuth('login')" class="text-xs text-slate-600 font-bold hover:underline">⬅️ Torna al Login</button>
-          </div>
+          <button type="button" onclick="mostraTabAuth('login')" class="text-xs text-slate-600 font-bold hover:underline">⬅️ Torna al Login</button>
           <div id="recMessaggio" class="hidden text-center text-xs font-bold p-3"></div>
         </div>
       </div>
 
       <div id="boxAreaPersonale" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <h2 class="text-2xl font-black text-slate-900">Benvenuto, <span id="socioNomeLabel" class="text-orange-600">Socio</span> 👋</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Gestisci i tuoi giochi preferiti, controlla i tuoi prestiti e vota i sondaggi.</p>
+            <p class="text-xs text-slate-500">Email: <span id="profiloEmail"></span></p>
           </div>
-          <button type="button" onclick="eseguiLogout()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs px-4 py-2 border border-rose-200 transition-all">Esci / Logout</button>
+          <button onclick="eseguiLogout()" class="bg-rose-50 text-rose-600 font-bold text-xs px-4 py-2 border border-rose-200">Esci</button>
         </div>
 
-        <div class="bg-amber-50/50 p-4 border border-amber-200 rounded space-y-3">
-          <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5"><span>🔒</span> Dati Account & Password</h3>
-          <div class="text-xs space-y-1">
-            <p><strong>Email:</strong> <span id="profiloEmail" class="text-slate-600"></span></p>
-            <div class="flex items-center gap-2 pt-1">
-              <strong>Password:</strong>
-              <span id="profiloPassword" class="font-mono bg-white px-2 py-0.5 border border-amber-200">••••••••</span>
-              <button type="button" onclick="togglePasswordInChiaro()" id="btnMostraPass" class="text-xs text-orange-600 font-bold hover:underline ml-1">Mostra</button>
-            </div>
+        <div class="bg-amber-50/50 p-4 border border-amber-200 rounded space-y-2">
+          <div class="flex items-center gap-2 text-xs">
+            <strong>Password:</strong>
+            <span id="profiloPassword" class="font-mono bg-white px-2 py-0.5 border border-amber-200">••••••••</span>
+            <button onclick="togglePasswordInChiaro()" id="btnMostraPass" class="text-xs text-orange-600 font-bold hover:underline">Mostra</button>
           </div>
-          <div class="pt-2 border-t border-amber-200/60 space-y-2">
-            <label class="block text-xs font-bold text-slate-700">Cambia Password</label>
-            <div class="flex gap-2">
-              <input type="password" id="nuovaPasswordInput" placeholder="Nuova password" class="w-full px-3 py-1.5 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              <button type="button" onclick="cambiaPasswordSocio()" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-4 py-1.5 text-xs shrink-0 shadow-sm">Aggiorna</button>
-            </div>
-            <div id="cambioPassMessaggio" class="hidden text-xs font-bold p-2 text-center"></div>
+          <div class="flex gap-2 pt-2">
+            <input type="password" id="nuovaPasswordInput" placeholder="Nuova password" class="w-full px-3 py-1.5 bg-white border border-slate-200 text-xs">
+            <button onclick="cambiaPasswordSocio()" class="bg-slate-900 text-white font-bold px-4 py-1.5 text-xs shrink-0">Aggiorna</button>
           </div>
+          <div id="cambioPassMessaggio" class="hidden text-xs font-bold p-2 text-center"></div>
         </div>
 
-        <div class="space-y-3">
-          <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2"><span>📦</span> I tuoi Prestiti in Corso</h3>
-          <div id="mieiNoleggiContainer" class="bg-amber-50/50 p-4 border border-amber-200 text-xs text-slate-600 rounded">
-            <p>Non hai prestiti attivi in questo momento. Scegli un gioco dal catalogo e prenotalo via WhatsApp!</p>
-          </div>
+        <div class="space-y-2">
+          <h3 class="text-sm font-extrabold text-slate-800">📦 I tuoi Prestiti in Corso</h3>
+          <div id="mieiNoleggiContainer" class="bg-amber-50/50 p-4 border border-amber-200 text-xs text-slate-600 rounded"></div>
         </div>
 
-        <div class="space-y-3 pt-4 border-t border-slate-100">
-          <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2"><span>📊</span> Sondaggi in Corso (Vota ora)</h3>
-          <div id="sondaggiSocioContainer" class="space-y-3">
-            <p class="text-xs text-slate-500">Caricamento sondaggi...</p>
-          </div>
+        <div class="space-y-2 pt-4 border-t border-slate-100">
+          <h3 class="text-sm font-extrabold text-slate-800">📊 Sondaggi in Corso</h3>
+          <div id="sondaggiSocioContainer" class="space-y-3"></div>
         </div>
 
-        <div class="space-y-3 pt-4 border-t border-slate-100">
+        <div class="space-y-2 pt-4 border-t border-slate-100">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2"><span>❤️</span> I tuoi Preferiti (<span id="countPrefArea">0</span>)</h3>
-            <button type="button" onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">Vedi tutti ➔</button>
+            <h3 class="text-sm font-extrabold text-slate-800">❤️ I tuoi Preferiti (<span id="countPrefArea">0</span>)</h3>
+            <button onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">Vedi tutti ➔</button>
           </div>
           <div id="preferitiAreaGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </div>
       </div>
     </div>
 
-    <!-- SEZIONE 1.9: PANNELLO STAFF -->
+    <!-- PANNELLO STAFF -->
     <div id="viewStaff" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
       <div id="boxStaffLogin" class="bg-white p-6 md:p-8 border border-amber-200/80 shadow-sm max-w-md mx-auto space-y-5">
-        <div>
-          <span class="text-[10px] font-black uppercase tracking-wider text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded">Gestione Interna</span>
-          <h2 class="text-2xl font-black text-slate-900 mt-1 flex items-center gap-2">
-            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-            Pannello Staff GIOCALTA
-          </h2>
-          <p class="text-xs text-slate-600 mt-1">Inserisci la password staff verificata lato server tramite <code>STAFF_PASSWORD</code>.</p>
-        </div>
+        <h2 class="text-2xl font-black text-slate-900">Pannello Staff GIOCALTA</h2>
         <form id="formStaffLogin" onsubmit="gestisciStaffLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Password Staff *</label>
-            <input type="password" id="staffPasswordInput" required autocomplete="current-password" placeholder="Inserisci password staff" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
-          </div>
-          <button type="submit" id="btnStaffLogin" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">Accedi al Pannello</button>
+          <input type="password" id="staffPasswordInput" required autocomplete="current-password" placeholder="Password staff" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm">
+          <button type="submit" id="btnStaffLogin" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-3 text-xs md:text-sm">Accedi al Pannello</button>
         </form>
         <div id="staffLoginMsg" class="hidden text-center text-xs font-bold p-3 rounded"></div>
       </div>
 
       <div id="boxStaffDashboard" class="hidden space-y-5">
-        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-orange-900 p-5 md:p-6 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-700">
+        <div class="bg-slate-900 p-5 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-orange-600 text-white px-2 py-0.5 rounded">Amministrazione</span>
-            <h2 class="text-xl md:text-2xl font-black mt-1">Console Operativa GIOCALTA</h2>
-            <p class="text-xs text-amber-100/80" id="staffStatsSummary">Prestiti, Soci, Sondaggi e Agenda & Catalogo</p>
+            <h2 class="text-xl font-black">Console Operativa GIOCALTA</h2>
+            <p class="text-xs text-amber-100/80" id="staffStatsSummary"></p>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="caricaStaffOverview()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded transition-colors">↻ Aggiorna</button>
-            <button type="button" onclick="eseguiLogoutStaff()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-3.5 py-2 rounded transition-colors">Esci Staff</button>
+          <div class="flex gap-2">
+            <button onclick="caricaStaffOverview()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded">↻ Aggiorna</button>
+            <button onclick="eseguiLogoutStaff()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-3.5 py-2 rounded">Esci Staff</button>
           </div>
         </div>
 
         <div id="staffGlobalFeedback" class="hidden text-xs font-bold p-3 rounded border"></div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 border border-amber-200/80 shadow-sm">
-          <button type="button" onclick="cambiaSchedaStaff('noleggi')" id="staffTab-noleggi" class="py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all">📦 Prestiti</button>
-          <button type="button" onclick="cambiaSchedaStaff('soci')" id="staffTab-soci" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">👥 Soci</button>
-          <button type="button" onclick="cambiaSchedaStaff('sondaggi')" id="staffTab-sondaggi" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">📊 Sondaggi</button>
-          <button type="button" onclick="cambiaSchedaStaff('agenda-catalogo')" id="staffTab-agenda-catalogo" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">📅 Agenda & Catalogo</button>
+          <button onclick="cambiaSchedaStaff('noleggi')" id="staffTab-noleggi" class="py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white">📦 Prestiti</button>
+          <button onclick="cambiaSchedaStaff('soci')" id="staffTab-soci" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700">👥 Soci</button>
+          <button onclick="cambiaSchedaStaff('sondaggi')" id="staffTab-sondaggi" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700">📊 Sondaggi</button>
+          <button onclick="cambiaSchedaStaff('agenda-catalogo')" id="staffTab-agenda-catalogo" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700">📅 Agenda & Catalogo</button>
         </div>
 
-        <div id="staffPanel-noleggi" class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-6">
-          <div>
-            <h3 class="text-base font-black text-slate-900 mb-3">Assegna Nuovo Prestito</h3>
-            <form id="formAssegnaNoleggio" onsubmit="gestisciAssegnaNoleggio(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
-              <div class="md:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Email o ID Socio *</label>
-                <input type="text" id="noleggioSocio" list="listaSociSuggest" required placeholder="socio@email.it o SOCIO-2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                <datalist id="listaSociSuggest"></datalist>
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Gioco *</label>
-                <input type="text" id="noleggioGioco" list="listaGiochiSuggest" required placeholder="Es. Stone Age" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                <datalist id="listaGiochiSuggest"></datalist>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Data</label>
-                <input type="date" id="noleggioData" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div class="md:col-span-5 flex flex-wrap items-center justify-between gap-3 pt-1">
-                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                  <input type="checkbox" id="noleggioAggiornaDisp" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
-                  <span>Segna automaticamente il gioco come non disponibile (NO)</span>
-                </label>
-                <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-5 text-xs shadow transition-colors">Assegna Prestito</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="border-t border-slate-100 pt-5 space-y-3">
-            <h4 class="text-sm font-black text-slate-900">Elenco Prestiti (Restituzione)</h4>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] text-slate-500 font-semibold" id="staffNoleggiContatore"></span>
-              <button type="button" id="btnFiltroSoloNoleggiati" onclick="toggleFiltroSoloNoleggiati()" class="px-3 py-1.5 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-[11px]">Mostra: Tutti</button>
+        <div id="staffPanel-noleggi" class="bg-white p-5 border border-amber-200/80 shadow-sm space-y-6">
+          <form id="formAssegnaNoleggio" onsubmit="gestisciAssegnaNoleggio(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+            <div class="md:col-span-2">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Email o ID Socio *</label>
+              <input type="text" id="noleggioSocio" list="listaSociSuggest" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs">
+              <datalist id="listaSociSuggest"></datalist>
             </div>
-            <div id="staffNoleggiLista" class="space-y-2 text-xs">
-              <p class="text-slate-400">Caricamento prestiti...</p>
+            <div class="md:col-span-2">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Gioco *</label>
+              <input type="text" id="noleggioGioco" list="listaGiochiSuggest" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs">
+              <datalist id="listaGiochiSuggest"></datalist>
             </div>
-          </div>
-        </div>
-
-        <div id="staffPanel-soci" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-black text-slate-900">Gestione Soci & Richieste</h3>
-              <span class="text-[11px] text-slate-500">Cerca per nome, email o telefono e filtra per stato</span>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Data</label>
+              <input type="date" id="noleggioData" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs">
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <input type="text" id="staffFiltroSociInput" oninput="renderStaffSoci()" placeholder="Cerca socio..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs w-full sm:w-52 focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              <select id="staffFiltroStatoSocio" onchange="renderStaffSoci()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
+            <div class="md:col-span-5 flex items-center justify-between gap-3 pt-1">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <input type="checkbox" id="noleggioAggiornaDisp" checked>
+                <span>Segna gioco come non disponibile (NO)</span>
+              </label>
+              <button type="submit" class="bg-orange-600 text-white font-bold py-2 px-5 text-xs">Assegna Prestito</button>
+            </div>
+          </form>
+
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-500 font-semibold" id="staffNoleggiContatore"></span>
+              <button type="button" id="btnFiltroSoloNoleggiati" onclick="toggleFiltroSoloNoleggiati()" class="px-3 py-1.5 rounded-lg border border-orange-300 bg-orange-50 text-orange-800 font-bold text-[11px]">Mostra: Tutti</button>
+            </div>
+            <div id="staffNoleggiLista" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <div id="staffPanel-soci" class="hidden bg-white p-5 border border-amber-200/80 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-black text-slate-900">Gestione Soci</h3>
+            <div class="flex gap-2">
+              <input type="text" id="staffFiltroSociInput" oninput="renderStaffSoci()" placeholder="Cerca socio..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs">
+              <select id="staffFiltroStatoSocio" onchange="renderStaffSoci()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-bold">
                 <option value="">Tutti gli stati</option>
+                <option value="registrato">Registrati (Soci)</option>
                 <option value="attivo">Attivi</option>
                 <option value="sospeso">Sospesi</option>
                 <option value="in attesa">In attesa</option>
               </select>
             </div>
           </div>
-          <div id="staffSociLista" class="space-y-2.5 text-xs max-h-96 overflow-y-auto pr-1">
-            <p class="text-slate-400">Caricamento soci...</p>
-          </div>
+          <div id="staffSociLista" class="space-y-2.5 text-xs max-h-96 overflow-y-auto"></div>
         </div>
 
-        <div id="staffPanel-sondaggi" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-5">
+        <div id="staffPanel-sondaggi" class="hidden bg-white p-5 border border-amber-200/80 shadow-sm space-y-4">
           <h3 class="text-base font-black text-slate-900">Crea Nuovo Sondaggio</h3>
-          <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-4">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Domanda / Titolo Sondaggio *</label>
-              <input type="text" id="sondaggioTitolo" required placeholder="Es. Quale gioco intavoliamo venerdì sera?" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+          <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-3 text-xs">
+            <input type="text" id="sondaggioTitolo" required placeholder="Domanda sondaggio *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="sondaggioOpz1" required placeholder="Opzione 1 *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="sondaggioOpz2" required placeholder="Opzione 2 *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="sondaggioOpz3" placeholder="Opzione 3" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="sondaggioOpz4" placeholder="Opzione 4" class="px-3 py-2 bg-slate-50 border border-slate-200">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 1 *</label>
-                <input type="text" id="sondaggioOpz1" required placeholder="Opzione A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 2 *</label>
-                <input type="text" id="sondaggioOpz2" required placeholder="Opzione B" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 3 (opzionale)</label>
-                <input type="text" id="sondaggioOpz3" placeholder="Opzione C" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 4 (opzionale)</label>
-                <input type="text" id="sondaggioOpz4" placeholder="Opzione D" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
+              <input type="text" id="sondaggioSfondo" placeholder="Sfondo URL o #hex" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="sondaggioTrasparenza" placeholder="Trasparenza (0.1 - 1)" class="px-3 py-2 bg-slate-50 border border-slate-200">
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Sfondo Card (URL immagine o colore hex, opzionale)</label>
-                <input type="text" id="sondaggioSfondo" placeholder="https://... oppure #fef3c7" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Trasparenza Overlay (0.1 - 1, opzionale)</label>
-                <input type="text" id="sondaggioTrasparenza" placeholder="0.8" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-            </div>
-            <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">Pubblica Sondaggio</button>
+            <button type="submit" class="bg-orange-600 text-white font-bold py-2.5 px-5">Pubblica Sondaggio</button>
           </form>
         </div>
 
-        <div id="staffPanel-agenda-catalogo" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-8">
-          <div class="space-y-4">
+        <div id="staffPanel-agenda-catalogo" class="hidden bg-white p-5 border border-amber-200/80 shadow-sm space-y-8 text-xs">
+          <form id="formAggiungiEvento" onsubmit="gestisciAggiungiEvento(event)" class="space-y-3">
             <h3 class="text-base font-black text-slate-900">Aggiungi Evento in Agenda</h3>
-            <form id="formAggiungiEvento" onsubmit="gestisciAggiungiEvento(event)" class="space-y-3">
-              <div class="grid grid-cols-3 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Giorno *</label>
-                  <input type="text" id="eventoGiorno" required placeholder="24" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Mese *</label>
-                  <input type="text" id="eventoMese" required placeholder="Nov" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Anno *</label>
-                  <input type="text" id="eventoAnno" required value="2026" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Evento *</label>
-                  <input type="text" id="eventoTitolo" required placeholder="Serata Giochi di Strategia" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Tipologia</label>
-                  <input type="text" id="eventoTipo" placeholder="Serata Ludica" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrizione *</label>
-                <textarea id="eventoDescrizione" rows="2" required placeholder="Dettagli sull'incontro, orari e giochi previsti..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none"></textarea>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Foto Copertina (URL)</label>
-                  <input type="text" id="eventoFoto" placeholder="https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Altre Foto (URL separati da virgola)</label>
-                  <input type="text" id="eventoAltreFoto" placeholder="https://..., https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div class="flex items-end pb-1">
-                  <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                    <input type="checkbox" id="eventoGalleria" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
-                    <span>Mostra anche in Galleria</span>
-                  </label>
-                </div>
-              </div>
-              <button type="submit" class="bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">Aggiungi in Agenda</button>
-            </form>
-          </div>
-
-          <div class="border-t border-slate-100 pt-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 id="titoloFormGiocoStaff" class="text-base font-black text-slate-900">Aggiungi o Modifica Gioco a Catalogo</h3>
-              <button type="button" onclick="resetFormGiocoStaff()" class="text-xs font-bold text-orange-600 hover:underline">+ Nuovo Gioco</button>
+            <div class="grid grid-cols-3 gap-3">
+              <input type="text" id="eventoGiorno" required placeholder="Giorno *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="eventoMese" required placeholder="Mese *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="eventoAnno" required value="2026" class="px-3 py-2 bg-slate-50 border border-slate-200">
             </div>
-            <form id="formSalvaGioco" onsubmit="gestisciSalvaGioco(event)" class="space-y-3 bg-amber-50/40 p-4 border border-amber-200/80 rounded">
-              <input type="hidden" id="giocoModificaTitoloOriginale" value="">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">ID / Ordine</label>
-                  <input type="number" id="giocoIdFisso" placeholder="Auto" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Gioco *</label>
-                  <input type="text" id="giocoTitolo" required placeholder="Es. Ark Nova" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Genere / Categoria *</label>
-                  <input type="text" id="giocoTipo" required placeholder="Es. Strategia / Gestionale" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Giocatori</label>
-                  <input type="text" id="giocoPersone" placeholder="Es. 1-4" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Top Giocatori</label>
-                  <input type="text" id="giocoTopPersone" placeholder="Es. 2-3" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Durata</label>
-                  <input type="text" id="giocoTempo" placeholder="Es. 90-120 min" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Complessità</label>
-                  <input type="text" id="giocoDifficolta" placeholder="Semplice / Media / Elevata" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Età Minima</label>
-                  <input type="text" id="giocoEta" placeholder="Es. 14" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Voto BGG</label>
-                  <input type="text" id="giocoVoto" placeholder="Es. 8.5" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Peso (1-5)</label>
-                  <input type="text" id="giocoPeso" placeholder="Es. 3.7" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Disponibilità</label>
-                  <select id="giocoDisponibile" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                    <option value="SI">Disponibile (SI)</option>
-                    <option value="NO">In prestito (NO)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Visibile a Catalogo</label>
-                  <select id="giocoVisibile" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                    <option value="SI">Visibile (SI)</option>
-                    <option value="NO">Nascosto (NO)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Categoria Principale (Col. P)</label>
-                  <select id="giocoCategoriaPrincipale" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                    <option value="">Auto da genere</option>
-                    <option value="party">🎉 Party Game</option>
-                    <option value="famiglia">👨‍👩‍👧‍👦 Introduttivi Family</option>
-                    <option value="strategia">🧠 Strategia</option>
-                    <option value="avventura">⚔️ Avventura e Tematici</option>
-                    <option value="cooperativo">🤝 Cooperativi</option>
-                    <option value="carte">🃏 Carte / Astratti</option>
-                  </select>
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">URL Foto Copertina</label>
-                  <input type="text" id="giocoFoto" placeholder="https://..." class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Link Tutorial YouTube</label>
-                  <input type="text" id="giocoTutorial" placeholder="https://youtube.com/..." class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrizione</label>
-                <textarea id="giocoDescrizione" rows="2" placeholder="Panoramica del gioco..." class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none"></textarea>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="submit" id="btnSalvaGiocoStaff" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-5 text-xs shadow transition-colors">Salva Gioco</button>
-                <button type="button" onclick="resetFormGiocoStaff()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold py-2 px-4 text-xs transition-colors">Annulla / Svuota</button>
-              </div>
-            </form>
-
-            <div class="space-y-2.5 pt-2">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider">Gestione Rapida Giochi in Catalogo</h4>
-                <input type="text" id="staffFiltroGiochiInput" oninput="renderStaffGiochiLista()" placeholder="Filtra giochi per titolo o genere..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs w-full sm:w-64 focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div id="staffGiochiLista" class="max-h-72 overflow-y-auto space-y-2 text-xs pr-1"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="eventoTitolo" required placeholder="Titolo evento *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="eventoTipo" placeholder="Tipologia" class="px-3 py-2 bg-slate-50 border border-slate-200">
             </div>
+            <textarea id="eventoDescrizione" rows="2" required placeholder="Descrizione *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="eventoFoto" placeholder="URL foto copertina" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <input type="text" id="eventoAltreFoto" placeholder="Altre foto separate da virgola" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              <label class="inline-flex items-center gap-2 font-bold"><input type="checkbox" id="eventoGalleria" checked> Mostra in Galleria</label>
+            </div>
+            <button type="submit" class="bg-slate-900 text-white font-bold py-2.5 px-5">Aggiungi in Agenda</button>
+          </form>
+
+          <form id="formSalvaGioco" onsubmit="gestisciSalvaGioco(event)" class="space-y-3 bg-amber-50/40 p-4 border border-amber-200/80 rounded border-t pt-6">
+            <h3 id="titoloFormGiocoStaff" class="text-base font-black text-slate-900">Aggiungi o Modifica Gioco</h3>
+            <input type="hidden" id="giocoModificaTitoloOriginale" value="">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="number" id="giocoIdFisso" placeholder="ID / Ordine" class="px-3 py-2 bg-white border border-slate-200">
+              <input type="text" id="giocoTitolo" required placeholder="Titolo gioco *" class="sm:col-span-2 px-3 py-2 bg-white border border-slate-200">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="giocoTipo" required placeholder="Genere *" class="px-3 py-2 bg-white border border-slate-200">
+              <input type="text" id="giocoPersone" placeholder="Giocatori (es. 2-4)" class="px-3 py-2 bg-white border border-slate-200">
+              <input type="text" id="giocoTopPersone" placeholder="Top giocatori" class="px-3 py-2 bg-white border border-slate-200">
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <input type="text" id="giocoTempo" placeholder="Durata" class="px-3 py-2 bg-white border border-slate-200">
+              <input type="text" id="giocoDifficolta" placeholder="Complessità" class="px-3 py-2 bg-white border border-slate-200">
+              <input type="text" id="giocoEta" placeholder="Età" class="px-3 py-2 bg-white border border-slate-200">
+              <input type="text" id="giocoVoto" placeholder="Voto BGG" class="px-3 py-2 bg-white border border-slate-200">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="giocoPeso" placeholder="Peso (1-5)" class="px-3 py-2 bg-white border border-slate-200">
+              <select id="giocoDisponibile" class="px-3 py-2 bg-white border border-slate-200 font-bold"><option value="SI">Disponibile (SI)</option><option value="NO">In prestito (NO)</option></select>
+              <select id="giocoVisibile" class="px-3 py-2 bg-white border border-slate-200 font-bold"><option value="SI">Visibile (SI)</option><option value="NO">Nascosto (NO)</option></select>
+              <select id="giocoCategoriaPrincipale" class="px-3 py-2 bg-white border border-slate-200 font-bold">
+                <option value="">Auto da genere</option><option value="party">Party Game</option><option value="famiglia">Family</option>
+                <option value="strategia">Strategia</option><option value="avventura">Avventura</option><option value="cooperativo">Cooperativo</option><option value="carte">Carte</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="giocoFoto" placeholder="URL foto copertina" class="px-3 py-2 bg-white border border-slate-200">
+              <input type="text" id="giocoTutorial" placeholder="Link tutorial YouTube" class="px-3 py-2 bg-white border border-slate-200">
+            </div>
+            <textarea id="giocoDescrizione" rows="2" placeholder="Descrizione" class="w-full px-3 py-2 bg-white border border-slate-200"></textarea>
+            <div class="flex gap-2">
+              <button type="submit" id="btnSalvaGiocoStaff" class="bg-orange-600 text-white font-bold py-2 px-5">Salva Gioco</button>
+              <button type="button" onclick="resetFormGiocoStaff()" class="bg-white border border-slate-300 font-bold py-2 px-4">Nuovo / Svuota</button>
+            </div>
+          </form>
+
+          <div class="space-y-2">
+            <input type="text" id="staffFiltroGiochiInput" oninput="renderStaffGiochiLista()" placeholder="Filtra giochi..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 w-full sm:w-64">
+            <div id="staffGiochiLista" class="max-h-72 overflow-y-auto space-y-2"></div>
           </div>
 
-          <div class="border-t border-slate-100 pt-6 space-y-4">
-            <h3 class="text-base font-black text-slate-900">Aggiorna Disponibilità Gioco a Catalogo</h3>
-            <form id="formAggiornaDisponibilita" onsubmit="gestisciAggiornaDisponibilita(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Gioco *</label>
-                <input type="text" id="dispGiocoTitolo" list="listaGiochiSuggest" required placeholder="Nome del gioco" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nuovo Stato *</label>
-                <select id="dispNuovoStato" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                  <option value="true">Disponibile (SI)</option>
-                  <option value="false">In prestito (NO)</option>
-                </select>
-              </div>
-              <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-4 text-xs shadow transition-colors">Salva Stato Gioco</button>
-            </form>
-          </div>
+          <form id="formAggiornaDisponibilita" onsubmit="gestisciAggiornaDisponibilita(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end border-t pt-4">
+            <input type="text" id="dispGiocoTitolo" list="listaGiochiSuggest" required placeholder="Titolo gioco *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+            <select id="dispNuovoStato" class="px-3 py-2 bg-slate-50 border border-slate-200 font-bold"><option value="true">Disponibile (SI)</option><option value="false">In prestito (NO)</option></select>
+            <button type="submit" class="bg-orange-600 text-white font-bold py-2 px-4">Salva Stato Gioco</button>
+          </form>
         </div>
       </div>
     </div>
 
-    <!-- SEZIONE 2: INFO & REGOLAMENTO -->
-    <div id="viewInfo" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
-      <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
-        <div>
-          <h2 class="text-2xl font-black text-slate-900 mb-2">Info & Regolamento Prestito Soci</h2>
-          <p class="text-xs md:text-sm text-slate-600">Benvenuti in <strong>GIOCALTA</strong>, il servizio ludico e di prestito giochi da tavolo riservato ai soci a Caltagirone e dintorni.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div class="bg-amber-50/70 p-4 border border-amber-100 space-y-2">
-            <span class="text-2xl">🎲</span>
-            <h3 class="font-extrabold text-slate-800 text-sm">1. Scegli il Gioco</h3>
-            <p class="text-slate-600 leading-relaxed">Sfoglia il catalogo e controlla giocatori, durata, complessità e disponibilità immediata.</p>
-          </div>
-          <div class="bg-amber-50/70 p-4 border border-amber-100 space-y-2">
-            <span class="text-2xl">💬</span>
-            <h3 class="font-extrabold text-slate-800 text-sm">2. Prenota su WhatsApp</h3>
-            <p class="text-slate-600 leading-relaxed">Clicca sul tasto verde nella scheda del gioco per inviare la richiesta e concordare ritiro e consegna.</p>
-          </div>
-          <div class="bg-amber-50/70 p-4 border border-amber-100 space-y-2">
-            <span class="text-2xl">✨</span>
-            <h3 class="font-extrabold text-slate-800 text-sm">3. Gioca e Restituisci</h3>
-            <p class="text-slate-600 leading-relaxed">Cura componenti e scatola come se fossero tuoi e restituisci il gioco nei tempi concordati.</p>
-          </div>
-        </div>
-      </div>
+    <!-- INFO & CONTATTI & DETTAGLI -->
+    <div id="viewInfo" class="hidden max-w-4xl mx-auto mb-12 bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-4">
+      <h2 class="text-2xl font-black text-slate-900">Info & Regolamento Prestito Soci</h2>
+      <p class="text-xs md:text-sm text-slate-600">GIOCALTA promuove la cultura del gioco da tavolo e il prestito ludico riservato ai soci a Caltagirone.</p>
     </div>
 
-    <!-- SEZIONE 3: CONTATTI -->
-    <div id="viewContatti" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
-      <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
-        <div>
-          <h2 class="text-2xl font-black text-slate-900 mb-2">Contatti & Dove Siamo</h2>
-          <p class="text-xs md:text-sm text-slate-600">Hai dubbi su un titolo, vuoi consigli per una serata o vuoi prenotare un prestito ludico?</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm">
-          <div class="bg-amber-50/50 p-5 border border-amber-100 space-y-3">
-            <h3 class="font-extrabold text-slate-800 text-base">GIOCALTA</h3>
-            <p class="text-slate-600"><strong>📍 Sede:</strong> Caltagirone (CT), Sicilia</p>
-            <p class="text-slate-600"><strong>📱 WhatsApp:</strong> +39 329 224 2750</p>
-            <div class="pt-2">
-              <a href="https://wa.me/393292242750" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 text-xs shadow transition-all">💬 Scrivici su WhatsApp</a>
-            </div>
-          </div>
-          <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col justify-between space-y-4">
-            <div>
-              <h3 class="font-extrabold text-slate-800 text-base mb-1">Orari & Disponibilità</h3>
-              <p class="text-slate-600 text-xs leading-relaxed">Ritiri, consegne e sessioni di gioco si concordano direttamente su WhatsApp in base alla disponibilità del momento.</p>
-            </div>
-            <button type="button" onclick="apriCatalogoPuro()" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-4 text-xs transition-all">Torna al Catalogo ➔</button>
-          </div>
-        </div>
-      </div>
+    <div id="viewContatti" class="hidden max-w-4xl mx-auto mb-12 bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-4">
+      <h2 class="text-2xl font-black text-slate-900">Contatti — GIOCALTA</h2>
+      <p class="text-xs md:text-sm text-slate-600">Sede: Via San Domenico Savio, Caltagirone (CT) • WhatsApp: +39 329 224 2750</p>
+      <a href="https://wa.me/393292242750" target="_blank" rel="noopener noreferrer" class="inline-block bg-emerald-600 text-white font-bold px-4 py-2.5 text-xs">Scrivici su WhatsApp</a>
     </div>
 
-    <!-- SEZIONE 4: SCHEDA DETTAGLIO GIOCO -->
     <div id="viewGioco" class="hidden max-w-4xl mx-auto">
-      <button type="button" onclick="tornaAlCatalogo(true)" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">⬅️ Torna indietro</button>
+      <button onclick="tornaAlCatalogo(true)" class="mb-4 bg-white px-4 py-2 text-xs font-bold border border-amber-200">⬅️ Torna indietro</button>
       <div id="dettaglioGiocoContainer" class="bg-white shadow-md border border-amber-200/60 overflow-hidden mb-12"></div>
     </div>
 
-    <!-- SEZIONE 5: SCHEDA DETTAGLIO EVENTO -->
     <div id="viewEvento" class="hidden max-w-4xl mx-auto">
-      <button type="button" onclick="tornaIndietroEvento()" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">⬅️ Torna indietro</button>
+      <button onclick="tornaIndietroEvento()" class="mb-4 bg-white px-4 py-2 text-xs font-bold border border-amber-200">⬅️ Torna indietro</button>
       <div id="dettaglioEventoContainer" class="bg-white shadow-md border border-amber-200/60 overflow-hidden mb-12 p-6 md:p-8 space-y-6"></div>
     </div>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-400 text-center py-6 px-4 text-xs mt-auto border-t border-slate-800">
-    <p class="font-bold text-slate-300">GIOCALTA • Ludoteca e Prestito Giochi da Tavolo per i Soci | Caltagirone</p>
-    <p class="mt-1 text-[11px] text-slate-500">Catalogo sincronizzato in tempo reale con Google Sheets</p>
-    <div class="mt-3 pt-3 text-[11px] flex flex-wrap items-center justify-center gap-4 border-t border-slate-800/60">
-      <span>GIOCALTA — Caltagirone (CT)</span>
-      <button type="button" onclick="apriInformativaGiocalta('privacy')" class="underline hover:text-slate-200">Privacy Policy</button>
-      <button type="button" onclick="apriInformativaGiocalta('cookie')" class="underline hover:text-slate-200">Cookie Policy</button>
-    </div>
-  </footer>
-
   <!-- MODAL MODIFICA SOCIO STAFF -->
-  <div id="modalModificaSocio" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalModificaSocio" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-xl border border-amber-200 shadow-2xl w-full max-w-md overflow-hidden">
       <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
         <h3 class="font-black text-slate-900 text-sm">Modifica dati socio</h3>
-        <button type="button" onclick="chiudiModificaSocioStaff()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">&times;</button>
+        <button type="button" onclick="chiudiModificaSocioStaff()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
       </div>
-      <form id="formModificaSocioStaff" onsubmit="salvaModificaSocioStaff(event)" class="p-5 space-y-3.5 text-xs">
+      <form id="formModificaSocioStaff" onsubmit="salvaModificaSocioStaff(event)" class="p-5 space-y-3 text-xs">
         <input type="hidden" id="editSocioRiga">
-        <div>
-          <label for="editSocioNome" class="block font-bold text-slate-700 mb-1">Nome e Cognome</label>
-          <input type="text" id="editSocioNome" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
-        </div>
-        <div>
-          <label for="editSocioEmail" class="block font-bold text-slate-700 mb-1">Email</label>
-          <input type="email" id="editSocioEmail" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
-        </div>
-        <div>
-          <label for="editSocioTelefono" class="block font-bold text-slate-700 mb-1">Telefono / WhatsApp</label>
-          <input type="text" id="editSocioTelefono" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
-        </div>
-        <div>
-          <label for="editSocioStato" class="block font-bold text-slate-700 mb-1">Stato socio</label>
-          <select id="editSocioStato" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-orange-500">
-            <option value="Attivo">Attivo</option>
-            <option value="Registrato">Registrato</option>
-            <option value="Sospeso">Sospeso</option>
-            <option value="In attesa">In attesa</option>
-          </select>
-        </div>
+        <input type="text" id="editSocioNome" required placeholder="Nome e Cognome" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        <input type="email" id="editSocioEmail" required placeholder="Email" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        <input type="text" id="editSocioTelefono" placeholder="Telefono" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        <select id="editSocioStato" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+          <option value="Attivo">Attivo</option>
+          <option value="Registrato">Registrato</option>
+          <option value="Sospeso">Sospeso</option>
+          <option value="In attesa">In attesa</option>
+        </select>
         <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="chiudiModificaSocioStaff()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">Annulla</button>
-          <button type="submit" id="btnSalvaModificaSocio" class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-black">Salva modifiche</button>
+          <button type="button" onclick="chiudiModificaSocioStaff()" class="px-3.5 py-2 rounded-lg border border-slate-300 font-bold">Annulla</button>
+          <button type="submit" id="btnSalvaModificaSocio" class="px-4 py-2 rounded-lg bg-orange-600 text-white font-black">Salva modifiche</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- SCRIPT LOGICA PRINCIPALE -->
-  <script>
-    const SPREADSHEET_ID = '1ALGM_zFq0ES2E_evYvDP9bCw-_OkbMC7RQe_zSrGeEE';
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1eDMtIft51K5Ur49-WCKUC7SYu_WkBEYOhq4Q/exec';
-    const NUMERO_WHATSAPP = '393292242750';
-    const EMAIL_ASSOCIAZIONE = 'info@giocalta.it';
-
-    let giochiData = [];
-    let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]');
-    let newsData = [];
-    let newsAutoScrollTimer = null;
-    let preferitiIds = JSON.parse(localStorage.getItem('giocalta_preferiti') || '[]');
-    let preferitiGlobaliMap = {};
-    let sondaggiData = [];
-    let votiUtenteMap = JSON.parse(localStorage.getItem('giocalta_voti_sondaggi') || '{}');
-    let savedScrollPosition = 0;
-    let ultimaSezioneVisitata = 'home';
-
-    let staffSessionPassword = '';
-    let staffAuthenticated = false;
-    let staffSociList = [];
-    let staffNoleggiList = [];
-    let staffGiochiList = [];
-    let staffTentativiFalliti = 0;
-    let staffBloccatoFinoA = 0;
-    let staffUltimoAttivo = Date.now();
-    const STAFF_TIMEOUT_MS = 30 * 60 * 1000;
-    let mostraSoloNoleggiati = false;
-    let votoInCorso = false;
-    let captchaRisultatoCorretto = 0;
-
-    function apriCatalogoPuro() {
-      cambiaSezione('catalogo');
-    }
-
-    function toccaAttivitaStaff() {
-      staffUltimoAttivo = Date.now();
-    }
-
-    function verificaSessioneStaffAttiva() {
-      if (!staffAuthenticated || !staffSessionPassword) return false;
-      if (Date.now() - staffUltimoAttivo > STAFF_TIMEOUT_MS) {
-        staffSessionPassword = '';
-        staffAuthenticated = false;
-        mostraFeedbackStaff('Sessione Staff scaduta dopo 30 minuti. Reinserisci la password.', 'err');
-        return false;
-      }
-      toccaAttivitaStaff();
-      return true;
-    }
-
-    function chiamaAppsScript(payload) {
-      return fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).then(res => res.json());
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-    }
-
-    function formattaDataItaliana(dataStr) {
-      if (!dataStr) return '';
-      let s = String(dataStr).trim();
-      let matchIso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (matchIso) return `${matchIso[3]}/${matchIso[2]}/${matchIso[1]}`;
-      let d = new Date(s);
-      if (!isNaN(d.getTime())) {
-        let gg = String(d.getDate()).padStart(2, '0');
-        let mm = String(d.getMonth() + 1).padStart(2, '0');
-        let aaaa = d.getFullYear();
-        return `${gg}/${mm}/${aaaa}`;
-      }
-      return s;
-    }
-
-    function apriInformativaGiocalta(tipo) {
-      const isCookie = tipo === 'cookie';
-      const titolo = isCookie ? 'Cookie Policy — GIOCALTA' : 'Privacy Policy — GIOCALTA';
-      const testo = isCookie
-        ? 'GIOCALTA utilizza esclusivamente tecnologie tecniche e locali necessarie al funzionamento del catalogo, delle preferenze di navigazione e dei sondaggi della community, senza profilazione pubblicitaria invasiva. I link esterni (come WhatsApp, social network o servizi collegati) aprono piattaforme terze soggette alle rispettive informative.'
-        : 'GIOCALTA tratta i dati forniti dagli utenti e dai soci (es. richieste di prestito ludico, iscrizione, preferenze o partecipazione a sondaggi) unicamente per gestire le attività ludiche e associative a Caltagirone nel rispetto del Regolamento UE 2016/679 (GDPR). Non vengono ceduti dati a terzi per finalità commerciali.';
-
-      let modal = document.getElementById('giocaltaLegalModal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'giocaltaLegalModal';
-        modal.className = 'fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4';
-        document.body.appendChild(modal);
-      }
-
-      modal.innerHTML = `
-        <div class="bg-white border border-amber-200 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 text-slate-800">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <h3 class="font-black text-base text-slate-900">${escapeHtml(titolo)}</h3>
-            <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="text-slate-400 hover:text-slate-800 font-bold px-2 py-1">✕</button>
-          </div>
-          <p class="text-sm leading-relaxed text-slate-600">${escapeHtml(testo)}</p>
-          <div class="pt-2 flex justify-end">
-            <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="bg-slate-900 hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-lg">Chiudi</button>
-          </div>
-        </div>
-      `;
-      modal.classList.remove('hidden');
-    }
-
-    function aggiornaContatorePreferiti() {
-      const badge = document.getElementById('prefCounterBadge');
-      const countArea = document.getElementById('countPrefArea');
-      if (badge) {
-        if (preferitiIds.length > 0) {
-          badge.textContent = preferitiIds.length;
-          badge.classList.remove('hidden');
-        } else {
-          badge.classList.add('hidden');
-        }
-      }
-      if (countArea) countArea.textContent = preferitiIds.length;
-    }
-
-    function togglePreferito(idGioco, event) {
-      if (event) event.stopPropagation();
-      const socioLoggato = localStorage.getItem('giocalta_socio_corrente');
-      if (!socioLoggato) {
-        alert("⚠️ Devi effettuare il login nell'Area Soci per mettere o togliere i giochi dai preferiti!");
-        cambiaSezione('registrazione');
-        return;
-      }
-      let socio = JSON.parse(socioLoggato);
-      let isCurrentlyFav = preferitiIds.includes(idGioco);
-      let nuovaAzione = isCurrentlyFav ? 'rimuovi' : 'aggiungi';
-
-      if (isCurrentlyFav) {
-        preferitiIds = preferitiIds.filter(id => id !== idGioco);
-        preferitiGlobaliMap[idGioco] = Math.max(0, (preferitiGlobaliMap[idGioco] || 1) - 1);
-      } else {
-        preferitiIds.push(idGioco);
-        preferitiGlobaliMap[idGioco] = (preferitiGlobaliMap[idGioco] || 0) + 1;
-      }
-      localStorage.setItem('giocalta_preferiti', JSON.stringify(preferitiIds));
-      aggiornaContatorePreferiti();
-
-      if (!document.getElementById('viewCatalogo').classList.contains('hidden')) applicaFiltri();
-      if (!document.getElementById('viewPreferiti').classList.contains('hidden')) renderPreferiti();
-      if (!document.getElementById('viewHome').classList.contains('hidden')) renderHomeContenuti();
-      if (!document.getElementById('viewRegistrazione').classList.contains('hidden')) renderPreferitiAreaPersonale();
-      if (!document.getElementById('viewGioco').classList.contains('hidden')) mostraDettaglioGioco(idGioco, false);
-
-      chiamaAppsScript({
-        action: 'votaPreferito',
-        emailSocio: socio.email,
-        idGioco: idGioco,
-        tipo: nuovaAzione
-      }).then(() => { caricaPreferitiGlobali(); }).catch(err => console.error(err));
-    }
-
-    function caricaPreferitiGlobali() {
-      fetch(APPS_SCRIPT_URL + '?action=getPreferiti')
-        .then(res => res.json())
-        .then(rows => {
-          const nuovaMappa = {};
-          if (Array.isArray(rows) && rows.length > 1) {
-            for (let i = 1; i < rows.length; i++) {
-              const idG = String(rows[i][0] || '').trim();
-              const voti = parseInt(rows[i][1], 10) || 0;
-              if (idG) nuovaMappa[idG] = voti;
-            }
-          }
-          preferitiGlobaliMap = nuovaMappa;
-          if (!document.getElementById('viewHome').classList.contains('hidden')) renderHomeContenuti();
-          if (!document.getElementById('viewCatalogo').classList.contains('hidden')) applicaFiltri();
-          if (!document.getElementById('viewPreferiti').classList.contains('hidden')) renderPreferiti();
-        })
-        .catch(() => {});
-    }
-
-    function caricaSondaggi() {
-      fetch(APPS_SCRIPT_URL + '?action=getSondaggi')
-        .then(res => res.json())
-        .then(data => {
-          sondaggiData = Array.isArray(data) ? data : [];
-          renderSondaggiHome();
-          if (!document.getElementById('viewRegistrazione').classList.contains('hidden')) {
-            caricaSondaggiAreaPersonale();
-          }
-        })
-        .catch(() => {});
-    }
-
-    function renderSondaggiHome() {
-      const box = document.getElementById('boxSondaggiLista');
-      if (!box) return;
-      if (!sondaggiData || sondaggiData.length === 0) {
-        box.innerHTML = '<p class="text-slate-400 text-xs">Nessun sondaggio attivo al momento.</p>';
-        return;
-      }
-
-      let html = '';
-      sondaggiData.forEach(s => {
-        let totVoti = s.opzioni.reduce((acc, o) => acc + (parseInt(o.voti, 10) || 0), 0);
-        let opzioniHtml = '';
-        s.opzioni.forEach(opz => {
-          let votiOpz = parseInt(opz.voti, 10) || 0;
-          let perc = totVoti > 0 ? Math.round((votiOpz / totVoti) * 100) : 0;
-          opzioniHtml += `
-            <div class="w-full text-left p-2.5 bg-white/95 border border-amber-200 rounded mb-2 shadow-xs">
-              <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1">
-                <span>${escapeHtml(opz.testo)}</span>
-                <span class="text-orange-600 font-black">${perc}% (${votiOpz} voti)</span>
-              </div>
-              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                <div class="bg-orange-600 h-2 transition-all duration-300" style="width: ${perc}%"></div>
-              </div>
-            </div>
-          `;
-        });
-
-        let stileCard = "bg-amber-50/40 p-4 border border-amber-200/80 rounded relative overflow-hidden";
-        let overlayHtml = '';
-        if (s.sfondo) {
-          let sfondoPulito = pulisciUrlFoto(s.sfondo);
-          let opacita = s.trasparenza !== '' && s.trasparenza !== undefined ? s.trasparenza : '0.8';
-          if (sfondoPulito.startsWith('http') || sfondoPulito.includes('drive.google.com') || sfondoPulito.includes('lh3.googleusercontent.com')) {
-            stileCard = "p-4 border border-amber-200/80 rounded relative overflow-hidden bg-cover bg-center";
-            overlayHtml = `<div class="absolute inset-0 bg-white pointer-events-none" style="opacity: ${opacita};"></div>`;
-          } else {
-            stileCard = "p-4 border border-amber-200/80 rounded relative overflow-hidden";
-            overlayHtml = `<div class="absolute inset-0 pointer-events-none" style="background-color: ${escapeHtml(s.sfondo)}; opacity: ${opacita};"></div>`;
-          }
-        }
-
-        html += `
-          <div class="${stileCard}">
-            ${overlayHtml}
-            <div class="relative z-10">
-              <h3 class="font-black text-slate-900 text-sm mb-3 flex items-center justify-between gap-2">
-                <span>${escapeHtml(s.titolo)}</span>
-                <span class="text-[10px] font-bold text-slate-600 bg-white/90 px-2 py-0.5 rounded border border-amber-200 shrink-0">Totale: ${totVoti} voti</span>
-              </h3>
-              <div>${opzioniHtml}</div>
-            </div>
-          </div>
-        `;
-      });
-      box.innerHTML = html;
-    }
-
-    function caricaSondaggiAreaPersonale() {
-      const container = document.getElementById('sondaggiSocioContainer');
-      if (!container) return;
-      if (!sondaggiData || sondaggiData.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-400">Nessun sondaggio attivo al momento.</p>';
-        return;
-      }
-
-      let html = '';
-      sondaggiData.forEach(s => {
-        let haGiaVotato = votiUtenteMap[s.id] !== undefined;
-        let opzioneScelta = votiUtenteMap[s.id];
-        let opzioniHtml = '';
-        s.opzioni.forEach((opz, idx) => {
-          let isSelected = (haGiaVotato && opzioneScelta === idx);
-          opzioniHtml += `
-            <button type="button" onclick="votaSondaggioSocio('${escapeHtml(s.id)}', ${idx})"
-                    class="w-full text-left p-2.5 border rounded mb-2 text-xs font-bold flex items-center justify-between transition-all ${isSelected ? 'bg-orange-600 text-white border-orange-600 shadow' : 'bg-white text-slate-800 border-amber-200 hover:bg-amber-50'}">
-              <span>${escapeHtml(opz.testo)}</span>
-              ${isSelected ? '<span class="text-[10px] bg-white/20 px-2 py-0.5 rounded font-black">✓ Votato</span>' : '<span class="text-[10px] text-orange-600 font-bold">Vota</span>'}
-            </button>
-          `;
-        });
-        html += `
-          <div class="bg-amber-50/40 p-4 border border-amber-200/80 rounded">
-            <h4 class="font-black text-slate-900 text-xs md:text-sm mb-2">${escapeHtml(s.titolo)}</h4>
-            <div>${opzioniHtml}</div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
-
-    function votaSondaggioSocio(idSondaggio, opzioneIdx) {
-      if (votoInCorso) return;
-      const socioLoggato = localStorage.getItem('giocalta_socio_corrente');
-      if (!socioLoggato) {
-        alert("⚠️ Devi essere loggato nell'Area Soci per votare.");
-        return;
-      }
-      if (votiUtenteMap[idSondaggio] !== undefined) {
-        alert("⚠️ Hai già votato questo sondaggio!");
-        return;
-      }
-
-      const sondaggio = sondaggiData.find(item => item.id === idSondaggio);
-      const opzObj = (sondaggio && sondaggio.opzioni && sondaggio.opzioni[opzioneIdx]) ? sondaggio.opzioni[opzioneIdx] : null;
-      const idOpzione = opzObj && opzObj.id ? opzObj.id : ('OPZ-' + (opzioneIdx + 1));
-
-      votoInCorso = true;
-      let socio = JSON.parse(socioLoggato);
-
-      chiamaAppsScript({
-        action: 'votaSondaggio',
-        idSondaggio: idSondaggio,
-        idOpzione: idOpzione,
-        opzioneIdx: opzioneIdx,
-        emailSocio: socio.email
-      }).then(response => {
-        votoInCorso = false;
-        if (response && response.status === 'già_votato') {
-          votiUtenteMap[idSondaggio] = opzioneIdx;
-          localStorage.setItem('giocalta_voti_sondaggi', JSON.stringify(votiUtenteMap));
-          alert("Hai già votato questo sondaggio!");
-          caricaSondaggi();
-        } else if (response && response.status === 'success') {
-          votiUtenteMap[idSondaggio] = opzioneIdx;
-          localStorage.setItem('giocalta_voti_sondaggi', JSON.stringify(votiUtenteMap));
-          alert("Voto registrato con successo!");
-          caricaSondaggi();
-        } else {
-          alert("Errore: " + ((response && response.message) || "Impossibile registrare il voto."));
-        }
-      }).catch(() => {
-        votoInCorso = false;
-        alert("Errore di connessione durante il voto.");
-      });
-    }
-
-    function togglePasswordInChiaro() {
-      const spanPass = document.getElementById('profiloPassword');
-      const btnPass = document.getElementById('btnMostraPass');
-      const socioLoggato = JSON.parse(localStorage.getItem('giocalta_socio_corrente') || '{}');
-      if (spanPass.innerText === "••••••••") {
-        spanPass.innerText = socioLoggato.password || 'Non disponibile';
-        btnPass.innerText = "Nascondi";
-      } else {
-        spanPass.innerText = "••••••••";
-        btnPass.innerText = "Mostra";
-      }
-    }
-
-    function cambiaPasswordSocio() {
-      const nuovaPass = document.getElementById('nuovaPasswordInput').value.trim();
-      const msgBox = document.getElementById('cambioPassMessaggio');
-      const socioLoggato = JSON.parse(localStorage.getItem('giocalta_socio_corrente') || '{}');
-
-      if (!nuovaPass || nuovaPass.length < 4) {
-        msgBox.textContent = "Inserisci una password valida (almeno 4 caratteri).";
-        msgBox.className = "text-xs font-bold p-2 text-center bg-red-50 text-red-700 border border-red-200";
-        msgBox.classList.remove('hidden');
-        return;
-      }
-
-      msgBox.textContent = "Aggiornamento password in corso...";
-      msgBox.className = "text-xs font-bold p-2 text-center bg-blue-50 text-blue-700 border border-blue-200";
-      msgBox.classList.remove('hidden');
-
-      chiamaAppsScript({
-        action: 'cambiaPassword',
-        email: socioLoggato.email,
-        nuovaPassword: nuovaPass
-      }).then(response => {
-        if (response && response.status === 'success') {
-          msgBox.textContent = "Password aggiornata con successo!";
-          msgBox.className = "text-xs font-bold p-2 text-center bg-emerald-50 text-emerald-700 border border-emerald-200";
-          socioLoggato.password = nuovaPass;
-          localStorage.setItem('giocalta_socio_corrente', JSON.stringify(socioLoggato));
-          document.getElementById('nuovaPasswordInput').value = '';
-          document.getElementById('profiloPassword').innerText = nuovaPass;
-        } else {
-          msgBox.textContent = "Errore: " + ((response && response.message) || "Impossibile aggiornare.");
-          msgBox.className = "text-xs font-bold p-2 text-center bg-red-50 text-red-700 border border-red-200";
-        }
-      }).catch(() => {
-        msgBox.textContent = "Errore di connessione.";
-        msgBox.className = "text-xs font-bold p-2 text-center bg-red-50 text-red-700 border border-red-200";
-      });
-    }
-
-    function caricaNoleggiSocio() {
-      const socioLoggato = localStorage.getItem('giocalta_socio_corrente');
-      if (!socioLoggato) return;
-      let socio = JSON.parse(socioLoggato);
-
-      fetch(APPS_SCRIPT_URL + '?action=getNoleggi')
-        .then(res => res.json())
-        .then(data => {
-          const container = document.getElementById('mieiNoleggiContainer');
-          if (!container) return;
-          let mieiNoleggi = [];
-          if (Array.isArray(data) && data.length > 1) {
-            for (let i = 1; i < data.length; i++) {
-              let idSocioCol = String(data[i][0] || '').trim();
-              let statoCol = String(data[i][3] || 'In corso').trim();
-              if ((idSocioCol.toLowerCase() === socio.email.toLowerCase() || idSocioCol.toLowerCase() === String(socio.id || '').toLowerCase()) && statoCol.toLowerCase() !== 'restituito') {
-                mieiNoleggi.push({
-                  gioco: data[i][1],
-                  data: formattaDataItaliana(data[i][2]),
-                  stato: statoCol
-                });
-              }
-            }
-          }
-
-          if (mieiNoleggi.length === 0) {
-            container.innerHTML = '<p class="text-xs text-slate-600">Non hai prestiti attivi in questo momento. Scegli un gioco dal catalogo e prenotalo via WhatsApp!</p>';
-          } else {
-            container.innerHTML = '<div class="space-y-2">' + mieiNoleggi.map(n => `
-              <div class="bg-white p-3 border border-amber-200 flex items-center justify-between shadow-sm">
-                <div>
-                  <span class="font-black text-slate-900 text-xs block">🎲 ${escapeHtml(n.gioco)}</span>
-                  <span class="text-[10px] text-slate-500">Data: ${escapeHtml(n.data)}</span>
-                </div>
-                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-1">${escapeHtml(n.stato)}</span>
-              </div>
-            `).join('') + '</div>';
-          }
-        }).catch(err => console.error(err));
-    }
-
-    function scorriCarosello(idElemento, quantita) {
-      const el = document.getElementById(idElemento);
-      if (el) el.scrollBy({ left: quantita, behavior: 'smooth' });
-    }
-
-    function caricaNewsLudiche() {
-      const grid = document.getElementById('newsGrid');
-      if (!grid) return;
-
-      fetch(APPS_SCRIPT_URL + '?action=news')
-        .then(r => r.json())
-        .then(data => {
-          const lista = Array.isArray(data) ? data : (data.news || []);
-          let articoli = lista.map(item => {
-            const testoPulito = (item.descrizione || '').replace(/<[^>]*>?/gm, '').trim();
-            return {
-              titolo: item.titolo || 'Novità dal mondo dei giochi da tavolo',
-              link: item.link || '#',
-              data: item.data || '',
-              fonte: item.fonte || 'News Ludiche',
-              estratto: testoPulito.slice(0, 120) + (testoPulito.length > 120 ? '...' : ''),
-              foto: item.immagine || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'
-            };
-          });
-
-          if (articoli.length === 0) {
-            articoli = [{
-              titolo: 'Novità editoriali e nuove uscite sul catalogo GIOCALTA',
-              link: '#catalogo',
-              data: 'Aggiornato oggi',
-              fonte: 'GIOCALTA',
-              estratto: 'Scopri gli ultimi giochi da tavolo disponibili per il prestito ai soci e le prossime serate ludiche a Caltagirone.',
-              foto: 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'
-            }];
-          }
-
-          newsData = articoli.slice(0, 10);
-          renderNewsLudiche();
-          avviaAutoScrollNews();
-        }).catch(() => {
-          grid.innerHTML = '<p class="text-slate-400 text-xs py-4 px-2">Notizie temporaneamente non disponibili.</p>';
-        });
-    }
-
-    function renderNewsLudiche() {
-      const grid = document.getElementById('newsGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      newsData.forEach(n => {
-        const card = document.createElement('a');
-        card.href = n.link;
-        if (n.link.startsWith('http')) {
-          card.target = '_blank';
-          card.rel = 'noopener noreferrer';
-        }
-        card.className = "bg-white border border-amber-200/80 shadow-sm w-[280px] md:w-[320px] shrink-0 flex flex-col overflow-hidden cursor-pointer group hover:shadow-md transition-all";
-        card.innerHTML = `
-          <div class="h-44 md:h-48 bg-slate-100 overflow-hidden relative shadow-inner">
-            <img src="${escapeHtml(n.foto)}" alt="${escapeHtml(n.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'">
-            <span class="absolute top-2 left-2 bg-orange-600 text-white text-[10px] px-2 py-0.5 font-black uppercase shadow">${escapeHtml(n.fonte)}</span>
-          </div>
-          <div class="p-3.5 flex flex-col justify-between flex-grow gap-2">
-            <div>
-              <span class="text-[10px] font-bold text-slate-400 block">${escapeHtml(n.data)}</span>
-              <h4 class="font-extrabold text-slate-800 text-sm mt-1 line-clamp-2 group-hover:text-orange-600 transition-colors">${escapeHtml(n.titolo)}</h4>
-              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(n.estratto)}</p>
-            </div>
-            <span class="text-[11px] font-bold text-orange-600 pt-1">Leggi articolo ➔</span>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function avviaAutoScrollNews() {
-      fermaAutoScrollNews();
-      const grid = document.getElementById('newsGrid');
-      if (!grid || !Array.isArray(newsData) || newsData.length <= 1) return;
-      newsAutoScrollTimer = setInterval(() => {
-        const viewHome = document.getElementById('viewHome');
-        if (!viewHome || viewHome.classList.contains('hidden')) return;
-        const maxScroll = grid.scrollWidth - grid.clientWidth;
-        if (maxScroll <= 0) return;
-        if (grid.scrollLeft >= maxScroll - 10) {
-          grid.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          grid.scrollBy({ left: 320, behavior: 'smooth' });
-        }
-      }, 4500);
-    }
-
-    function fermaAutoScrollNews() {
-      if (newsAutoScrollTimer) {
-        clearInterval(newsAutoScrollTimer);
-        newsAutoScrollTimer = null;
-      }
-    }
-
-    function popolaDropdownGeneriSpecifici() {
-      const selectSpec = document.getElementById('specificCategoryFilter');
-      if (!selectSpec) return;
-      const valoreAttuale = selectSpec.value;
-      const mappaGeneri = new Map();
-
-      giochiData.forEach(g => {
-        if (!g || !g.tipo) return;
-        String(g.tipo)
-          .split(',')
-          .map(parte => parte.trim())
-          .filter(Boolean)
-          .forEach(singoloGenere => {
-            const chiave = singoloGenere.toLowerCase();
-            if (!mappaGeneri.has(chiave)) {
-              mappaGeneri.set(chiave, singoloGenere);
-            }
-          });
-      });
-
-      const generiUnici = Array.from(mappaGeneri.values()).sort((a, b) => a.localeCompare(b, 'it'));
-      selectSpec.innerHTML = '<option value="">Tutti i generi</option>';
-      generiUnici.forEach(genere => {
-        const opt = document.createElement('option');
-        opt.value = genere;
-        opt.textContent = genere;
-        selectSpec.appendChild(opt);
-      });
-
-      if (valoreAttuale && Array.from(selectSpec.options).some(o => o.value === valoreAttuale)) {
-        selectSpec.value = valoreAttuale;
-      } else {
-        selectSpec.value = '';
-      }
-    }
-
-    function cambiaSezione(nomeSezione) {
-      ultimaSezioneVisitata = nomeSezione;
-      window.location.hash = nomeSezione;
-
-      const filterModal = document.getElementById('filterModal');
-      if (filterModal) filterModal.classList.add('hidden');
-
-      ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewGioco', 'viewEvento'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-      });
-
-      const stickyContainer = document.getElementById('stickySearchContainer');
-
-      ['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'staff', 'info', 'contatti'].forEach(s => {
-        const btn = document.getElementById('nav-' + s);
-        if (btn) {
-          btn.classList.remove('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-          btn.classList.add('text-amber-100', 'font-semibold');
-        }
-      });
-
-      const activeNav = document.getElementById('nav-' + nomeSezione);
-      if (activeNav) {
-        activeNav.classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        activeNav.classList.remove('text-amber-100', 'font-semibold');
-      }
-
-      if (nomeSezione === 'home') {
-        document.getElementById('viewHome').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        renderHomeContenuti();
-        caricaSondaggi();
-        caricaPreferitiGlobali();
-        avviaAutoScrollNews();
-        window.scrollTo(0, 0);
-      } else if (nomeSezione === 'catalogo') {
-        document.getElementById('viewCatalogo').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.remove('hidden');
-        applicaFiltri();
-      } else if (nomeSezione === 'galleria') {
-        document.getElementById('viewGalleria').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        renderPaginaGalleria();
-        window.scrollTo(0, 0);
-      } else if (nomeSezione === 'preferiti') {
-        document.getElementById('viewPreferiti').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        renderPreferiti();
-        window.scrollTo(0, 0);
-      } else if (nomeSezione === 'registrazione') {
-        document.getElementById('viewRegistrazione').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        caricaSondaggi();
-        verificaStatoSessioneSocio();
-        window.scrollTo(0, 0);
-      } else if (nomeSezione === 'staff') {
-        document.getElementById('viewStaff').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        aggiornaVistaStaff();
-        window.scrollTo(0, 0);
-      } else if (nomeSezione === 'info') {
-        document.getElementById('viewInfo').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        window.scrollTo(0, 0);
-      } else if (nomeSezione === 'contatti') {
-        document.getElementById('viewContatti').classList.remove('hidden');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        window.scrollTo(0, 0);
-      }
-    }
-
-    function gestisciClickAreaSoci() {
-      cambiaSezione('registrazione');
-    }
-
-    window.addEventListener('popstate', function(e) {
-      if (e.state && e.state.vista === 'dettaglio') {
-        mostraDettaglioGioco(e.state.giocoId, false);
-      } else if (e.state && e.state.vista === 'evento') {
-        mostraDettaglioEvento(e.state.eventoId, false);
-      } else {
-        ['viewGioco', 'viewEvento', 'viewInfo', 'viewContatti', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewHome', 'viewCatalogo'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.classList.add('hidden');
-        });
-        const stickyContainer = document.getElementById('stickySearchContainer');
-
-        if (ultimaSezioneVisitata === 'catalogo') {
-          document.getElementById('viewCatalogo').classList.remove('hidden');
-          if (stickyContainer) stickyContainer.classList.remove('hidden');
-          window.scrollTo(0, savedScrollPosition);
-        } else if (ultimaSezioneVisitata === 'preferiti') {
-          document.getElementById('viewPreferiti').classList.remove('hidden');
-          if (stickyContainer) stickyContainer.classList.add('hidden');
-          window.scrollTo(0, savedScrollPosition);
-        } else if (ultimaSezioneVisitata === 'registrazione') {
-          document.getElementById('viewRegistrazione').classList.remove('hidden');
-          if (stickyContainer) stickyContainer.classList.add('hidden');
-          window.scrollTo(0, 0);
-        } else if (ultimaSezioneVisitata === 'staff') {
-          document.getElementById('viewStaff').classList.remove('hidden');
-          if (stickyContainer) stickyContainer.classList.add('hidden');
-          window.scrollTo(0, 0);
-        } else {
-          document.getElementById('viewHome').classList.remove('hidden');
-          if (stickyContainer) stickyContainer.classList.add('hidden');
-          window.scrollTo(0, 0);
-        }
-      }
-    });
-
-    function tornaAlCatalogo(usaHistoryBack) {
-      if (usaHistoryBack) window.history.back();
-      else cambiaSezione('catalogo');
-    }
-
-    function tornaIndietroEvento() {
-      cambiaSezione(ultimaSezioneVisitata);
-    }
-
-    function toggleFiltriModale() {
-      document.getElementById('filterModal').classList.toggle('hidden');
-    }
-
-    document.addEventListener('click', function(e) {
-      const modal = document.getElementById('filterModal');
-      const btn = document.getElementById('btnToggleFiltri');
-      if (modal && !modal.classList.contains('hidden')) {
-        if (!modal.contains(e.target) && (!btn || !btn.contains(e.target))) {
-          modal.classList.add('hidden');
-        }
-      }
-    });
-
-    function applicaFiltriModal() {
-      toggleFiltriModale();
-      applicaFiltri();
-    }
-
-    function azzeraFiltriModal() {
-      document.getElementById('mainCategoryFilter').value = '';
-      document.getElementById('specificCategoryFilter').value = '';
-      document.getElementById('playersFilter').value = '';
-      document.getElementById('timeFilter').value = '';
-      document.getElementById('difficultyFilter').value = '';
-      document.getElementById('minRatingFilter').value = '';
-      document.getElementById('statusFilter').value = '';
-      document.getElementById('sortOrder').value = 'recenti';
-      applicaFiltri();
-    }
-
-    function azzeraFiltri() {
-      const box = document.getElementById('searchBoxVisibile');
-      const inp = document.getElementById('searchInput');
-      if (box) box.textContent = '';
-      if (inp) inp.value = '';
-      azzeraFiltriModal();
-    }
-
-    function generaSlug(testo) {
-      return String(testo || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
-    }
-
-    function pulisciValore(val) {
-      if (!val) return '';
-      if (val.indexOf('Date(') !== -1) {
-        const parts = val.split(',');
-        if (parts.length >= 3) return parts[2].replace(/\)/g, '').trim();
-      }
-      return val;
-    }
-
-    function pulisciUrlFoto(url) {
-      if (!url) return '';
-      let clean = url.trim();
-      let matchUrl = clean.match(/(https?:\/\/[^\s"']+)/i);
-      if (matchUrl) clean = matchUrl[1];
-      if (clean.indexOf('drive.google.com') !== -1) {
-        let matchId = clean.match(/\/d\/([^\/]+)/) || clean.match(/id=([^&]+)/);
-        if (matchId && matchId[1]) return 'https://lh3.googleusercontent.com/d/' + matchId[1] + '=s800';
-      }
-      return clean;
-    }
-
-    function ottieniLinkTutorial(cellObj, titoloGioco) {
-      if (!cellObj) return '';
-      let valV = (cellObj.v !== null && cellObj.v !== undefined) ? String(cellObj.v).trim() : '';
-      let valF = (cellObj.f !== null && cellObj.f !== undefined) ? String(cellObj.f).trim() : '';
-      let matchV = valV.match(/(https?:\/\/[^\s"']+)/i);
-      if (matchV) return matchV[1];
-      let matchF = valF.match(/(https?:\/\/[^\s"']+)/i);
-      if (matchF) return matchF[1];
-      if (valV.indexOf('youtube.com') !== -1 || valV.indexOf('youtu.be') !== -1) {
-        return valV.startsWith('http') ? valV : 'https://' + valV;
-      }
-      if (titoloGioco && valV !== '') {
-        return 'https://www.youtube.com/results?search_query=' + encodeURIComponent('tutorial ' + titoloGioco + ' gioco da tavolo');
-      }
-      return '';
-    }
-
-    function estraiMinuti(tempoStr) {
-      if (!tempoStr) return 0;
-      let str = tempoStr.toLowerCase();
-      if (str.includes('h') || str.includes('ora') || str.includes('ore')) {
-        let matches = str.match(/(\d+[\.,]?\d*)/g);
-        if (matches && matches.length > 0) {
-          let maxVal = Math.max(...matches.map(n => parseFloat(n.replace(',', '.'))));
-          return Math.round(maxVal * 60);
-        }
-      }
-      let numMatches = str.match(/\d+/g);
-      if (numMatches && numMatches.length > 0) return Math.max(...numMatches.map(n => parseInt(n, 10)));
-      return 0;
-    }
-
-    function verificaCompatibilitaGiocatori(personeStr, reqCount) {
-      if (!personeStr || personeStr === '-') return true;
-      let target = parseInt(reqCount, 10);
-      let numbers = personeStr.match(/\d+/g);
-      if (!numbers || numbers.length === 0) return true;
-      let nums = numbers.map(n => parseInt(n, 10));
-      let minP = Math.min(...nums);
-      let maxP = Math.max(...nums);
-      if (reqCount === '6+') return maxP >= 6;
-      if (nums.length === 1) {
-        if (personeStr.includes('+')) return target >= minP;
-        return target === minP;
-      }
-      return target >= minP && target <= maxP;
-    }
-
-    function convertiDataInTimestamp(giorno, mese, anno) {
-      let g = parseInt(giorno, 10) || 1;
-      let a = parseInt(anno, 10) || 2026;
-      let mesiMap = { 'gen': 0, 'feb': 1, 'mar': 2, 'apr': 3, 'mag': 4, 'giu': 5, 'lug': 6, 'ago': 7, 'set': 8, 'ott': 9, 'nov': 10, 'dic': 11 };
-      let mStr = (mese || '').toLowerCase().substring(0, 3);
-      let m = mesiMap[mStr] !== undefined ? mesiMap[mStr] : 0;
-      return new Date(a, m, g).getTime();
-    }
-
-    function normalizzaCategoriaPrincipale(catRaw) {
-      const c = String(catRaw || '').trim().toLowerCase();
-      if (!c) return '';
-      if (c.includes('party')) return 'party';
-      if (c.includes('famiglia') || c.includes('family')) return 'famiglia';
-      if (c.includes('strateg')) return 'strategia';
-      if (c.includes('avvent') || c.includes('tematic')) return 'avventura';
-      if (c.includes('cooperat')) return 'cooperativo';
-      if (c.includes('carte') || c.includes('card') || c.includes('astrat')) return 'carte';
-      return c;
-    }
-
-    function processGoogleSheetsData(json) {
-      const loadingEl = document.getElementById('loading');
-      const errorEl = document.getElementById('errorMessage');
-      try {
-        if (!json || !json.table || !json.table.rows) throw new Error("Formato dati non valido");
-        const rows = json.table.rows;
-        giochiData = [];
-
-        rows.forEach(function(r) {
-          const c = r.c || [];
-          function getFormattedVal(idx) {
-            if (!c[idx]) return '';
-            let val = '';
-            if (c[idx].f !== null && c[idx].f !== undefined) val = String(c[idx].f).trim();
-            else if (c[idx].v !== null && c[idx].v !== undefined) val = String(c[idx].v).trim();
-            return pulisciValore(val);
-          }
-
-          let idFisso = parseInt(getFormattedVal(0), 10) || 0;
-          let foto = pulisciUrlFoto((c[1] && (c[1].f || c[1].v)) ? String(c[1].f || c[1].v) : '');
-          let titolo = getFormattedVal(2);
-          let persone = getFormattedVal(3);
-          let topPersone = getFormattedVal(4);
-          let tempo = getFormattedVal(5) || '-';
-          let difficolta = getFormattedVal(6) || '-';
-          let tipo = getFormattedVal(7) || 'Generico';
-          let tutorial = ottieniLinkTutorial(c[8], titolo);
-          let eta = getFormattedVal(9);
-          let voto = getFormattedVal(10);
-          let peso = getFormattedVal(11);
-          let dispStr = getFormattedVal(12).trim().toUpperCase();
-          let descrizione = getFormattedVal(13);
-          let visibileStr = getFormattedVal(14).toLowerCase();
-          let categoriaPrincipale = normalizzaCategoriaPrincipale(getFormattedVal(15));
-
-          if (!titolo || titolo.toLowerCase() === 'titolo') return;
-          if (visibileStr === 'no') return;
-
-          const isDisp = dispStr === '' || !['NO', 'NOLEGGIATO', 'OCCUPATO', 'FALSE', '0', 'NON DISPONIBILE'].includes(dispStr);
-
-          giochiData.push({
-            id: generaSlug(titolo),
-            idFisso,
-            titolo,
-            tipo,
-            categoriaPrincipale,
-            persone: persone || '-',
-            topPersone,
-            tempo,
-            tempoMinuti: estraiMinuti(tempo),
-            difficolta,
-            tutorial,
-            eta,
-            voto,
-            peso: peso ? peso + ' / 5' : '',
-            disponibile: isDisp,
-            descrizione: descrizione || 'Nessuna descrizione dettagliata disponibile al momento.',
-            foto: foto || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80'
-          });
-        });
-
-        loadingEl.classList.add('hidden');
-        popolaDropdownGeneriSpecifici();
-        aggiornaDatalistStaff();
-        renderStaffGiochiLista();
-        aggiornaContatorePreferiti();
-        applicaFiltri();
-        renderHomeContenuti();
-        caricaPreferitiGlobali();
-      } catch (err) {
-        console.error(err);
-        loadingEl.classList.add('hidden');
-        errorEl.classList.remove('hidden');
-      }
-    }
-
-    function processAgendaData(json) {
-      try {
-        if (!json || !json.table || !json.table.rows) return;
-        const rows = json.table.rows;
-        eventiData = [];
-
-        rows.forEach(function(r) {
-          const c = r.c || [];
-          function getVal(idx) {
-            if (!c[idx]) return '';
-            return c[idx].f !== null && c[idx].f !== undefined ? String(c[idx].f).trim() : (c[idx].v !== null && c[idx].v !== undefined ? String(c[idx].v).trim() : '');
-          }
-
-          let giorno = getVal(0);
-          let mese = getVal(1);
-          let anno = getVal(2) || '2026';
-          let titolo = getVal(3);
-          let descrizione = getVal(4);
-          let tipo = getVal(5) || 'Evento';
-          let fotoHome = pulisciUrlFoto((c[6] && (c[6].f || c[6].v)) ? String(c[6].f || c[6].v) : '');
-          let rawAltreFoto = (c[7] && (c[7].f || c[7].v)) ? String(c[7].f || c[7].v) : '';
-          let altreFotoList = rawAltreFoto ? rawAltreFoto.split(',').map(link => pulisciUrlFoto(link)).filter(l => l !== '') : [];
-          let mostraInGalleriaStr = getVal(8).toLowerCase();
-          let customSfondo = getVal(9);
-          let trasparenzaSfondo = getVal(10);
-
-          if (!titolo || titolo.toLowerCase() === 'titolo') return;
-          let fotoHomeDefinitiva = fotoHome || (altreFotoList.length > 0 ? altreFotoList[0] : '');
-          let timestamp = convertiDataInTimestamp(giorno, mese, anno);
-
-          eventiData.push({
-            id: generaSlug(titolo),
-            giorno, mese, anno, timestamp, titolo, descrizione, tipo,
-            fotoHome: fotoHomeDefinitiva,
-            fotoGalleria: altreFotoList.length > 0 ? altreFotoList[0] : fotoHomeDefinitiva,
-            altreFoto: altreFotoList,
-            vaInGalleria: mostraInGalleriaStr !== 'no',
-            customSfondo: customSfondo || '',
-            trasparenzaSfondo: trasparenzaSfondo || ''
-          });
-        });
-
-        eventiData.sort((a, b) => b.timestamp - a.timestamp);
-        renderAgenda();
-        if (!document.getElementById('viewGalleria').classList.contains('hidden')) renderPaginaGalleria();
-      } catch (err) {
-        console.error("Errore caricamento agenda:", err);
-      }
-    }
-
-    function renderAgenda() {
-      const grid = document.getElementById('agendaGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      if (eventiData.length === 0) {
-        grid.innerHTML = '<p class="text-slate-400 text-xs py-4 px-2">Nessun evento in programma al momento.</p>';
-        return;
-      }
-
-      eventiData.forEach(function(ev) {
-        const item = document.createElement('div');
-        item.className = "bg-white border border-amber-200/85 shadow-sm w-[300px] md:w-[350px] shrink-0 flex flex-col overflow-hidden cursor-pointer group hover:shadow-md transition-all";
-        item.onclick = function() {
-          savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-          ultimaSezioneVisitata = 'home';
-          window.history.pushState({ vista: 'evento', eventoId: ev.id }, '', '');
-          mostraDettaglioEvento(ev.id, true);
-        };
-
-        let urlFotoEvento = ev.fotoHome || ev.fotoGalleria;
-        let bannerFoto = urlFotoEvento
-          ? '<div class="h-48 md:h-56 bg-slate-100 overflow-hidden relative"><img src="' + escapeHtml(urlFotoEvento) + '" alt="' + escapeHtml(ev.titolo) + '" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src=\'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80\';"></div>'
-          : '';
-
-        item.innerHTML = bannerFoto + `
-          <div class="p-4 flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <div class="bg-orange-600 text-white font-black text-center p-2.5 shrink-0 w-14 shadow">
-                <span class="block text-[8px] uppercase tracking-wider">${escapeHtml(ev.mese || 'ORA')}</span>
-                <span class="block text-base leading-tight">${escapeHtml(ev.giorno || '•')}</span>
-                <span class="block text-[9px] opacity-90 leading-none mt-0.5">${escapeHtml(ev.anno || '')}</span>
-              </div>
-              <div class="min-w-0">
-                <span class="text-[10px] font-bold text-orange-700 bg-orange-100/90 px-2 py-0.5">${escapeHtml(ev.tipo)}</span>
-                <h3 class="font-bold text-slate-800 text-sm mt-1 truncate group-hover:text-orange-600 transition-colors">${escapeHtml(ev.titolo)}</h3>
-                <p class="text-xs text-slate-600 mt-0.5 line-clamp-2">${escapeHtml(ev.descrizione)}</p>
-              </div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(item);
-      });
-    }
-
-    function renderPaginaGalleria() {
-      const grid = document.getElementById('galleriaGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      const eventiGalleria = eventiData.filter(e => e.vaInGalleria);
-      if (eventiGalleria.length === 0) {
-        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-12 text-xs font-medium">Nessun evento nella galleria al momento.</p>';
-        return;
-      }
-
-      eventiGalleria.forEach(function(ev) {
-        const card = document.createElement('div');
-        card.className = "bg-white border border-amber-200/80 shadow-sm overflow-hidden cursor-pointer group hover:shadow-xl transition-all relative flex flex-col";
-        card.onclick = function() {
-          savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-          ultimaSezioneVisitata = 'galleria';
-          window.history.pushState({ vista: 'evento', eventoId: ev.id }, '', '');
-          mostraDettaglioEvento(ev.id, true);
-        };
-        let fotoGrid = ev.fotoGalleria || ev.fotoHome || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';
-        card.innerHTML = `
-          <div class="h-64 md:h-72 bg-slate-100 overflow-hidden relative">
-            <img src="${escapeHtml(fotoGrid)}" alt="${escapeHtml(ev.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-            <div class="absolute top-3 left-3 bg-orange-600 text-white font-black text-center px-2.5 py-1.5 shadow-md">
-              <span class="block text-[9px] uppercase tracking-wide leading-none">${escapeHtml(ev.mese || '')}</span>
-              <span class="block text-base leading-none mt-0.5">${escapeHtml(ev.giorno || '•')}</span>
-              <span class="block text-[10px] opacity-90 leading-none mt-0.5">${escapeHtml(ev.anno || '')}</span>
-            </div>
-            <div class="absolute bottom-3 left-3 right-3 text-white">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-orange-400 bg-orange-950/60 px-2 py-0.5 backdrop-blur-sm">${escapeHtml(ev.tipo)}</span>
-              <h3 class="font-black text-base md:text-lg mt-1 leading-snug drop-shadow-md truncate">${escapeHtml(ev.titolo)}</h3>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function mostraDettaglioEvento(idEvento, scrollInCima) {
-      const evento = eventiData.find(e => e.id === idEvento);
-      if (!evento) return;
-
-      ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewGioco'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById('viewEvento').classList.remove('hidden');
-
-      const stickyContainer = document.getElementById('stickySearchContainer');
-      if (stickyContainer) stickyContainer.classList.add('hidden');
-
-      const container = document.getElementById('dettaglioEventoContainer');
-      container.style.background = '';
-      container.style.backgroundImage = '';
-      container.style.opacity = '';
-
-      if (evento.customSfondo) {
-        let opacita = evento.trasparenzaSfondo !== '' ? evento.trasparenzaSfondo : '1';
-        container.style.opacity = opacita;
-        let sfondoPulito = pulisciUrlFoto(evento.customSfondo);
-        if (sfondoPulito.startsWith('http') || sfondoPulito.includes('drive.google.com') || sfondoPulito.includes('lh3.googleusercontent.com')) {
-          container.style.backgroundImage = `url('${sfondoPulito}')`;
-          container.style.backgroundSize = 'cover';
-          container.style.backgroundPosition = 'center';
-        } else {
-          container.style.backgroundColor = evento.customSfondo;
-        }
-      }
-
-      let galleriaHtml = evento.altreFoto && evento.altreFoto.length > 0
-        ? `<div class="border-t border-slate-100 pt-6 space-y-4 bg-white/90 p-4 rounded">
-            <h3 class="text-base font-black text-slate-900 flex items-center gap-2">📸 Tutte le Foto della Serata</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${evento.altreFoto.map(fUrl => `
-              <div class="h-48 md:h-64 bg-slate-100 overflow-hidden shadow-sm border border-slate-200 relative group">
-                <img src="${escapeHtml(fUrl)}" alt="Foto evento" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300">
-              </div>`).join('')}</div>
-          </div>`
-        : `<div class="border-t border-slate-100 pt-6 text-center text-slate-400 text-xs py-8 bg-white/80"><p>Altre foto della serata in arrivo...</p></div>`;
-
-      let bannerCopertina = evento.fotoGalleria
-        ? `<div class="h-64 md:h-96 bg-slate-100 overflow-hidden shadow-inner relative"><img src="${escapeHtml(evento.fotoGalleria)}" alt="${escapeHtml(evento.titolo)}" class="w-full h-full object-cover object-center"></div>`
-        : '';
-
-      container.innerHTML = `
-        <div class="bg-white/95 p-6 rounded shadow-sm space-y-6">
-          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
-            <div class="flex items-center gap-4">
-              <div class="bg-orange-600 text-white font-black text-center p-3 shrink-0 w-16 shadow">
-                <span class="block text-[10px] uppercase tracking-wide">${escapeHtml(evento.mese || 'ORA')}</span>
-                <span class="block text-2xl">${escapeHtml(evento.giorno || '•')}</span>
-                <span class="block text-[11px] opacity-90">${escapeHtml(evento.anno || '')}</span>
-              </div>
-              <div>
-                <span class="text-xs font-bold text-orange-700 bg-orange-100 px-2.5 py-1">${escapeHtml(evento.tipo)}</span>
-                <h2 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">${escapeHtml(evento.titolo)}</h2>
-              </div>
-            </div>
-          </div>
-          ${bannerCopertina}
-          <div class="space-y-2">
-            <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Dettagli Serata</h3>
-            <p class="text-slate-600 text-sm md:text-base leading-relaxed whitespace-pre-line">${escapeHtml(evento.descrizione)}</p>
-          </div>
-          ${galleriaHtml}
-        </div>
-      `;
-
-      if (scrollInCima) window.scrollTo(0, 0);
-    }
-
-    function renderHomeContenuti() {
-      renderAgenda();
-
-      const gridRecent = document.getElementById('homeRecentGrid');
-      if (gridRecent) {
-        gridRecent.innerHTML = '';
-        let recenti = [...giochiData].sort((a, b) => b.idFisso - a.idFisso).slice(0, 6);
-        recenti.forEach(function(g) {
-          const card = document.createElement('div');
-          card.className = "bg-white border border-amber-200/80 shadow-sm w-[280px] md:w-[320px] shrink-0 flex flex-col overflow-hidden cursor-pointer group hover:shadow-md transition-all";
-          card.onclick = function() {
-            savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-            ultimaSezioneVisitata = 'home';
-            window.history.pushState({ vista: 'dettaglio', giocoId: g.id }, '', '');
-            mostraDettaglioGioco(g.id, true);
-          };
-          let votoHtml = g.voto
-            ? `<span class="absolute bottom-2 left-2 bg-slate-900/80 text-white text-xs px-2 py-0.5 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>${escapeHtml(g.voto)}</span>`
-            : '';
-          card.innerHTML = `
-            <div class="h-44 md:h-52 bg-slate-100 overflow-hidden relative shadow-inner">
-              <img src="${escapeHtml(g.foto)}" alt="${escapeHtml(g.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80'">
-              ${votoHtml}
-            </div>
-            <div class="p-3.5 flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <span class="text-[10px] font-bold text-orange-600 uppercase tracking-wide block truncate">${escapeHtml(g.tipo)}</span>
-                <h4 class="font-extrabold text-slate-800 text-sm mt-1 truncate group-hover:text-orange-600 transition-colors">${escapeHtml(g.titolo)}</h4>
-                <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-3">
-                  <span>👥 ${escapeHtml(g.persone)}</span>
-                  <span>⏱️ ${escapeHtml(g.tempo)}</span>
-                </p>
-              </div>
-            </div>
-          `;
-          gridRecent.appendChild(card);
-        });
-      }
-
-      const gridFav = document.getElementById('homeFavoritesGrid');
-      if (gridFav) {
-        gridFav.innerHTML = '';
-        let giochiOrdinatiPerVoti = [...giochiData].sort((a, b) => (preferitiGlobaliMap[b.id] || 0) - (preferitiGlobaliMap[a.id] || 0));
-        let preferitiLista = giochiOrdinatiPerVoti.filter(g => (preferitiGlobaliMap[g.id] || 0) > 0).slice(0, 6);
-        if (preferitiLista.length === 0) preferitiLista = giochiData.slice(0, 4);
-
-        preferitiLista.forEach(function(g) {
-          const isPref = preferitiIds.includes(g.id);
-          const heartSvg = isPref ? '❤️' : '🤍';
-          let numVotiGlobali = preferitiGlobaliMap[g.id] || 0;
-          const card = document.createElement('div');
-          card.className = "bg-white border border-amber-200/80 shadow-sm w-[280px] md:w-[320px] shrink-0 flex flex-col overflow-hidden cursor-pointer group hover:shadow-md transition-all relative";
-          card.onclick = function() {
-            savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-            ultimaSezioneVisitata = 'home';
-            window.history.pushState({ vista: 'dettaglio', giocoId: g.id }, '', '');
-            mostraDettaglioGioco(g.id, true);
-          };
-          card.innerHTML = `
-            <div class="h-44 md:h-52 bg-slate-100 overflow-hidden relative shadow-inner">
-              <img src="${escapeHtml(g.foto)}" alt="${escapeHtml(g.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80'">
-              <button type="button" onclick="togglePreferito('${escapeHtml(g.id)}', event)" class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm p-1.5 rounded-full shadow-md z-20 flex items-center justify-center"><span>${heartSvg}</span></button>
-              <span class="absolute bottom-2 left-2 bg-rose-600 text-white text-[11px] px-2 py-0.5 font-black shadow">❤️ ${numVotiGlobali} voti</span>
-            </div>
-            <div class="p-3.5 flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <span class="text-[10px] font-bold text-orange-600 uppercase tracking-wide block truncate">${escapeHtml(g.tipo)}</span>
-                <h4 class="font-extrabold text-slate-800 text-sm mt-1 truncate group-hover:text-orange-600 transition-colors">${escapeHtml(g.titolo)}</h4>
-                <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-3">
-                  <span>👥 ${escapeHtml(g.persone)}</span>
-                  <span>⏱️ ${escapeHtml(g.tempo)}</span>
-                </p>
-              </div>
-            </div>
-          `;
-          gridFav.appendChild(card);
-        });
-      }
-    }
-
-    function renderGrigliaGiochi(lista, containerId) {
-      const gridEl = document.getElementById(containerId);
-      gridEl.innerHTML = '';
-      if (lista.length === 0) {
-        gridEl.innerHTML = '<p class="col-span-full text-center text-slate-400 py-12 text-xs font-medium">Nessun gioco trovato in questa sezione.</p>';
-        return;
-      }
-
-      lista.forEach(function(g) {
-        const isPref = preferitiIds.includes(g.id);
-        const heartSvg = isPref ? '❤️' : '🤍';
-        let numVotiGlobali = preferitiGlobaliMap[g.id] || 0;
-        const statusBadge = g.disponibile
-          ? '<span class="bg-emerald-100 text-emerald-800 text-[10px] md:text-xs px-2 py-0.5 font-bold shadow-sm">Disp.</span>'
-          : '<span class="bg-rose-100 text-rose-800 text-[10px] md:text-xs px-2 py-0.5 font-bold shadow-sm">In prestito</span>';
-        const tutorialIcon = g.tutorial
-          ? '<a href="' + escapeHtml(g.tutorial) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="absolute top-2 left-2 bg-red-600 text-white w-7 h-7 flex items-center justify-center font-bold text-xs shadow-md z-10" title="Guarda Tutorial">▶</a>'
-          : '';
-
-        const card = document.createElement('div');
-        card.className = "bg-white shadow-sm border border-amber-200/60 overflow-hidden flex flex-row md:flex-col items-center md:items-stretch hover:shadow-lg transition-all cursor-pointer group h-36 md:h-auto p-2 md:p-0 gap-3.5 md:gap-0 relative";
-        card.onclick = function() {
-          savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-          ultimaSezioneVisitata = containerId === 'preferitiGrid' ? 'preferiti' : 'catalogo';
-          window.history.pushState({ vista: 'dettaglio', giocoId: g.id }, '', '');
-          mostraDettaglioGioco(g.id, true);
-        };
-
-        card.innerHTML = `
-          <div class="w-32 md:w-full h-full md:h-52 bg-slate-200 overflow-hidden relative shrink-0">
-            <img src="${escapeHtml(g.foto)}" alt="${escapeHtml(g.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
-            ${tutorialIcon}
-            <button type="button" onclick="togglePreferito('${escapeHtml(g.id)}', event)" class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm p-1.5 rounded-full shadow-md z-20 flex items-center justify-center"><span>${heartSvg}</span></button>
-            <div class="absolute top-2 right-2 z-10">${statusBadge}</div>
-          </div>
-          <div class="flex-grow min-w-0 flex flex-col justify-between p-0 md:p-4 py-1.5 md:py-4 pr-2 md:pr-4">
-            <div>
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[11px] md:text-xs font-bold text-orange-600 uppercase tracking-wide truncate">${escapeHtml(g.tipo)}</span>
-                <span class="text-[11px] font-extrabold text-rose-600 bg-rose-50 px-1.5 py-0.5">❤️ ${numVotiGlobali}</span>
-              </div>
-              <h3 class="text-sm md:text-base font-extrabold text-slate-800 leading-snug group-hover:text-orange-600 truncate">${escapeHtml(g.titolo)}</h3>
-            </div>
-            <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 md:mt-3">
-              <span class="flex items-center gap-2 font-semibold text-slate-700">
-                <span>👥 ${escapeHtml(g.persone)}</span>
-                <span class="text-slate-300">|</span>
-                <span>⏱️ ${escapeHtml(g.tempo)}</span>
-              </span>
-              <span class="text-xs font-bold text-orange-600">Dettagli ➔</span>
-            </div>
-          </div>
-        `;
-        gridEl.appendChild(card);
-      });
-    }
-
-    function renderGiochi(lista) { renderGrigliaGiochi(lista, 'gamesGrid'); }
-    function renderPreferiti() { renderGrigliaGiochi(giochiData.filter(g => preferitiIds.includes(g.id)), 'preferitiGrid'); }
-
-    function renderPreferitiAreaPersonale() {
-      const grid = document.getElementById('preferitiAreaGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      let preferitiLista = giochiData.filter(g => preferitiIds.includes(g.id)).slice(0, 4);
-      if (preferitiLista.length === 0) {
-        grid.innerHTML = '<p class="col-span-full text-xs text-slate-400 py-2">Nessun gioco preferito salvato.</p>';
-        return;
-      }
-      preferitiLista.forEach(g => {
-        let div = document.createElement('div');
-        div.className = "bg-amber-50/60 p-2 border border-amber-200 rounded flex items-center gap-2 cursor-pointer hover:bg-amber-100 transition-colors";
-        div.onclick = () => {
-          savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-          window.history.pushState({ vista: 'dettaglio', giocoId: g.id }, '', '');
-          mostraDettaglioGioco(g.id, true);
-        };
-        div.innerHTML = `
-          <img src="${escapeHtml(g.foto)}" alt="${escapeHtml(g.titolo)}" class="w-10 h-10 object-cover rounded shrink-0">
-          <div class="min-w-0">
-            <h4 class="font-bold text-slate-800 text-xs truncate">${escapeHtml(g.titolo)}</h4>
-            <span class="text-[10px] text-orange-600">${escapeHtml(g.tipo)}</span>
-          </div>
-        `;
-        grid.appendChild(div);
-      });
-    }
-
-    function condividiGiocoGiocalta(idGioco, event) {
-      if (event) event.stopPropagation();
-      const gioco = giochiData.find(g => g.id === idGioco) || { id: 'giocalta', titolo: 'GIOCALTA' };
-      const linkCondivisione = window.location.origin + window.location.pathname + '#catalogo';
-      const testo = 'Scopri "' + gioco.titolo + '" su GIOCALTA';
-
-      if (navigator.share) {
-        navigator.share({ title: 'GIOCALTA - ' + gioco.titolo, text: testo, url: linkCondivisione }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(testo + ' ' + linkCondivisione).then(() => alert('Link copiato negli appunti!'));
-      }
-    }
-
-    function mostraDettaglioGioco(idGioco, scrollInCima) {
-      const gioco = giochiData.find(g => g.id === idGioco);
-      if (!gioco) return;
-
-      ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewEvento'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById('viewGioco').classList.remove('hidden');
-
-      const stickyContainer = document.getElementById('stickySearchContainer');
-      if (stickyContainer) stickyContainer.classList.add('hidden');
-
-      const container = document.getElementById('dettaglioGiocoContainer');
-      const isPref = preferitiIds.includes(gioco.id);
-      const heartBtnText = isPref ? '❤️ Rimuovi dai Preferiti' : '🤍 Aggiungi ai Preferiti';
-      const statusBadge = gioco.disponibile
-        ? '<span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1.5 font-bold">✓ Disponibile per il prestito</span>'
-        : '<span class="bg-rose-100 text-rose-800 text-xs px-3 py-1.5 font-bold">⏳ Attualmente in prestito</span>';
-
-      const msgWA = encodeURIComponent('Ciao Staff di GIOCALTA! Vorrei richiedere in prestito il gioco "' + gioco.titolo + '". È disponibile?');
-      const urlWA = 'https://wa.me/' + NUMERO_WHATSAPP + '?text=' + msgWA;
-      const btnWA = gioco.disponibile
-        ? '<a href="' + urlWA + '" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 flex items-center justify-center gap-2.5 transition-all shadow-md text-sm md:text-base">💬 Prenota su WhatsApp</a>'
-        : '<button type="button" disabled class="w-full bg-slate-200 text-slate-400 font-bold py-3.5 px-6 cursor-not-allowed flex items-center justify-center gap-2.5">🚫 Attualmente in Prestito</button>';
-      const tutorialBtn = gioco.tutorial
-        ? '<a href="' + escapeHtml(gioco.tutorial) + '" target="_blank" rel="noopener noreferrer" class="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold py-3.5 px-4 flex items-center justify-center gap-2 text-sm transition-all">▶ Guarda Tutorial Su YouTube</a>'
-        : '';
-
-      container.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-          <div class="md:col-span-5 bg-amber-50/50 p-4 flex items-center justify-center relative min-h-[280px] md:min-h-[450px] border-b md:border-b-0 md:border-r border-amber-100">
-            <img src="${escapeHtml(gioco.foto)}" alt="${escapeHtml(gioco.titolo)}" class="w-full max-h-[420px] object-contain object-center rounded drop-shadow-sm" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
-          </div>
-          <div class="md:col-span-7 p-6 md:p-8 flex flex-col justify-between space-y-6">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-bold uppercase text-orange-600 bg-orange-50 px-3 py-1.5 border border-orange-100">${escapeHtml(gioco.tipo)}</span>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" onclick="condividiGiocoGiocalta('${escapeHtml(gioco.id)}', event)" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 flex items-center gap-1.5 shadow-xs transition-colors">📤 Condividi</button>
-                  <button type="button" onclick="togglePreferito('${escapeHtml(gioco.id)}', event)" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-slate-800 text-xs font-bold px-3.5 py-2">${heartBtnText}</button>
-                  ${statusBadge}
-                </div>
-              </div>
-              <h2 class="text-2xl md:text-4xl font-black text-slate-900 mb-5 leading-tight">${escapeHtml(gioco.titolo)}</h2>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center mb-6">
-                <div class="bg-amber-50/70 p-3 border border-amber-100"><span class="text-[10px] text-slate-400 block font-semibold mb-0.5">Giocatori</span><span class="font-extrabold text-slate-800 text-xs">${escapeHtml(gioco.persone)}</span></div>
-                ${gioco.topPersone ? '<div class="bg-amber-50/70 p-3 border border-amber-100"><span class="text-[10px] text-slate-400 block font-semibold mb-0.5">Top Giocatori</span><span class="font-extrabold text-slate-800 text-xs">' + escapeHtml(gioco.topPersone) + '</span></div>' : ''}
-                <div class="bg-amber-50/70 p-3 border border-amber-100"><span class="text-[10px] text-slate-400 block font-semibold mb-0.5">Durata</span><span class="font-extrabold text-slate-800 text-xs">${escapeHtml(gioco.tempo)}</span></div>
-                ${gioco.eta ? '<div class="bg-amber-50/70 p-3 border border-amber-100"><span class="text-[10px] text-slate-400 block font-semibold mb-0.5">Età</span><span class="font-extrabold text-slate-800 text-xs">' + escapeHtml(gioco.eta) + '+</span></div>' : ''}
-                ${gioco.voto ? '<div class="bg-amber-50/70 p-3 border border-amber-100"><span class="text-[10px] text-slate-400 block font-semibold mb-0.5">Voto BGG</span><span class="font-extrabold text-slate-800 text-xs">' + escapeHtml(gioco.voto) + '</span></div>' : ''}
-                ${gioco.peso ? '<div class="bg-amber-50/70 p-3 border border-amber-100"><span class="text-[10px] text-slate-400 block font-semibold mb-0.5">Complessità</span><span class="font-extrabold text-slate-800 text-xs">' + escapeHtml(gioco.peso) + '</span></div>' : ''}
-              </div>
-              <div class="bg-gradient-to-br from-amber-50/70 via-white to-amber-50/30 p-5 rounded-xl border border-amber-200/80 shadow-inner space-y-3">
-                <div class="flex items-center justify-between border-b border-amber-200/60 pb-2">
-                  <h3 class="text-xs font-black text-orange-800 uppercase tracking-wider">📜 Panoramica e Regolamento</h3>
-                  <span class="text-[10px] font-bold text-slate-400 bg-white px-2 py-0.5 border border-amber-100">Scheda Ufficiale</span>
-                </div>
-                <p class="text-slate-700 text-xs md:text-sm leading-relaxed whitespace-pre-line font-normal">${escapeHtml(gioco.descrizione)}</p>
-              </div>
-            </div>
-            <div class="space-y-3 pt-5 border-t border-slate-100">${btnWA}${tutorialBtn}</div>
-          </div>
-        </div>
-      `;
-      if (scrollInCima) window.scrollTo(0, 0);
-    }
-
-    function applicaFiltri() {
-      const boxVisibile = document.getElementById('searchBoxVisibile');
-      const hiddenInput = document.getElementById('searchInput');
-      const textQuery = ((boxVisibile ? boxVisibile.textContent : '') || (hiddenInput ? hiddenInput.value : '') || '').toLowerCase().trim();
-      if (hiddenInput && hiddenInput.value.toLowerCase().trim() !== textQuery) {
-        hiddenInput.value = textQuery;
-      }
-
-      const playersQuery = document.getElementById('playersFilter').value;
-      const mainCatQuery = document.getElementById('mainCategoryFilter').value;
-      const specificCatQuery = document.getElementById
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-6 px-4 text-xs mt-auto border-t border-slate-800 space-y-2">
+    <p class="font-bold text-slate-300">GIOCALTA • Ludoteca e Prestito Giochi da Tavolo per i Soci — Caltagirone (CT)</p>
+    <div class="flex flex-wrap items-center justify-center gap-4 text-[11px]">
+      <button type="button" onclick="apriInformativaGiocalta('privacy')" class="underline hover:text-white">Privacy Policy</button>
+      <button type="button" onclick="apriInformativaGiocalta('cookie')" class="underline hover:text-white">Cookie Policy</button>
+    </div>
+  </footer>
+
+  <!-- CARICAMENTO IN 4 PARTI (GLOBALE + CATALOGO + SOCI + STAFF) -->
+  <script src="js/catalogo.js"></script>
+  <script src="js/soci.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>
