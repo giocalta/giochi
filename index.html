@@ -1546,21 +1546,41 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
       }
     }
 
-    function popolaDropdownGeneriSpecifici() {
+   function popolaDropdownGeneriSpecifici() {
       const selectSpec = document.getElementById('specificCategoryFilter');
       if (!selectSpec) return;
       const valoreAttuale = selectSpec.value;
 
-      let generiUnici = [...new Set(giochiData.map(g => g.tipo).filter(t => t && t !== ''))].sort((a, b) => a.localeCompare(b));
+      const mappaGeneri = new Map();
+      giochiData.forEach(g => {
+        if (!g || !g.tipo) return;
+        String(g.tipo)
+          .split(',')
+          .map(parte => parte.trim())
+          .filter(Boolean)
+          .forEach(singoloGenere => {
+            const chiave = singoloGenere.toLowerCase();
+            if (!mappaGeneri.has(chiave)) {
+              mappaGeneri.set(chiave, singoloGenere);
+            }
+          });
+      });
+
+      const generiUnici = Array.from(mappaGeneri.values()).sort((a, b) => a.localeCompare(b, 'it'));
 
       selectSpec.innerHTML = '<option value="">Tutti i generi</option>';
       generiUnici.forEach(genere => {
-        let opt = document.createElement('option');
+        const opt = document.createElement('option');
         opt.value = genere;
         opt.textContent = genere;
         selectSpec.appendChild(opt);
       });
-      selectSpec.value = valoreAttuale;
+
+      if (valoreAttuale && Array.from(selectSpec.options).some(o => o.value === valoreAttuale)) {
+        selectSpec.value = valoreAttuale;
+      } else {
+        selectSpec.value = '';
+      }
     }
 
     function cambiaSezione(nomeSezione) {
