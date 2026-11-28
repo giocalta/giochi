@@ -525,16 +525,170 @@
       </div>
     </div>
 
-    <!-- INFO & CONTATTI & DETTAGLI -->
-    <div id="viewInfo" class="hidden max-w-4xl mx-auto mb-12 bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-4">
-      <h2 class="text-2xl font-black text-slate-900">Info & Regolamento Prestito Soci</h2>
-      <p class="text-xs md:text-sm text-slate-600">GIOCALTA promuove la cultura del gioco da tavolo e il prestito ludico riservato ai soci a Caltagirone.</p>
+    <!-- INFO, GUIDA ALLA SCELTA & REGOLAMENTO SOCI -->
+    <div id="viewInfo" class="hidden max-w-5xl mx-auto mb-12 space-y-6">
+      <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 p-6 text-white shadow-md border border-orange-700/30">
+        <span class="text-[11px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-1">Guida GIOCALTA</span>
+        <h2 class="text-2xl md:text-3xl font-black mt-2">Come scegliere il gioco da tavolo giusto</h2>
+        <p class="text-xs md:text-sm text-amber-100 mt-1">Orientati tra livelli di difficoltà, tipologie di gioco e modalità di prestito riservate ai soci a Caltagirone.</p>
+      </div>
+
+      <div class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
+          <div>
+            <h3 class="text-lg md:text-xl font-black text-slate-900">1. Scegli per livello e complessità</h3>
+            <p class="text-xs text-slate-500">Valuta il tempo di spiegazione delle regole, la durata media e l'esperienza del tavolo.</p>
+          </div>
+          <span class="text-[11px] font-bold text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-1">Livelli</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-amber-50/50 border border-amber-200/80 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-sm text-emerald-800 bg-emerald-100 px-2.5 py-0.5">Semplice</span>
+                <span class="text-[11px] font-bold text-slate-500">15–45 min</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">Regole immediate, spiegazione in pochi minuti e ritmo vivace. Ideale per chi inizia, per famiglie, bambini o per aprire e chiudere la serata.</p>
+            </div>
+            <button type="button" onclick="filtraCatalogoDaGuida({ difficolta: 'semplice' })" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2 px-3 text-xs transition-all">Vedi giochi Semplici ➔</button>
+          </div>
+
+          <div class="bg-amber-50/50 border border-amber-200/80 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-sm text-amber-900 bg-amber-200/80 px-2.5 py-0.5">Media</span>
+                <span class="text-[11px] font-bold text-slate-500">45–90 min</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">Unisce tattica, pianificazione e interazione senza appesantire troppo la spiegazione. Perfetto per giocatori già abituati al tavolo che cercano scelte più profonde.</p>
+            </div>
+            <button type="button" onclick="filtraCatalogoDaGuida({ difficolta: 'media' })" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2 px-3 text-xs transition-all">Vedi giochi di complessità Media ➔</button>
+          </div>
+
+          <div class="bg-amber-50/50 border border-amber-200/80 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-sm text-rose-800 bg-rose-100 px-2.5 py-0.5">Elevata</span>
+                <span class="text-[11px] font-bold text-slate-500">90–180+ min</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">Sistemi articolati, gestione risorse a lungo raggio, combinazioni e analisi attenta. Consigliato a chi ama le sfide impegnative e le sessioni corpose.</p>
+            </div>
+            <button type="button" onclick="filtraCatalogoDaGuida({ difficolta: 'elevata' })" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2 px-3 text-xs transition-all">Vedi giochi ad Elevata complessità ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
+          <div>
+            <h3 class="text-lg md:text-xl font-black text-slate-900">2. Scegli per tipologia di gioco</h3>
+            <p class="text-xs text-slate-500">Trova l'atmosfera giusta in base al gruppo, all'umore della serata e al tipo di interazione.</p>
+          </div>
+          <span class="text-[11px] font-bold text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-1">Tipologie</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 border border-amber-200/70 bg-amber-50/30 space-y-2">
+            <h4 class="font-black text-sm text-slate-900">🎉 Party Game</h4>
+            <p class="text-slate-600 leading-relaxed">Risate, deduzione sociale, bluff e rapidità: perfetti per gruppi numerosi e serate informali.</p>
+            <button type="button" onclick="filtraCatalogoDaGuida({ categoria: 'party' })" class="text-orange-600 font-bold hover:underline">Filtra Party Game ➔</button>
+          </div>
+
+          <div class="p-4 border border-amber-200/70 bg-amber-50/30 space-y-2">
+            <h4 class="font-black text-sm text-slate-900">👨‍👩‍👧‍👦 Introduttivi Family</h4>
+            <p class="text-slate-600 leading-relaxed">Accoglienti e chiari per tutti, ottimi in famiglia o con chi muove i primi passi nel gioco moderno.</p>
+            <button type="button" onclick="filtraCatalogoDaGuida({ categoria: 'famiglia' })" class="text-orange-600 font-bold hover:underline">Filtra Family ➔</button>
+          </div>
+
+          <div class="p-4 border border-amber-200/70 bg-amber-50/30 space-y-2">
+            <h4 class="font-black text-sm text-slate-900">🧠 Strategia</h4>
+            <p class="text-slate-600 leading-relaxed">Pianificazione, controllo del territorio, ottimizzazione e gestione delle risorse con poca casualità.</p>
+            <button type="button" onclick="filtraCatalogoDaGuida({ categoria: 'strategia' })" class="text-orange-600 font-bold hover:underline">Filtra Strategia ➔</button>
+          </div>
+
+          <div class="p-4 border border-amber-200/70 bg-amber-50/30 space-y-2">
+            <h4 class="font-black text-sm text-slate-900">⚔️ Avventura e Tematici</h4>
+            <p class="text-slate-600 leading-relaxed">Esplorazione, narrazione, dadi, scontri e forte immersione nell'ambientazione del gioco.</p>
+            <button type="button" onclick="filtraCatalogoDaGuida({ categoria: 'avventura' })" class="text-orange-600 font-bold hover:underline">Filtra Avventura ➔</button>
+          </div>
+
+          <div class="p-4 border border-amber-200/70 bg-amber-50/30 space-y-2">
+            <h4 class="font-black text-sm text-slate-900">🤝 Cooperativi</h4>
+            <p class="text-slate-600 leading-relaxed">Tutti i giocatori formano una squadra contro il gioco o una sfida comune: si vince o si perde insieme.</p>
+            <button type="button" onclick="filtraCatalogoDaGuida({ categoria: 'cooperativo' })" class="text-orange-600 font-bold hover:underline">Filtra Cooperativi ➔</button>
+          </div>
+
+          <div class="p-4 border border-amber-200/70 bg-amber-50/30 space-y-2">
+            <h4 class="font-black text-sm text-slate-900">🃏 Carte / Astratti</h4>
+            <p class="text-slate-600 leading-relaxed">Mazzi, combo, schemi puri e partite spesso rapide o ottime anche in due giocatori.</p>
+            <button type="button" onclick="filtraCatalogoDaGuida({ categoria: 'carte' })" class="text-orange-600 font-bold hover:underline">Filtra Carte / Astratti ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-3 text-xs md:text-sm">
+        <h3 class="text-lg font-black text-slate-900">3. Come funziona il prestito per i soci</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+          <li>Il prestito ludico è riservato ai soci iscritti a <strong>GIOCALTA</strong>.</li>
+          <li>Controlla la disponibilità nella scheda del gioco e richiedi il prestito tramite i canali dell'associazione.</li>
+          <li>Cura le scatole, le carte e i componenti e restituisci il gioco nei tempi concordati così resta sempre pronto per gli altri soci.</li>
+        </ul>
+      </div>
     </div>
 
-    <div id="viewContatti" class="hidden max-w-4xl mx-auto mb-12 bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-4">
-      <h2 class="text-2xl font-black text-slate-900">Contatti — GIOCALTA</h2>
-      <p class="text-xs md:text-sm text-slate-600">Sede: Via San Domenico Savio, Caltagirone (CT) • WhatsApp: +39 329 224 2750</p>
-      <a href="https://wa.me/393292242750" target="_blank" rel="noopener noreferrer" class="inline-block bg-emerald-600 text-white font-bold px-4 py-2.5 text-xs">Scrivici su WhatsApp</a>
+    <!-- CONTATTI & DOVE CI TROVIAMO -->
+    <div id="viewContatti" class="hidden max-w-5xl mx-auto mb-12 space-y-6">
+      <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 p-6 text-white shadow-md border border-orange-700/30">
+        <span class="text-[11px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-1">Sede & Recapiti</span>
+        <h2 class="text-2xl md:text-3xl font-black mt-2">Dove ci troviamo — GIOCALTA</h2>
+        <p class="text-xs md:text-sm text-amber-100 mt-1">Ti aspettiamo a Caltagirone per serate di gioco, confronto e prestito ludico ai soci.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-4 text-xs md:text-sm">
+          <h3 class="text-lg font-black text-slate-900 border-b border-amber-100 pb-2">Informazioni di sede</h3>
+          <div class="space-y-3 text-slate-700">
+            <div>
+              <span class="block text-[11px] font-bold uppercase text-orange-600">Indirizzo</span>
+              <p class="font-bold text-slate-900">Via San Domenico Savio, Caltagirone (CT)</p>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase text-orange-600">WhatsApp Associazione</span>
+              <p class="font-bold text-slate-900">+39 329 224 2750</p>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase text-orange-600">Attività</span>
+              <p class="text-slate-600">Incontri ludici, eventi in agenda e prestito giochi da tavolo per i soci.</p>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+            <a href="https://wa.me/393292242750?text=Ciao%20GIOCALTA!%20Vorrei%20informazioni%20sulla%20sede%20e%20sull%27adesione." target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 text-center text-xs transition-all">
+              💬 Scrivici su WhatsApp
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Via+San+Domenico+Savio,+Caltagirone,+CT" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-3 px-4 text-center text-xs transition-all">
+              📍 Apri indicazioni su Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white p-3 md:p-4 border border-amber-200/80 shadow-sm flex flex-col space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-black text-slate-900">Mappa — Via San Domenico Savio, Caltagirone</h3>
+            <span class="text-[11px] font-semibold text-slate-500">Caltagirone (CT)</span>
+          </div>
+          <div class="w-full h-72 md:h-96 bg-amber-50 border border-amber-200 overflow-hidden">
+            <iframe
+              title="Mappa sede GIOCALTA Via San Domenico Savio Caltagirone"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=14.5020%2C37.2280%2C14.5220%2C37.2420&layer=mapnik&marker=37.2355%2C14.5125"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <p class="text-[11px] text-slate-500 px-1">Se la mappa non carica in anteprima, usa il pulsante <strong>Apri indicazioni su Google Maps</strong> qui accanto.</p>
+        </div>
+      </div>
     </div>
 
     <div id="viewGioco" class="hidden max-w-4xl mx-auto">
@@ -587,5 +741,17 @@
   <script src="js/catalogo.js"></script>
   <script src="js/soci.js"></script>
   <script src="js/staff.js"></script>
+  <script>
+    window.filtraCatalogoDaGuida = function(opzioni) {
+      opzioni = opzioni || {};
+      if (typeof window.azzeraFiltriModal === 'function') window.azzeraFiltriModal();
+      const diffSelect = document.getElementById('difficultyFilter');
+      const catSelect = document.getElementById('mainCategoryFilter');
+      if (opzioni.difficolta && diffSelect) diffSelect.value = opzioni.difficolta;
+      if (opzioni.categoria && catSelect) catSelect.value = opzioni.categoria;
+      if (typeof window.cambiaSezione === 'function') window.cambiaSezione('catalogo');
+      if (typeof window.applicaFiltri === 'function') window.applicaFiltri();
+    };
+  </script>
 </body>
 </html>
