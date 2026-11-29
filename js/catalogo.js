@@ -20,6 +20,8 @@ let newsAutoScrollTimer = null;
 let savedScrollPosition = 0;
 let ultimaSezioneVisitata = 'home';
 let sezionePrecedenteScheda = 'home';
+let inCambioSezione = false;
+let ignoraProssimoHashChange = false;
 
 function registraSezioneAttuale(nuovaSezione) {
   if (!nuovaSezione) return;
@@ -100,76 +102,88 @@ window.apriInformativaGiocalta = function(tipo) {
   modal.classList.remove('hidden');
 };
 
-window.cambiaSezione = function(nomeSezione) {
-  const sezionePulita = String(nomeSezione || 'home').replace(/^#/, '').toLowerCase();
-  registraSezioneAttuale(sezionePulita);
-  if (sezionePulita) window.location.hash = sezionePulita;
+window.cambiaSezione = function(nomeSezione, opzioni) {
+  if (inCambioSezione) return;
+  inCambioSezione = true;
+  try {
+    const opts = opzioni || {};
+    const sezionePulita = String(nomeSezione || 'home').replace(/^#/, '').toLowerCase();
+    registraSezioneAttuale(sezionePulita);
 
-  const filterModal = document.getElementById('filterModal');
-  if (filterModal) filterModal.classList.add('hidden');
-
-  ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewGioco', 'viewEvento'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('hidden');
-  });
-
-  ['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'staff', 'info', 'contatti'].forEach(s => {
-    const btn = document.getElementById('nav-' + s);
-    if (btn) {
-      btn.classList.remove('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-      btn.classList.add('text-amber-100', 'font-semibold');
+    if (!opts.noHash && sezionePulita && window.location.hash !== '#' + sezionePulita) {
+      ignoraProssimoHashChange = true;
+      window.location.hash = sezionePulita;
+      setTimeout(() => { ignoraProssimoHashChange = false; }, 50);
     }
-  });
 
-  const mappaViste = {
-    home: 'viewHome',
-    catalogo: 'viewCatalogo',
-    galleria: 'viewGalleria',
-    preferiti: 'viewPreferiti',
-    registrazione: 'viewRegistrazione',
-    staff: 'viewStaff',
-    info: 'viewInfo',
-    contatti: 'viewContatti'
-  };
+    const filterModal = document.getElementById('filterModal');
+    if (filterModal) filterModal.classList.add('hidden');
 
-  const view = document.getElementById(mappaViste[sezionePulita] || 'viewHome');
-  if (view) view.classList.remove('hidden');
+    ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewGioco', 'viewEvento'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
 
-  const navBtn = document.getElementById('nav-' + sezionePulita);
-  if (navBtn) {
-    navBtn.classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-    navBtn.classList.remove('text-amber-100', 'font-semibold');
-  }
+    ['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'staff', 'info', 'contatti'].forEach(s => {
+      const btn = document.getElementById('nav-' + s);
+      if (btn) {
+        btn.classList.remove('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
+        btn.classList.add('text-amber-100', 'font-semibold');
+      }
+    });
 
-  const stickyContainer = document.getElementById('stickySearchContainer');
-  if (stickyContainer) {
-    stickyContainer.classList.toggle('hidden', sezionePulita !== 'catalogo');
-  }
+    const mappaViste = {
+      home: 'viewHome',
+      catalogo: 'viewCatalogo',
+      galleria: 'viewGalleria',
+      preferiti: 'viewPreferiti',
+      registrazione: 'viewRegistrazione',
+      staff: 'viewStaff',
+      info: 'viewInfo',
+      contatti: 'viewContatti'
+    };
 
-  if (sezionePulita === 'home') {
-    renderHomeContenuti();
-    if (typeof caricaSondaggi === 'function') caricaSondaggi();
-    if (typeof caricaPreferitiGlobali === 'function') caricaPreferitiGlobali();
-    avviaAutoScrollNews();
-    window.scrollTo(0, 0);
-  } else if (sezionePulita === 'catalogo') {
-    applicaFiltri();
-  } else if (sezionePulita === 'galleria') {
-    renderPaginaGalleria();
-    window.scrollTo(0, 0);
-  } else if (sezionePulita === 'preferiti') {
-    if (typeof renderPreferiti === 'function') renderPreferiti();
-    window.scrollTo(0, 0);
-  } else if (sezionePulita === 'registrazione') {
-    if (typeof caricaSondaggi === 'function') caricaSondaggi();
-    if (typeof verificaStatoSessioneSocio === 'function') verificaStatoSessioneSocio();
-    window.scrollTo(0, 0);
-  } else if (sezionePulita === 'staff') {
-    if (typeof caricaStaffOverview === 'function') caricaStaffOverview();
-    else if (typeof aggiornaVistaStaff === 'function') aggiornaVistaStaff();
-    window.scrollTo(0, 0);
-  } else {
-    window.scrollTo(0, 0);
+    const view = document.getElementById(mappaViste[sezionePulita] || 'viewHome');
+    if (view) view.classList.remove('hidden');
+
+    const navBtn = document.getElementById('nav-' + sezionePulita);
+    if (navBtn) {
+      navBtn.classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
+      navBtn.classList.remove('text-amber-100', 'font-semibold');
+    }
+
+    const stickyContainer = document.getElementById('stickySearchContainer');
+    if (stickyContainer) {
+      stickyContainer.classList.toggle('hidden', sezionePulita !== 'catalogo');
+    }
+
+    if (sezionePulita === 'home') {
+      renderHomeContenuti();
+      if (typeof caricaSondaggi === 'function') caricaSondaggi();
+      if (typeof caricaPreferitiGlobali === 'function') caricaPreferitiGlobali();
+      avviaAutoScrollNews();
+      window.scrollTo(0, 0);
+    } else if (sezionePulita === 'catalogo') {
+      applicaFiltri();
+    } else if (sezionePulita === 'galleria') {
+      renderPaginaGalleria();
+      window.scrollTo(0, 0);
+    } else if (sezionePulita === 'preferiti') {
+      if (typeof renderPreferiti === 'function') renderPreferiti();
+      window.scrollTo(0, 0);
+    } else if (sezionePulita === 'registrazione') {
+      if (typeof caricaSondaggi === 'function') caricaSondaggi();
+      if (typeof verificaStatoSessioneSocio === 'function') verificaStatoSessioneSocio();
+      window.scrollTo(0, 0);
+    } else if (sezionePulita === 'staff') {
+      if (typeof caricaStaffOverview === 'function') caricaStaffOverview();
+      else if (typeof aggiornaVistaStaff === 'function') aggiornaVistaStaff();
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  } finally {
+    inCambioSezione = false;
   }
 };
 
@@ -535,7 +549,6 @@ function renderAgenda() {
     item.onclick = () => {
       savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
       registraSezioneAttuale('home');
-      window.history.pushState({ vista: 'evento', eventoId: ev.id, daSezione: 'home' }, '', '');
       mostraDettaglioEvento(ev.id, true);
     };
     const urlFoto = ev.fotoHome || ev.fotoGalleria;
@@ -573,7 +586,6 @@ function renderPaginaGalleria() {
     card.onclick = () => {
       savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
       registraSezioneAttuale('galleria');
-      window.history.pushState({ vista: 'evento', eventoId: ev.id, daSezione: 'galleria' }, '', '');
       mostraDettaglioEvento(ev.id, true);
     };
     const foto = ev.fotoGalleria || ev.fotoHome || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';
@@ -629,7 +641,6 @@ function renderHomeContenuti() {
       card.onclick = () => {
         savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
         registraSezioneAttuale('home');
-        window.history.pushState({ vista: 'dettaglio', giocoId: g.id, daSezione: 'home' }, '', '');
         mostraDettaglioGioco(g.id, true);
       };
       card.innerHTML = `
@@ -659,7 +670,6 @@ function renderHomeContenuti() {
       card.onclick = () => {
         savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
         registraSezioneAttuale('home');
-        window.history.pushState({ vista: 'dettaglio', giocoId: g.id, daSezione: 'home' }, '', '');
         mostraDettaglioGioco(g.id, true);
       };
       card.innerHTML = `
@@ -703,7 +713,6 @@ function renderGrigliaGiochi(lista, containerId) {
     card.onclick = () => {
       savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
       registraSezioneAttuale(sezioneCard);
-      window.history.pushState({ vista: 'dettaglio', giocoId: g.id, daSezione: sezioneCard }, '', '');
       mostraDettaglioGioco(g.id, true);
     };
 
@@ -886,15 +895,16 @@ function initSearchBox_() {
   });
 }
 
-window.addEventListener('popstate', e => {
-  if (e.state && e.state.vista === 'dettaglio') {
-    mostraDettaglioGioco(e.state.giocoId, false);
-  } else if (e.state && e.state.vista === 'evento') {
-    mostraDettaglioEvento(e.state.eventoId, false);
-  } else if (e.state && e.state.sezione) {
-    cambiaSezione(e.state.sezione);
-  } else {
-    cambiaSezione(window.getSezioneRitornoScheda ? window.getSezioneRitornoScheda() : (ultimaSezioneVisitata || 'home'));
+window.addEventListener('hashchange', () => {
+  if (ignoraProssimoHashChange || inCambioSezione) return;
+  const h = window.location.hash.replace('#', '').toLowerCase();
+  if (h.startsWith('gioco=')) {
+    const idG = h.replace('gioco=', '').trim();
+    if (window.giochiData.length > 0) {
+      mostraDettaglioGioco(idG, true);
+    }
+  } else if (['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'staff', 'info', 'contatti'].includes(h)) {
+    window.cambiaSezione(h, { noHash: true });
   }
 });
 
@@ -928,9 +938,9 @@ window.addEventListener('DOMContentLoaded', () => {
       }
     }, 200);
   } else if (hash && ['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'staff', 'info', 'contatti'].includes(hash)) {
-    cambiaSezione(hash);
+    window.cambiaSezione(hash, { noHash: true });
   } else {
-    cambiaSezione('home');
+    window.cambiaSezione('home', { noHash: true });
   }
 
   const sGiochi = document.createElement('script');
