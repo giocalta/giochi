@@ -487,22 +487,35 @@
           <div id="staffSociLista" class="space-y-2.5 text-xs max-h-96 overflow-y-auto"></div>
         </div>
 
-        <div id="staffPanel-sondaggi" class="hidden bg-white p-5 border border-amber-200/80 shadow-sm space-y-4">
-          <h3 class="text-base font-black text-slate-900">Crea Nuovo Sondaggio</h3>
-          <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-3 text-xs">
-            <input type="text" id="sondaggioTitolo" required placeholder="Domanda sondaggio *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input type="text" id="sondaggioOpz1" required placeholder="Opzione 1 *" class="px-3 py-2 bg-slate-50 border border-slate-200">
-              <input type="text" id="sondaggioOpz2" required placeholder="Opzione 2 *" class="px-3 py-2 bg-slate-50 border border-slate-200">
-              <input type="text" id="sondaggioOpz3" placeholder="Opzione 3" class="px-3 py-2 bg-slate-50 border border-slate-200">
-              <input type="text" id="sondaggioOpz4" placeholder="Opzione 4" class="px-3 py-2 bg-slate-50 border border-slate-200">
+        <!-- PANNELLO SONDAGGI COMPLETO (CREA + GESTISCI) -->
+        <div id="staffPanel-sondaggi" class="hidden bg-white p-5 border border-amber-200/80 shadow-sm space-y-6 text-xs">
+          <div class="space-y-4">
+            <h3 class="text-base font-black text-slate-900">Crea Nuovo Sondaggio</h3>
+            <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-3">
+              <input type="text" id="sondaggioTitolo" required placeholder="Domanda sondaggio *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="sondaggioOpz1" required placeholder="Opzione 1 *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+                <input type="text" id="sondaggioOpz2" required placeholder="Opzione 2 *" class="px-3 py-2 bg-slate-50 border border-slate-200">
+                <input type="text" id="sondaggioOpz3" placeholder="Opzione 3" class="px-3 py-2 bg-slate-50 border border-slate-200">
+                <input type="text" id="sondaggioOpz4" placeholder="Opzione 4" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="sondaggioSfondo" placeholder="Sfondo URL o #hex" class="px-3 py-2 bg-slate-50 border border-slate-200">
+                <input type="text" id="sondaggioTrasparenza" placeholder="Trasparenza (0.1 - 1)" class="px-3 py-2 bg-slate-50 border border-slate-200">
+              </div>
+              <button type="submit" id="btnCreaSondaggioStaff" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-5">Pubblica Sondaggio</button>
+            </form>
+          </div>
+
+          <div class="border-t border-slate-100 pt-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-black text-slate-900">Gestisci Sondaggi Esistenti</h3>
+              <button type="button" onclick="caricaSondaggiStaff()" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-3 py-1.5 text-[11px]">↻ Aggiorna elenco</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input type="text" id="sondaggioSfondo" placeholder="Sfondo URL o #hex" class="px-3 py-2 bg-slate-50 border border-slate-200">
-              <input type="text" id="sondaggioTrasparenza" placeholder="Trasparenza (0.1 - 1)" class="px-3 py-2 bg-slate-50 border border-slate-200">
+            <div id="staffSondaggiLista" class="space-y-2.5">
+              <p class="text-slate-400">Apri la scheda Sondaggi per caricare l'elenco.</p>
             </div>
-            <button type="submit" class="bg-orange-600 text-white font-bold py-2.5 px-5">Pubblica Sondaggio</button>
-          </form>
+          </div>
         </div>
 
         <div id="staffPanel-agenda-catalogo" class="hidden bg-white p-5 border border-amber-200/80 shadow-sm space-y-8 text-xs">
