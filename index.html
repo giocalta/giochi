@@ -569,7 +569,6 @@
 
     <!-- SEZIONE 8: AREA STAFF -->
     <section id="viewStaff" class="hidden space-y-4">
-      <!-- LOGIN STAFF -->
       <div id="staffLoginCard" class="max-w-md mx-auto bg-white rounded-xl p-6 border border-amber-200 shadow-sm">
         <h1 class="text-xl font-black text-slate-900">Accesso Staff GIOCALTA</h1>
         <p class="text-xs text-slate-500 mt-1">Inserisci la password amministratore per gestire catalogo, news, agenda, sondaggi e soci.</p>
@@ -585,7 +584,6 @@
         <div id="staffLoginError" class="hidden mt-3 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
       </div>
 
-      <!-- DASHBOARD STAFF -->
       <div id="staffDashboard" class="hidden space-y-5">
         <div class="bg-white rounded-none md:rounded-xl p-4 md:p-5 border border-amber-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -601,7 +599,7 @@
             </button>
           </div>
         </div>
-        <!-- A. AGGIUNGI / MODIFICA GIOCO -->
+
         <div class="bg-white rounded-none md:rounded-xl p-4 md:p-5 border border-amber-200 shadow-sm">
           <h2 id="staffFormGiocoTitle" class="text-base md:text-lg font-black text-slate-900 mb-3">🎲 Aggiungi Nuovo Gioco</h2>
           <form id="formGiocoStaff" onsubmit="salvaGiocoStaff(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -676,7 +674,6 @@
           <div id="esitoGiocoStaff" class="hidden mt-3 p-2.5 rounded-lg text-xs font-semibold"></div>
         </div>
 
-        <!-- ELENCO GIOCHI STAFF -->
         <div class="bg-white rounded-none md:rounded-xl p-4 md:p-5 border border-amber-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-base md:text-lg font-black text-slate-900">📋 Catalogo in Gestione</h2>
@@ -685,9 +682,7 @@
           <div id="staffGiochiLista" class="divide-y divide-slate-100 text-xs"></div>
         </div>
 
-        <!-- B. PUBBLICA NEWS, AGENDA E SONDAGGI -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <!-- NEWS -->
           <div class="bg-white rounded-none md:rounded-xl p-4 border border-amber-200 shadow-sm space-y-3">
             <h2 class="font-black text-slate-900 text-sm md:text-base">📰 Nuova News Ludica</h2>
             <form id="formNewsStaff" onsubmit="pubblicaNewsStaff(event)" class="space-y-2.5 text-xs">
@@ -705,7 +700,6 @@
             </div>
           </div>
 
-          <!-- AGENDA -->
           <div class="bg-white rounded-none md:rounded-xl p-4 border border-amber-200 shadow-sm space-y-3">
             <h2 class="font-black text-slate-900 text-sm md:text-base">📅 Nuovo Evento in Agenda</h2>
             <form id="formAgendaStaff" onsubmit="pubblicaAgendaStaff(event)" class="space-y-2.5 text-xs">
@@ -727,7 +721,6 @@
             </div>
           </div>
 
-          <!-- SONDAGGI -->
           <div class="bg-white rounded-none md:rounded-xl p-4 border border-amber-200 shadow-sm space-y-3">
             <h2 class="font-black text-slate-900 text-sm md:text-base">🗳️ Nuovo Sondaggio</h2>
             <form id="formSondaggioStaff" onsubmit="pubblicaSondaggioStaff(event)" class="space-y-2.5 text-xs">
@@ -748,7 +741,6 @@
     </section>
 
   </main>
-
   <!-- MODALE DETTAGLIO GIOCO -->
   <div id="gameDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-3 md:p-6 overflow-y-auto flex items-center justify-center" onclick="chiudiModaleDettaglio(event)">
     <div id="gameDetailContent" class="bg-white rounded-2xl max-w-2xl w-full p-5 md:p-6 shadow-2xl border border-amber-200 relative my-auto" onclick="event.stopPropagation()"></div>
