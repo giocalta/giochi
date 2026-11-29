@@ -1,4 +1,5 @@
 (function() {
+  const DEFAULT_GAS_URL = "";
   const STORAGE_STAFF_AUTH = "giocalta_staff_auth_v1";
 
   function getStaffEndpoint() {
@@ -7,6 +8,7 @@
       window.GAS_URL ||
       window.STAFF_API_URL ||
       window.SCRIPT_URL ||
+      DEFAULT_GAS_URL ||
       ""
     );
   }
