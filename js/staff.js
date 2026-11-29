@@ -43,24 +43,72 @@
     box.classList.remove('hidden');
   }
 
-  async function chiamaBackend(payload) {
+  async function chiamaBackendRaw(payload) {
     const endpoint = getStaffEndpoint();
     if (!endpoint) {
       throw new Error('URL backend non configurato');
     }
+    const token = getStaffToken();
     const body = Object.assign({}, payload, {
-      staffToken: getStaffToken()
+      staffToken: token,
+      token: token,
+      password: payload.password || token
     });
     const resp = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
     });
-    const data = await resp.json();
-    if (data && data.success === false) {
+    const text = await resp.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (_) {
+      throw new Error('Risposta non JSON dal backend: ' + text.slice(0, 140));
+    }
+    if (data && (data.success === false || data.ok === false || data.error)) {
+      const msgErr = data.error || data.message || 'Operazione non riuscita';
+      if (payload.action === 'staffLogin' || !/azione non valida|unknown action|action/i.test(msgErr)) {
+        throw new Error(msgErr);
+      }
+    }
+    return data;
+  }
+
+  async function chiamaBackend(payload) {
+    const data = await chiamaBackendRaw(payload);
+    if (data && (data.success === false || data.ok === false || data.error)) {
       throw new Error(data.error || data.message || 'Operazione non riuscita');
     }
     return data;
+  }
+
+  function estraiArrayDaOggetto(obj, chiaviPossibili) {
+    if (!obj || typeof obj !== 'object') return [];
+    for (const k of chiaviPossibili) {
+      if (Array.isArray(obj[k])) return obj[k];
+    }
+    const subOggetti = [obj.overview, obj.data, obj.result, obj.payload].filter(Boolean);
+    for (const sub of subOggetti) {
+      if (typeof sub === 'object') {
+        for (const k of chiaviPossibili) {
+          if (Array.isArray(sub[k])) return sub[k];
+        }
+      }
+    }
+    return [];
+  }
+
+  function normalizzaOverview(rawData) {
+    const soci = estraiArrayDaOggetto(rawData, ['soci', 'elencoSoci', 'members', 'utenti']);
+    const noleggi = estraiArrayDaOggetto(rawData, ['noleggi', 'prestiti', 'prestitiAttivi', 'noleggiAttivi', 'loans']);
+    const sondaggi = estraiArrayDaOggetto(rawData, ['sondaggi', 'polls', 'surveys']);
+    return {
+      soci: soci,
+      noleggi: noleggi,
+      prestiti: noleggi,
+      sondaggi: sondaggi
+    };
   }
 
   function aggiornaVistaLoginStaff() {
@@ -86,12 +134,43 @@
       msg.classList.remove('hidden');
     }
 
+    const azioniLogin = ['staffLogin', 'loginStaff', 'verificaStaff', 'authStaff'];
+    let ultimoErrore = null;
+    let loginRiuscito = false;
+    let datiLogin = null;
+
+    for (const act of azioniLogin) {
+      try {
+        const res = await chiamaBackendRaw({ action: act, password: password });
+        if (res && (res.success === false || res.ok === false || res.error)) {
+          ultimoErrore = new Error(res.error || res.message || 'Password staff non valida.');
+          if (/password|credenzial|errat|invalid/i.test(ultimoErrore.message)) {
+            break;
+          }
+          continue;
+        }
+        loginRiuscito = true;
+        datiLogin = res;
+        break;
+      } catch (err) {
+        ultimoErrore = err;
+      }
+    }
+
     try {
-      const data = await chiamaBackend({ action: 'staffLogin', password: password });
-      setStaffToken(data.token || data.staffToken || password);
+      if (!loginRiuscito) {
+        throw (ultimoErrore || new Error('Password staff non valida.'));
+      }
+      const tokenSalvato = (datiLogin && (datiLogin.token || datiLogin.staffToken)) || password;
+      setStaffToken(tokenSalvato);
       if (input) input.value = '';
       if (msg) msg.classList.add('hidden');
       aggiornaVistaLoginStaff();
+
+      if (datiLogin && (Array.isArray(datiLogin.soci) || Array.isArray(datiLogin.noleggi) || Array.isArray(datiLogin.prestiti) || datiLogin.overview)) {
+        window.staffOverviewData = normalizzaOverview(datiLogin);
+        aggiornaUiDaOverview();
+      }
       await window.caricaStaffOverview();
     } catch (err) {
       if (msg) {
@@ -134,6 +213,8 @@
       window.renderStaffSoci();
     } else if (scheda === 'agenda-catalogo') {
       window.renderStaffGiochiLista();
+    } else if (scheda === 'noleggi') {
+      window.renderStaffNoleggi();
     }
   };
 
@@ -173,10 +254,10 @@
 
     container.innerHTML = lista.map((n, idx) => {
       const id = n.id ?? n.riga ?? (idx + 1);
-      const socio = n.socio || n.email || n.nomeSocio || 'Socio';
-      const gioco = n.gioco || n.titolo || 'Gioco';
-      const dataPrestito = n.data || n.dataPrestito || '';
-      const stato = n.stato || 'In corso';
+      const socio = n.socio || n.email || n.nomeSocio || n.nome || 'Socio';
+      const gioco = n.gioco || n.titolo || n.nomeGioco || 'Gioco';
+      const dataPrestito = n.data || n.dataPrestito || n.data_prestito || '';
+      const stato = n.stato || n.status || 'In corso';
       return `
         <div class="p-3 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -240,8 +321,8 @@
     const filtroStato = (document.getElementById('staffFiltroStatoSocio')?.value || '').toLowerCase().trim();
 
     const filtrati = soci.filter(s => {
-      const nome = String(s.nome || s.nomeCognome || '').toLowerCase();
-      const email = String(s.email || '').toLowerCase();
+      const nome = String(s.nome || s.nomeCognome || s.nominativo || '').toLowerCase();
+      const email = String(s.email || s.mail || '').toLowerCase();
       const stato = String(s.stato || s.status || '').toLowerCase();
       const okTesto = !filtroTesto || nome.includes(filtroTesto) || email.includes(filtroTesto);
       const okStato = !filtroStato || stato.includes(filtroStato);
@@ -254,10 +335,10 @@
     }
 
     container.innerHTML = filtrati.map((s, idx) => {
-      const riga = s.riga ?? s.id ?? (idx + 2);
-      const nome = s.nome || s.nomeCognome || 'Socio';
-      const email = s.email || '';
-      const telefono = s.telefono || '';
+      const riga = s.riga ?? s.row ?? s.id ?? (idx + 2);
+      const nome = s.nome || s.nomeCognome || s.nominativo || 'Socio';
+      const email = s.email || s.mail || '';
+      const telefono = s.telefono || s.cellulare || s.whatsapp || '';
       const stato = s.stato || s.status || 'Registrato';
       return `
         <div class="p-3 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -577,47 +658,73 @@
     }
   };
 
+  function aggiornaUiDaOverview() {
+    const overview = window.staffOverviewData || { soci: [], noleggi: [], prestiti: [], sondaggi: [] };
+    const nSoci = Array.isArray(overview.soci) ? overview.soci.length : 0;
+    const nNoleggi = Array.isArray(overview.noleggi) ? overview.noleggi.length : (Array.isArray(overview.prestiti) ? overview.prestiti.length : 0);
+    const nSondaggi = Array.isArray(overview.sondaggi) ? overview.sondaggi.length : 0;
+
+    const summaryEl = document.getElementById('staffStatsSummary');
+    if (summaryEl) {
+      summaryEl.textContent = 'Soci: ' + nSoci + ' • Prestiti: ' + nNoleggi + ' • Sondaggi: ' + nSondaggi;
+    }
+
+    const dlSoci = document.getElementById('listaSociSuggest');
+    if (dlSoci && Array.isArray(overview.soci)) {
+      dlSoci.innerHTML = overview.soci
+        .map(s => `<option value="${s.email || s.nome || ''}"></option>`)
+        .join('');
+    }
+
+    const dlGiochi = document.getElementById('listaGiochiSuggest');
+    const giochi = Array.isArray(window.giochiData) ? window.giochiData : (Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : []);
+    if (dlGiochi && giochi.length) {
+      dlGiochi.innerHTML = giochi
+        .map(g => `<option value="${g.titolo || g.nome || ''}"></option>`)
+        .join('');
+    }
+
+    window.renderStaffNoleggi();
+    window.renderStaffSoci();
+    window.renderStaffSondaggi(overview.sondaggi);
+    window.renderStaffGiochiLista();
+  }
+
   window.caricaStaffOverview = async function() {
     aggiornaVistaLoginStaff();
     if (!getStaffToken()) return;
 
-    try {
-      const data = await chiamaBackend({ action: 'staffOverview' });
-      const overview = data.overview || data;
-      window.staffOverviewData = overview;
+    const azioniOverview = ['staffOverview', 'getStaffOverview', 'caricaStaffOverview', 'getStaffData', 'overview'];
+    let trovata = null;
+    let ultimoErrore = null;
 
-      const summaryEl = document.getElementById('staffStatsSummary');
-      if (summaryEl) {
-        const nSoci = Array.isArray(overview.soci) ? overview.soci.length : 0;
-        const nNoleggi = Array.isArray(overview.noleggi) ? overview.noleggi.length : (Array.isArray(overview.prestiti) ? overview.prestiti.length : 0);
-        const nSondaggi = Array.isArray(overview.sondaggi) ? overview.sondaggi.length : 0;
-        summaryEl.textContent = 'Soci: ' + nSoci + ' • Prestiti: ' + nNoleggi + ' • Sondaggi: ' + nSondaggi;
+    for (const act of azioniOverview) {
+      try {
+        const res = await chiamaBackendRaw({ action: act });
+        if (res && (res.success === false || res.ok === false || res.error)) {
+          ultimoErrore = new Error(res.error || res.message || 'Errore overview');
+          continue;
+        }
+        const norm = normalizzaOverview(res);
+        trovata = norm;
+        if (norm.soci.length > 0 || norm.noleggi.length > 0 || norm.sondaggi.length > 0) {
+          break;
+        }
+      } catch (err) {
+        ultimoErrore = err;
       }
+    }
 
-      const dlSoci = document.getElementById('listaSociSuggest');
-      if (dlSoci && Array.isArray(overview.soci)) {
-        dlSoci.innerHTML = overview.soci
-          .map(s => `<option value="${s.email || s.nome || ''}"></option>`)
-          .join('');
-      }
-
-      const dlGiochi = document.getElementById('listaGiochiSuggest');
-      const giochi = Array.isArray(window.giochiData) ? window.giochiData : (Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : []);
-      if (dlGiochi && giochi.length) {
-        dlGiochi.innerHTML = giochi
-          .map(g => `<option value="${g.titolo || g.nome || ''}"></option>`)
-          .join('');
-      }
-
-      window.renderStaffNoleggi();
-      window.renderStaffSoci();
-      window.renderStaffSondaggi(overview.sondaggi);
-      window.renderStaffGiochiLista();
-    } catch (err) {
-      mostraFeedback('Aggiornamento overview staff: ' + err.message, true);
+    if (trovata) {
+      window.staffOverviewData = trovata;
+      aggiornaUiDaOverview();
+    } else if (ultimoErrore) {
+      mostraFeedback('Errore caricamento dati staff: ' + ultimoErrore.message, true);
       window.caricaSondaggiStaff();
     }
   };
+
+  window.aggiornaVistaStaff = window.caricaStaffOverview;
 
   window.addEventListener('load', function() {
     aggiornaVistaLoginStaff();
