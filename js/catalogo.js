@@ -94,6 +94,14 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+function chiamaAppsScript(payload) {
+  return fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(res => res.json());
+}
+
 window.apriInformativaGiocalta = function(tipo) {
   const isCookie = tipo === 'cookie';
   const titolo = isCookie ? 'Cookie Policy — GIOCALTA' : 'Privacy Policy — GIOCALTA';
@@ -194,7 +202,6 @@ window.cambiaSezione = function(nomeSezione, opzioni) {
       if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else if (sezionePulita === 'registrazione') {
       if (typeof caricaSondaggi === 'function') caricaSondaggi();
-      if (typeof verificaStatoSessioneSocio === 'function') verificaStatoSessioneSocio();
       if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else if (sezionePulita === 'staff') {
       if (typeof caricaStaffOverview === 'function') caricaStaffOverview();
@@ -238,6 +245,215 @@ function avviaAutoScrollNews() {
   }, 4500);
 }
 
+// ==========================================
+// SONDAGGI
+// ==========================================
+window.caricaSondaggi = function() {
+  const container = document.getElementById('sondaggiContainer');
+  if (!container) return;
+
+  fetch(APPS_SCRIPT_URL + (APPS_SCRIPT_URL.includes('?') ? '&' : '?') + 'action=getSondaggi')
+    .then(r => r.json())
+    .then(data => {
+      const lista = Array.isArray(data) ? data : (data.sondaggi || []);
+      window.sondaggiData = lista;
+      window.sondaggiCache = lista;
+      renderSondaggi();
+      if (typeof window.renderStaffSondaggi === 'function') {
+        window.renderStaffSondaggi(lista);
+      }
+    })
+    .catch(() => {
+      if (Array.isArray(window.sondaggiData) && window.sondaggiData.length > 0) {
+        renderSondaggi();
+      } else {
+        container.innerHTML = '<p class="text-slate-400 text-xs py-2">Nessun sondaggio disponibile al momento.</p>';
+      }
+    });
+};
+
+function renderSondaggi() {
+  const container = document.getElementById('sondaggiContainer');
+  if (!container) return;
+
+  const sondaggi = Array.isArray(window.sondaggiData) ? window.sondaggiData : [];
+  if (!sondaggi.length) {
+    container.innerHTML = '<p class="text-slate-400 text-xs py-2">Nessun sondaggio attivo al momento.</p>';
+    return;
+  }
+
+  container.innerHTML = '';
+  sondaggi.forEach((s, sIdx) => {
+    const idSondaggio = s.id || generaSlug(s.titolo || ('sondaggio-' + sIdx));
+    const opzioni = Array.isArray(s.opzioni) ? s.opzioni : [];
+    const totaleVoti = opzioni.reduce((acc, o) => acc + (Number(o.voti) || 0), 0);
+    const opzioneVotata = window.votiUtenteMap ? window.votiUtenteMap[idSondaggio] : '';
+
+    const sfondoUrl = pulisciUrlFoto(s.sfondo || '');
+    const traspNum = parseFloat(String(s.trasparenza || '').replace(',', '.'));
+    const overlayOpacity = !isNaN(traspNum) ? Math.max(0.15, Math.min(0.95, traspNum > 1 ? traspNum / 100 : traspNum)) : 0.88;
+
+    const card = document.createElement('div');
+    card.className = 'bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm relative overflow-hidden space-y-4';
+
+    const bgHtml = sfondoUrl
+      ? `<div class="absolute inset-0 bg-cover bg-center pointer-events-none" style="background-image:url('${escapeHtml(sfondoUrl)}')"></div><div class="absolute inset-0 bg-white pointer-events-none" style="opacity:${overlayOpacity}"></div>`
+      : '';
+
+    const opzioniHtml = opzioni.map((opz, oIdx) => {
+      const idOpz = opz.id || ('OPZ-' + (oIdx + 1));
+      const votiOpz = Number(opz.voti) || 0;
+      const pct = totaleVoti > 0 ? Math.round((votiOpz / totaleVoti) * 100) : 0;
+      const haVotatoQuesta = opzioneVotata === idOpz;
+      const haGiaVotato = Boolean(opzioneVotata);
+
+      return `
+        <button
+          type="button"
+          ${haGiaVotato ? 'disabled' : `onclick="votaSondaggio('${escapeHtml(idSondaggio)}', '${escapeHtml(idOpz)}', ${oIdx})"`}
+          class="w-full text-left border ${haVotatoQuesta ? 'border-orange-600 bg-orange-50/90' : 'border-amber-200/80 bg-white/90 hover:border-orange-400'} rounded-xl p-3 transition-all relative overflow-hidden ${haGiaVotato ? 'cursor-default' : 'cursor-pointer'}"
+        >
+          <div class="absolute inset-y-0 left-0 ${haVotatoQuesta ? 'bg-orange-200/60' : 'bg-amber-100/70'} transition-all duration-300" style="width:${pct}%"></div>
+          <div class="relative z-10 flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-slate-900">
+              ${haVotatoQuesta ? '✓ ' : ''}${escapeHtml(opz.testo || opz.opzione || '')}
+            </span>
+            <span class="font-black text-slate-800 shrink-0">${pct}% (${votiOpz})</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    card.innerHTML = `
+      ${bgHtml}
+      <div class="relative z-10 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-black text-sm sm:text-base text-slate-900">${escapeHtml(s.titolo || 'Sondaggio')}</h3>
+          <span class="text-[11px] font-bold text-slate-500 shrink-0">${totaleVoti} voti</span>
+        </div>
+        <div class="space-y-2">
+          ${opzioniHtml}
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+window.votaSondaggio = function(idSondaggio, idOpzione, opzioneIdx) {
+  if (!idSondaggio || !idOpzione) return;
+  if (window.votiUtenteMap && window.votiUtenteMap[idSondaggio]) return;
+
+  window.votiUtenteMap[idSondaggio] = idOpzione;
+  try {
+    localStorage.setItem('giocalta_voti_sondaggi', JSON.stringify(window.votiUtenteMap));
+  } catch (_) {}
+
+  window.sondaggiData = (window.sondaggiData || []).map((s, sIdx) => {
+    const currentId = s.id || generaSlug(s.titolo || ('sondaggio-' + sIdx));
+    if (currentId !== idSondaggio) return s;
+    const nuoveOpzioni = (s.opzioni || []).map((o, idx) => {
+      const oId = o.id || ('OPZ-' + (idx + 1));
+      if (oId === idOpzione || idx === opzioneIdx) {
+        return Object.assign({}, o, { voti: (Number(o.voti) || 0) + 1 });
+      }
+      return o;
+    });
+    return Object.assign({}, s, { opzioni: nuoveOpzioni });
+  });
+  renderSondaggi();
+
+  chiamaAppsScript({
+    action: 'votaSondaggio',
+    idSondaggio: idSondaggio,
+    idOpzione: idOpzione,
+    opzioneIdx: opzioneIdx
+  })
+    .then(() => {
+      window.caricaSondaggi();
+    })
+    .catch(() => {});
+};
+
+// ==========================================
+// PREFERITI
+// ==========================================
+window.aggiornaContatorePreferiti = function() {
+  const navPref = document.getElementById('nav-preferiti');
+  if (!navPref) return;
+  const count = Array.isArray(window.preferitiIds) ? window.preferitiIds.length : 0;
+  navPref.textContent = count > 0 ? `Preferiti (${count})` : 'Preferiti';
+};
+
+window.togglePreferito = function(idGioco, event) {
+  if (event) event.stopPropagation();
+  if (!idGioco) return;
+
+  const idx = window.preferitiIds.indexOf(idGioco);
+  const isAggiunta = idx === -1;
+  if (isAggiunta) {
+    window.preferitiIds.push(idGioco);
+    window.preferitiGlobaliMap[idGioco] = (window.preferitiGlobaliMap[idGioco] || 0) + 1;
+  } else {
+    window.preferitiIds.splice(idx, 1);
+    window.preferitiGlobaliMap[idGioco] = Math.max(0, (window.preferitiGlobaliMap[idGioco] || 1) - 1);
+  }
+
+  try {
+    localStorage.setItem('giocalta_preferiti', JSON.stringify(window.preferitiIds));
+  } catch (_) {}
+
+  window.aggiornaContatorePreferiti();
+
+  const catView = document.getElementById('viewCatalogo');
+  if (catView && !catView.classList.contains('hidden')) applicaFiltri();
+
+  const prefView = document.getElementById('viewPreferiti');
+  if (prefView && !prefView.classList.contains('hidden')) window.renderPreferiti();
+
+  const homeView = document.getElementById('viewHome');
+  if (homeView && !homeView.classList.contains('hidden')) renderHomeContenuti();
+
+  const giocoView = document.getElementById('viewGioco');
+  if (giocoView && !giocoView.classList.contains('hidden')) {
+    window.mostraDettaglioGioco(idGioco, false);
+  }
+
+  chiamaAppsScript({
+    action: 'votaPreferito',
+    idGioco: idGioco,
+    tipo: isAggiunta ? 'aggiungi' : 'rimuovi'
+  }).catch(() => {});
+};
+
+window.renderPreferiti = function() {
+  const listaPref = window.giochiData.filter(g => window.preferitiIds.includes(g.id));
+  renderGrigliaGiochi(listaPref, 'preferitiGrid');
+};
+
+window.caricaPreferitiGlobali = function() {
+  fetch(APPS_SCRIPT_URL + (APPS_SCRIPT_URL.includes('?') ? '&' : '?') + 'action=getPreferiti')
+    .then(r => r.json())
+    .then(rows => {
+      if (!Array.isArray(rows)) return;
+      const mappa = {};
+      rows.forEach((r, idx) => {
+        if (idx === 0 && String(r[0] || '').toLowerCase() === 'idgioco') return;
+        const idG = String(r[0] || '').trim();
+        const voti = Number(r[1]) || 0;
+        if (idG) mappa[idG] = voti;
+      });
+      window.preferitiGlobaliMap = mappa;
+      renderHomeContenuti();
+      const catView = document.getElementById('viewCatalogo');
+      if (catView && !catView.classList.contains('hidden')) applicaFiltri();
+    })
+    .catch(() => {});
+};
+
+// ==========================================
+// NEWS LUDICHE
+// ==========================================
 function caricaNewsLudiche() {
   const grid = document.getElementById('newsGrid');
   if (!grid) return;
@@ -305,6 +521,9 @@ function renderNewsLudiche() {
   });
 }
 
+// ==========================================
+// CATALOGO, FILTRI, AGENDA E SCHEDE
+// ==========================================
 function popolaDropdownGeneriSpecifici() {
   const selectSpec = document.getElementById('specificCategoryFilter');
   if (!selectSpec) return;
@@ -364,7 +583,7 @@ window.azzeraFiltri = function() {
 };
 
 function generaSlug(testo) {
-  return testo.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
+  return String(testo || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
 function pulisciValore(val) {
@@ -494,12 +713,11 @@ window.processGoogleSheetsData = function(json) {
     window.giochiData = lista;
     if (loadingEl) loadingEl.classList.add('hidden');
     popolaDropdownGeneriSpecifici();
-    if (typeof aggiornaDatalistStaff === 'function') aggiornaDatalistStaff();
     if (typeof renderStaffGiochiLista === 'function') renderStaffGiochiLista();
-    if (typeof aggiornaContatorePreferiti === 'function') aggiornaContatorePreferiti();
+    window.aggiornaContatorePreferiti();
     applicaFiltri();
     renderHomeContenuti();
-    if (typeof caricaPreferitiGlobali === 'function') caricaPreferitiGlobali();
+    window.caricaPreferitiGlobali();
   } catch (err) {
     console.error(err);
     if (loadingEl) loadingEl.classList.add('hidden');
@@ -942,6 +1160,8 @@ window.addEventListener('DOMContentLoaded', () => {
   if (dataInput) dataInput.value = new Date().toISOString().slice(0, 10);
 
   caricaNewsLudiche();
+  window.caricaSondaggi();
+  window.aggiornaContatorePreferiti();
 
   const hash = window.location.hash.replace('#', '');
   if (hash.startsWith('gioco=')) {
