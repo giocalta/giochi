@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GIOCALTA — Catalogo Ludico & Associazione a Caltagirone</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Cpath d='M16 44L32 16l16 28H16z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 36h20M25 29h14M28 22h8' stroke='%23fde68a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIOCALTA — Ludoteca e Prestito Giochi da Tavolo per i Soci | Caltagirone</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Favicon GIOCALTA (bollino arancione con la A del logo) -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
   <style>
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -0.01em;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -19,596 +21,1040 @@
     }
   </style>
 </head>
-<body class="bg-amber-50/40 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-amber-50/40 text-slate-800 font-sans min-h-screen flex flex-col">
 
-  <!-- HEADER & NAVIGAZIONE -->
-  <header class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <button type="button" onclick="cambiaSezione('home')" class="flex items-center gap-3 text-left group shrink-0">
-        <!-- LOGO GIOCALTA: G con corona, A a scala di Caltagirone, meeple e dado -->
-        <div class="h-11 px-2.5 rounded-xl bg-white text-slate-900 flex items-center gap-1.5 shadow-sm group-hover:scale-105 transition-transform">
-          <svg viewBox="0 0 220 56" class="h-9 w-auto" aria-label="Logo GIOCALTA">
-            <!-- Corona sopra la G -->
-            <path d="M10 11 L14 5 L18 9 L22 4 L26 9 L30 5 L34 11 Z" fill="#f97316" />
-            <!-- Lettera G -->
-            <text x="8" y="39" font-family="system-ui, sans-serif" font-weight="900" font-size="28" fill="#0f172a">G</text>
-            <!-- IO -->
-            <text x="34" y="39" font-family="system-ui, sans-serif" font-weight="900" font-size="24" fill="#0f172a">IO</text>
-            <!-- C -->
-            <text x="64" y="39" font-family="system-ui, sans-serif" font-weight="900" font-size="24" fill="#0f172a">C</text>
-            <!-- A con gradini di Caltagirone -->
-            <path d="M84 41 L98 12 L112 41" fill="none" stroke="#ea580c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-            <line x1="89" y1="33" x2="107" y2="33" stroke="#0f172a" stroke-width="2.4" />
-            <line x1="92" y1="26" x2="104" y2="26" stroke="#0f172a" stroke-width="2.4" />
-            <line x1="95" y1="19" x2="101" y2="19" stroke="#0f172a" stroke-width="2.4" />
-            <!-- LTA -->
-            <text x="115" y="39" font-family="system-ui, sans-serif" font-weight="900" font-size="24" fill="#0f172a">LTA</text>
-            <!-- Meeple -->
-            <circle cx="176" cy="18" r="4" fill="#ea580c" />
-            <path d="M168 25 H184 L181 30 L186 39 H179 L176 34 L173 39 H166 L171 30 Z" fill="#0f172a" />
-            <!-- Dado -->
-            <rect x="191" y="21" width="18" height="18" rx="4" fill="#f97316" />
-            <circle cx="196" cy="26" r="1.6" fill="#ffffff" />
-            <circle cx="204" cy="34" r="1.6" fill="#ffffff" />
-            <circle cx="200" cy="30" r="1.6" fill="#ffffff" />
-          </svg>
-        </div>
-        <div>
-          <span class="block font-black text-base sm:text-lg leading-none tracking-tight">GIOCALTA</span>
-          <span class="block text-[11px] text-amber-100 font-medium mt-0.5">Caltagirone • Ludoteca &amp; Prestiti</span>
-        </div>
-      </button>
+  <!-- UNICO BLOCCO FISSO IN ALTO (HEADER + BARRA RICERCA) -->
+  <div class="sticky top-0 z-50 shadow-md">
 
-      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1 text-xs">
-        <button type="button" id="nav-home" onclick="cambiaSezione('home')" class="px-3 py-1.5 rounded-lg bg-white text-orange-600 shadow-sm font-bold shrink-0">Home</button>
-        <button type="button" id="nav-catalogo" onclick="cambiaSezione('catalogo')" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 font-semibold shrink-0">Catalogo</button>
-        <button type="button" id="nav-galleria" onclick="cambiaSezione('galleria')" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 font-semibold shrink-0">Galleria</button>
-        <button type="button" id="nav-preferiti" onclick="cambiaSezione('preferiti')" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 font-semibold shrink-0">Preferiti</button>
-        <button type="button" id="nav-registrazione" onclick="cambiaSezione('registrazione')" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 font-semibold shrink-0">Soci</button>
-        <button type="button" id="nav-info" onclick="cambiaSezione('info')" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 font-semibold shrink-0">Chi Siamo</button>
-        <button type="button" id="nav-contatti" onclick="cambiaSezione('contatti')" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 font-semibold shrink-0">Contatti</button>
-        <button type="button" id="nav-staff" onclick="cambiaSezione('staff')" class="px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-950 text-white font-bold shrink-0 border border-white/20">Staff</button>
-      </nav>
-    </div>
+    <!-- HEADER ARANCIONE ORIGINALE -->
+    <header class="bg-gradient-to-r from-orange-600 via-orange-600 to-amber-600 text-white border-b border-orange-700/40">
+      <div class="max-w-6xl mx-auto px-2.5 py-2 flex justify-between items-center gap-2">
 
-    <!-- BARRA RICERCA STICKY SOLO IN CATALOGO -->
-    <div id="stickySearchContainer" class="hidden bg-orange-700/95 border-t border-orange-400/30 px-4 py-2.5">
-      <div class="max-w-7xl mx-auto flex items-center gap-2">
-        <div class="relative flex-grow">
-          <div id="searchBoxVisibile" contenteditable="true" data-placeholder="Cerca un gioco per titolo..." class="w-full bg-white text-slate-900 text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow-inner focus:outline-none empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400"></div>
-          <input type="hidden" id="searchInput" value="" />
+        <!-- LOGO UFFICIALE -->
+        <div class="cursor-pointer flex items-center shrink-0 group" onclick="cambiaSezione('home')">
+          <div class="flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+            <img src="logo-bianco.png" alt="GIOCALTA Logo" class="h-8 md:h-12 w-auto object-contain drop-shadow-md" loading="eager" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
+          </div>
         </div>
-        <button type="button" id="btnToggleFiltri" onclick="toggleFiltriModale()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-3.5 py-2 rounded-lg shadow shrink-0 inline-flex items-center gap-1.5">
-          <span>Filtri</span>
-          <span id="activeFiltersBadge" class="hidden w-2 h-2 rounded-full bg-rose-600"></span>
-        </button>
-        <button type="button" onclick="azzeraFiltri()" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3 py-2 rounded-lg shrink-0">
-          Reset
-        </button>
+
+        <!-- NAVIGAZIONE ORIZZONTALE CON ICONE SVG ORIGINALI -->
+        <nav class="flex items-center gap-1 bg-orange-900/30 p-1 rounded-md text-[11px] md:text-xs backdrop-blur-md border border-white/10 shadow-inner flex-wrap justify-end">
+          <button onclick="cambiaSezione('home')" id="nav-home" title="Home" class="px-2.5 py-1.5 rounded font-bold transition-all bg-white text-orange-600 shadow-sm flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            <span class="hidden sm:inline">Home</span>
+          </button>
+          <button onclick="apriCatalogoPuro()" id="nav-catalogo" title="Catalogo" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+            <span class="hidden sm:inline">Catalogo</span>
+          </button>
+          <button onclick="cambiaSezione('galleria')" id="nav-galleria" title="Galleria" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span class="hidden sm:inline">Galleria</span>
+          </button>
+          <button onclick="cambiaSezione('preferiti')" id="nav-preferiti" title="Preferiti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 relative">
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span class="hidden sm:inline">Preferiti</span>
+            <span id="prefCounterBadge" class="bg-rose-500 text-white text-[9px] px-1 py-0.1 rounded-full font-black hidden shadow">0</span>
+          </button>
+          <button onclick="gestisciClickAreaSoci()" id="nav-registrazione" title="Area Soci" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+            <span class="hidden sm:inline" id="navAreaSociText">Area Soci</span>
+          </button>
+          <button onclick="cambiaSezione('info')" id="nav-info" title="Info" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span class="hidden sm:inline">Info</span>
+          </button>
+          <button onclick="cambiaSezione('contatti')" id="nav-contatti" title="Contatti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <span class="hidden sm:inline">Contatti</span>
+          </button>
+          <button onclick="cambiaSezione('staff')" id="nav-staff" title="Staff" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            <span class="hidden sm:inline">Staff</span>
+          </button>
+        </nav>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- MODALE FILTRI CATALOGO -->
-  <div id="filterModal" class="hidden fixed inset-0 z-40 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="bg-white border border-amber-200 rounded-2xl max-w-2xl w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-black text-base text-slate-900">Filtra e Ordina Catalogo</h3>
-        <button type="button" onclick="toggleFiltriModale()" class="text-slate-400 hover:text-slate-800 font-bold px-2 py-1">✕</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Macro-categoria</label>
-          <select id="mainCategoryFilter" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="">Tutte</option>
-            <option value="party">Party Game</option>
-            <option value="famiglia">Famiglia</option>
-            <option value="strategia">Strategia / Gestionale</option>
-            <option value="avventura">Avventura / Tematico</option>
-            <option value="cooperativo">Cooperativo</option>
-            <option value="carte">Carte / Astratto</option>
-          </select>
+    <!-- BARRA RICERCA & PULSANTE FILTRI -->
+    <div id="stickySearchContainer" class="hidden bg-amber-50/95 backdrop-blur-md py-2 border-b border-amber-200/80 relative">
+      <div class="max-w-6xl mx-auto px-2.5 md:px-4 relative">
+        <div class="bg-white p-1.5 md:p-2 shadow-sm border border-amber-200/80 relative">
+          <div class="flex items-center gap-1.5 md:gap-2">
+            <div class="relative flex-grow min-w-0">
+              <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              <div id="searchBoxVisibile" contenteditable="true" role="searchbox" aria-label="Cerca gioco"
+                   data-placeholder="Cerca gioco..."
+                   class="w-full pl-8 pr-2.5 py-1.5 md:py-2 bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white text-xs md:text-sm transition-all font-medium min-h-[34px] md:min-h-[38px] whitespace-nowrap overflow-hidden empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 cursor-text"></div>
+              <input type="hidden" id="searchInput" value="">
+            </div>
+            <button type="button" onclick="toggleFiltriModale()" id="btnToggleFiltri" class="bg-slate-900 hover:bg-slate-950 text-white font-bold text-xs px-4 py-1.5 md:py-2 transition-all flex items-center gap-1.5 shrink-0 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707v3.172a1 1 0 01-.553.894l-4 2A1 1 0 017 18.28v-5.172a1 1 0 00-.293-.707L.293 7.293A1 1 0 010 6.586V4z"></path></svg>
+              <span>Filtri</span>
+              <span id="activeFiltersBadge" class="hidden bg-white text-slate-900 text-[10px] px-1.5 py-0.2 rounded-full font-black ml-1">!</span>
+            </button>
+            <button type="button" onclick="azzeraFiltri()" title="Azzera Ricerca" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs px-2.5 py-1.5 md:py-2 transition-all flex items-center shrink-0">
+              <span>↺</span>
+            </button>
+          </div>
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Genere specifico</label>
-          <select id="specificCategoryFilter" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="">Tutti i generi</option>
-          </select>
-        </div>
+        <!-- TENDINA DEI FILTRI -->
+        <div id="filterModal" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white shadow-2xl border border-amber-200 z-50 p-3 md:p-4">
+          <div class="grid grid-cols-2 lg:grid-cols-8 gap-x-3 gap-y-2.5 text-xs">
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Numero giocatori</label>
-          <select id="playersFilter" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="">Qualsiasi</option>
-            <option value="1">1 giocatore</option>
-            <option value="2">2 giocatori</option>
-            <option value="3">3 giocatori</option>
-            <option value="4">4 giocatori</option>
-            <option value="5">5 giocatori</option>
-            <option value="6+">6+ giocatori</option>
-          </select>
-        </div>
+            <!-- 1. CATEGORIA PRINCIPALE -->
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                <span>Cat. Principale</span>
+              </div>
+              <select id="mainCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutte</option>
+                <option value="party">🎉 Party Game</option>
+                <option value="famiglia">👨‍👩‍👧‍👦 Introduttivi Family</option>
+                <option value="strategia">🧠 Strategia</option>
+                <option value="avventura">⚔️ Avventura e Tematici</option>
+                <option value="cooperativo">🤝 Cooperativi</option>
+                <option value="carte">🃏 Carte / Astratti</option>
+              </select>
+            </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Durata partita</label>
-          <select id="timeFilter" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="">Qualsiasi</option>
-            <option value="30">Entro 30 min</option>
-            <option value="60">Entro 60 min</option>
-            <option value="90">Entro 90 min</option>
-            <option value="120">Entro 120 min</option>
-            <option value="120+">Oltre 120 min</option>
-          </select>
-        </div>
+            <!-- 2. GENERE SPECIFICO -->
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                <span>Genere Specifico</span>
+              </div>
+              <select id="specificCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti i generi</option>
+              </select>
+            </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Difficoltà</label>
-          <select id="difficultyFilter" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="">Qualsiasi</option>
-            <option value="semplice">Semplice / Facile</option>
-            <option value="media">Media</option>
-            <option value="elevata">Elevata / Difficile</option>
-          </select>
-        </div>
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span>Giocatori</span>
+              </div>
+              <select id="playersFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="1">1 Giocatore</option>
+                <option value="2">2 Giocatori</option>
+                <option value="3">3 Giocatori</option>
+                <option value="4">4 Giocatori</option>
+                <option value="5">5 Giocatori</option>
+                <option value="6">6+ Giocatori</option>
+              </select>
+            </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Voto minimo</label>
-          <select id="minRatingFilter" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="">Qualsiasi</option>
-            <option value="6">6.0+</option>
-            <option value="7">7.0+</option>
-            <option value="7.5">7.5+</option>
-            <option value="8">8.0+</option>
-          </select>
-        </div>
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Tempo</span>
+              </div>
+              <select id="timeFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="30">Max 30 min</option>
+                <option value="60">Max 1 ora</option>
+                <option value="120+">Più di 2 ore</option>
+              </select>
+            </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Disponibilità</label>
-          <select id="statusFilter" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="">Tutti</option>
-            <option value="disponibile">Disponibili</option>
-            <option value="noleggiato">In prestito</option>
-          </select>
-        </div>
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                <span>Complessità</span>
+              </div>
+              <select id="difficultyFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="semplice">Semplice</option>
+                <option value="media">Media</option>
+                <option value="elevata">Elevata</option>
+              </select>
+            </div>
 
-        <div class="sm:col-span-2">
-          <label class="block font-bold text-slate-700 mb-1">Ordinamento</label>
-          <select id="sortOrder" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            <option value="recenti">Più recenti</option>
-            <option value="az">Alfabetico (A - Z)</option>
-            <option value="za">Alfabetico (Z - A)</option>
-            <option value="voto">Voto decrescente</option>
-          </select>
-        </div>
-      </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>Voto Min.</span>
+              </div>
+              <select id="minRatingFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="7">7.0+ ⭐</option>
+                <option value="7.5">7.5+ ⭐</option>
+                <option value="8">8.0+ ⭐</option>
+              </select>
+            </div>
 
-      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 text-xs">
-        <button type="button" onclick="azzeraFiltriModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold">Azzera filtri</button>
-        <button type="button" onclick="applicaFiltriModal()" class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-black">Applica</button>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                <span>Stato</span>
+              </div>
+              <select id="statusFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="disponibile">Disponibili</option>
+                <option value="noleggiato">Noleggiati</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path></svg>
+                <span>Ordina per</span>
+              </div>
+              <select id="sortOrder" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-900 font-bold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="recenti">✨ Recenti</option>
+                <option value="az">🔤 A - Z</option>
+                <option value="za">🔤 Z - A</option>
+                <option value="voto">⭐ Voto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-200 flex gap-3 justify-center">
+            <button onclick="azzeraFiltriModal()" class="w-1/2 bg-white hover:bg-slate-100 text-rose-600 border border-rose-300 font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
+              Cancella
+            </button>
+            <button onclick="applicaFiltriModal()" class="w-1/2 bg-slate-900 hover:bg-slate-950 text-white font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
+              Applica
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- CONTENUTO PRINCIPALE -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 space-y-10">
+  <main class="max-w-6xl mx-auto px-0 md:px-4 pt-3 pb-8 flex-grow w-full space-y-6">
 
-    <!-- VISTA HOME -->
-    <section id="viewHome" class="space-y-10">
-      <div class="bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 text-white rounded-2xl p-6 md:p-10 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="space-y-3 max-w-2xl">
-          <span class="inline-block bg-white/15 text-amber-100 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
-            Associazione Ludica • Caltagirone
-          </span>
-          <h1 class="text-2xl sm:text-4xl font-black leading-tight">
-            Il tuo catalogo di giochi da tavolo e prestiti tra soci.
-          </h1>
-          <p class="text-xs sm:text-sm text-amber-100 leading-relaxed">
-            Esplora i titoli disponibili, scopri le prossime serate e tornei in agenda a Caltagirone e vota i tuoi preferiti.
-          </p>
+    <!-- SEZIONE 0: HOME -->
+    <div id="viewHome" class="space-y-6">
+
+      <!-- BANNER DI BENVENUTO -->
+      <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 p-4 md:p-5 text-white shadow-md relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="space-y-1.5 text-center md:text-left z-10 flex flex-col md:flex-row items-center gap-3">
+          <div class="shrink-0">
+            <img src="logo-bianco.png" alt="GIOCALTA Logo" class="h-10 md:h-14 w-auto object-contain drop-shadow" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
+          </div>
+          <div>
+            <p class="text-amber-100 text-xs md:text-sm max-w-xl font-medium">Noleggio giochi da tavolo a Caltagirone. Scegli il tuo titolo preferito e prenota su WhatsApp!</p>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <button type="button" onclick="apriCatalogoPuro()" class="bg-white text-orange-600 hover:bg-amber-50 font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow">
-            Esplora il Catalogo ➔
-          </button>
-          <button type="button" onclick="cambiaSezione('registrazione')" class="bg-slate-900/85 hover:bg-slate-950 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl border border-white/20">
-            Area Soci
+        <div class="flex gap-3 z-10 shrink-0">
+          <button onclick="apriCatalogoPuro()" class="bg-slate-900 text-white hover:bg-slate-950 font-extrabold text-xs md:text-sm px-4 py-2 shadow transition-transform hover:scale-105 flex items-center gap-2">
+            <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+            Sfoglia Catalogo
           </button>
         </div>
       </div>
 
-      <!-- AGENDA / EVENTI -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg sm:text-xl font-black text-slate-900">Agenda &amp; Eventi</h2>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="scorriCarosello('agendaGrid', -360)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">‹</button>
-            <button type="button" onclick="scorriCarosello('agendaGrid', 360)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">›</button>
-          </div>
+      <!-- 1. CAROSELLO: ULTIMI GIOCHI INSERITI -->
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
+        <div class="flex items-center justify-between px-2 md:px-0">
+          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+            Ultimi Giochi Inseriti
+          </h2>
+          <button onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 hover:underline">
+            Vedi tutti ➔
+          </button>
         </div>
-        <div id="agendaGrid" class="flex gap-4 overflow-x-auto no-scrollbar pb-2"></div>
-      </div>
 
-      <!-- ULTIMI GIOCHI INSERITI -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg sm:text-xl font-black text-slate-900">Ultimi Giochi Inseriti</h2>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="scorriCarosello('homeRecentGrid', -340)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">‹</button>
-            <button type="button" onclick="scorriCarosello('homeRecentGrid', 340)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">›</button>
-          </div>
+        <div class="relative group">
+          <button onclick="scorriCarosello('homeRecentGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <div id="homeRecentGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"></div>
+          <button onclick="scorriCarosello('homeRecentGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
         </div>
-        <div id="homeRecentGrid" class="flex gap-4 overflow-x-auto no-scrollbar pb-2"></div>
       </div>
 
-      <!-- PIÙ AMATI DALLA COMMUNITY -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg sm:text-xl font-black text-slate-900">I Più Amati Dalla Community</h2>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="scorriCarosello('homeFavoritesGrid', -340)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">‹</button>
-            <button type="button" onclick="scorriCarosello('homeFavoritesGrid', 340)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">›</button>
-          </div>
+      <!-- 2. CAROSELLO: AGENDA & PROSSIMI EVENTI -->
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
+        <div class="flex items-center justify-between px-2 md:px-0">
+          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            Agenda &amp; Prossimi Eventi
+          </h2>
+          <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1">In Sede</span>
         </div>
-        <div id="homeFavoritesGrid" class="flex gap-4 overflow-x-auto no-scrollbar pb-2"></div>
-      </div>
 
-      <!-- SONDAGGI -->
-      <div class="space-y-3">
-        <h2 class="text-lg sm:text-xl font-black text-slate-900">Sondaggi Attivi</h2>
-        <div id="sondaggiContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- NEWS LUDICHE -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg sm:text-xl font-black text-slate-900">News dal Mondo Ludico</h2>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="scorriCarosello('newsGrid', -340)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">‹</button>
-            <button type="button" onclick="scorriCarosello('newsGrid', 340)" class="w-8 h-8 rounded-lg bg-white border border-amber-200 text-slate-700 font-bold shadow-sm">›</button>
+        <div class="relative group">
+          <button onclick="scorriCarosello('agendaGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <div id="agendaGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1">
+            <p class="text-slate-400 text-xs py-4 px-2">Caricamento eventi dall'agenda...</p>
           </div>
+          <button onclick="scorriCarosello('agendaGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
         </div>
-        <div id="newsGrid" class="flex gap-4 overflow-x-auto no-scrollbar pb-2"></div>
       </div>
-    </section>
 
-    <!-- VISTA CATALOGO -->
-    <section id="viewCatalogo" class="hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- 3. CAROSELLO AUTOMATICO: NEWS DAL MONDO LUDICO -->
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
+        <div class="flex items-center justify-between px-2 md:px-0">
+          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+            News dal Mondo Ludico
+          </h2>
+          <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1">Aggiornamento Auto</span>
+        </div>
+
+        <div class="relative group" onmouseenter="fermaAutoScrollNews()" onmouseleave="avviaAutoScrollNews()">
+          <button onclick="scorriCarosello('newsGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <div id="newsGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1">
+            <p class="text-slate-400 text-xs py-4 px-2">Caricamento notizie dal mondo ludico...</p>
+          </div>
+          <button onclick="scorriCarosello('newsGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+        </div>
+      </div>
+
+      <!-- 4. CAROSELLO: I PIÙ AMATI DALLA COMMUNITY -->
+      <div class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4 relative">
+        <div class="flex items-center justify-between px-2 md:px-0">
+          <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+            <svg class="w-5 h-5 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            I Più Amati Dalla Community
+          </h2>
+          <button onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">
+            Vedi tutti ♥ ➔
+          </button>
+        </div>
+
+        <div class="relative group">
+          <button onclick="scorriCarosello('homeFavoritesGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <div id="homeFavoritesGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"></div>
+          <button onclick="scorriCarosello('homeFavoritesGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+        </div>
+      </div>
+
+      <!-- 5. SONDAGGI DELLA COMMUNITY (SOLO RISULTATI IN HOME) -->
+      <div id="sondaggiContainerHome" class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
+        <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2 px-2 md:px-0">
+          <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          Sondaggi della Community (Risultati)
+        </h2>
+        <div id="boxSondaggiLista" class="space-y-4 px-2 md:px-0">
+          <p class="text-slate-400 text-xs">Caricamento sondaggi in corso...</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEZIONE 1: CATALOGO -->
+    <div id="viewCatalogo" class="hidden">
+      <div id="loading" class="text-center py-16">
+        <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-amber-200 border-t-orange-600 mb-3"></div>
+        <p class="text-slate-500 text-xs md:text-sm font-medium">Caricamento catalogo GIOCALTA in corso...</p>
+      </div>
+
+      <div id="errorMessage" class="hidden text-center py-12 bg-red-50 text-red-600 border border-red-200 p-6">
+        <p class="font-bold text-sm mb-1">Impossibile caricare i dati dal foglio Google.</p>
+        <p class="text-xs text-red-500">Verifica le impostazioni di condivisione del foglio.</p>
+      </div>
+
+      <div id="gamesGrid" class="flex flex-col md:grid md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6 mb-12"></div>
+    </div>
+
+    <!-- SEZIONE 1.2: GALLERIA -->
+    <div id="viewGalleria" class="hidden space-y-6">
+      <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-black text-slate-900">Catalogo Giochi</h2>
-          <p class="text-xs text-slate-500">Filtra per numero giocatori, durata, genere o disponibilità.</p>
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2.5">
+            <svg class="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            Galleria Eventi &amp; Serate
+          </h2>
+          <p class="text-xs md:text-sm text-slate-500 mt-1">Tutti i ricordi e i momenti più belli delle serate di gioco a Caltagirone.</p>
+        </div>
+      </div>
+      <div id="galleriaGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-12"></div>
+    </div>
+
+    <!-- SEZIONE 1.5: PREFERITI -->
+    <div id="viewPreferiti" class="hidden space-y-4">
+      <div class="bg-white p-5 border border-amber-200/60 shadow-sm flex items-center justify-between">
+        <div>
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+            <svg class="w-6 h-6 text-rose-500 inline-block" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            I tuoi Giochi Preferiti
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">La tua lista personale salvata su questo dispositivo.</p>
+        </div>
+        <button onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3.5 py-2 transition-colors">
+          + Aggiungi altri giochi
+        </button>
+      </div>
+      <div id="preferitiGrid" class="flex flex-col md:grid md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6 mb-12"></div>
+    </div>
+
+    <!-- SEZIONE 1.8: AREA SOCI -->
+    <div id="viewRegistrazione" class="hidden space-y-6 max-w-xl mx-auto mb-12">
+
+      <div id="boxAuthContenitore" class="space-y-6">
+        <div class="flex border-b border-amber-200">
+          <button onclick="mostraTabAuth('login')" id="tabLoginBtn" class="flex-1 py-3 text-xs md:text-sm font-black text-orange-600 border-b-2 border-orange-600 bg-white">Accedi (Login)</button>
+          <button onclick="mostraTabAuth('registrazione')" id="tabRegBtn" class="flex-1 py-3 text-xs md:text-sm font-bold text-slate-500 hover:text-slate-900 bg-slate-50">Registrati</button>
+        </div>
+
+        <!-- FORM LOGIN -->
+        <div id="boxFormLogin" class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 mb-1">Bentornato Socio 👋</h2>
+            <p class="text-xs md:text-sm text-slate-600">Inserisci la tua email e password per accedere all'Area Personale.</p>
+          </div>
+
+          <form id="formLogin" onsubmit="gestisciLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
+              <input type="email" id="loginEmail" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+              <input type="password" id="loginPassword" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <button type="button" onclick="mostraTabAuth('recupero')" class="text-orange-600 font-bold hover:underline">
+                Password dimenticata?
+              </button>
+            </div>
+            <button type="submit" id="btnInviaLogin" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">
+              Accedi
+            </button>
+          </form>
+
+          <div id="loginMessaggio" class="hidden text-center text-xs font-bold p-3"></div>
+        </div>
+
+        <!-- FORM REGISTRAZIONE CON CAPTCHA ANTI-BOT -->
+        <div id="boxFormRegistrazione" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 mb-1">Unisciti a GIOCALTA 🎲</h2>
+            <p class="text-xs md:text-sm text-slate-600">Compila il modulo. Il tuo account verrà attivato dallo staff dopo la verifica.</p>
+          </div>
+
+          <form id="formRegistrazione" onsubmit="gestisciInvioReg(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nome e Cognome *</label>
+              <input type="text" id="regNome" name="nome" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
+              <input type="email" id="regEmail" name="email" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Telefono / WhatsApp *</label>
+              <input type="tel" id="regTelefono" name="telefono" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+              <input type="password" id="regPassword" name="password" required minlength="6" placeholder="Minimo 6 caratteri" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+
+            <!-- CAPTCHA ANTI-BOT MATEMATICO -->
+            <div class="bg-amber-50/80 p-3.5 border border-amber-200 rounded space-y-2">
+              <label class="block text-xs font-extrabold text-slate-800 flex items-center justify-between">
+                <span>🤖 Verifica Umana: quanto fa <span id="captchaDomanda" class="text-orange-600 font-black text-sm px-1"></span> ? *</span>
+                <button type="button" onclick="generaCaptcha()" class="text-[11px] text-slate-500 hover:text-orange-600 underline">Cambia</button>
+              </label>
+              <input type="number" id="regCaptchaRisposta" required placeholder="Scrivi il risultato in numeri" class="w-full px-3 py-2 bg-white border border-amber-300 text-xs md:text-sm font-bold focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+
+            <!-- CONSENSO INFORMATIVA PRIVACY GDPR -->
+            <div class="flex items-start gap-2.5 bg-slate-50 p-3 border border-slate-200 rounded">
+              <input type="checkbox" id="regPrivacyAccetto" required class="mt-0.5 w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0">
+              <label for="regPrivacyAccetto" class="text-xs text-slate-700 leading-snug cursor-pointer select-none">
+                Ho letto l'<button type="button" onclick="if(window.apriInformativaGiocalta) apriInformativaGiocalta('privacy')" class="underline font-bold text-orange-700 hover:text-orange-900">Informativa Privacy</button> e acconsento al trattamento dei miei dati personali per la gestione della richiesta di iscrizione a GIOCALTA. *
+              </label>
+            </div>
+
+            <button type="submit" id="btnInviaReg" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">
+              Invia Richiesta di Iscrizione
+            </button>
+          </form>
+
+          <div id="regMessaggio" class="hidden text-center text-xs font-bold p-3"></div>
+        </div>
+
+        <!-- FORM RECUPERO PASSWORD -->
+        <div id="boxFormRecupero" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
+          <div>
+            <h2 class="text-xl font-black text-slate-900 mb-1">Recupera Password 🔑</h2>
+            <p class="text-xs md:text-sm text-slate-600">Inserisci la tua email associata all'account.</p>
+          </div>
+
+          <form id="formRecupero" onsubmit="gestisciInvioRec(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">La tua Email *</label>
+              <input type="email" id="recEmail" name="email" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
+            </div>
+            <button type="submit" id="btnInviaRec" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">
+              Verifica Account
+            </button>
+          </form>
+
+          <div class="text-center pt-2 border-t border-slate-100">
+            <button type="button" onclick="mostraTabAuth('login')" class="text-xs text-slate-600 font-bold hover:underline">
+              ⬅️ Torna al Login
+            </button>
+          </div>
+
+          <div id="recMessaggio" class="hidden text-center text-xs font-bold p-3"></div>
         </div>
       </div>
 
-      <div id="loading" class="text-center py-12 text-xs font-bold text-slate-500">
-        Caricamento catalogo in corso...
-      </div>
-      <div id="errorMessage" class="hidden text-center py-10 bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold text-rose-700">
-        Impossibile caricare il catalogo al momento. Riprova tra qualche istante.
-      </div>
-      <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"></div>
-    </section>
-
-    <!-- VISTA DETTAGLIO GIOCO -->
-    <section id="viewGioco" class="hidden max-w-4xl mx-auto">
-      <button type="button" id="btnTornaIndietroGioco" onclick="indietroDaSchedaGioco()" class="mb-4 bg-white hover:bg-amber-50 text-slate-900 px-4 py-2 text-xs font-bold border border-amber-200 shadow-sm inline-flex items-center gap-1.5 transition-all">
-        <span>← Torna indietro</span>
-      </button>
-      <div id="dettaglioGiocoContainer" class="bg-white shadow-md border border-amber-200/60 overflow-hidden mb-12"></div>
-    </section>
-
-    <!-- VISTA DETTAGLIO EVENTO -->
-    <section id="viewEvento" class="hidden max-w-4xl mx-auto">
-      <div id="dettaglioEventoContainer" class="bg-white p-6 md:p-8 shadow-md border border-amber-200/60 mb-12"></div>
-    </section>
-
-    <!-- VISTA GALLERIA -->
-    <section id="viewGalleria" class="hidden space-y-6">
-      <div>
-        <h2 class="text-2xl font-black text-slate-900">Galleria Eventi</h2>
-        <p class="text-xs text-slate-500">I momenti delle serate ludiche e dei tornei.</p>
-      </div>
-      <div id="galleriaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- VISTA PREFERITI -->
-    <section id="viewPreferiti" class="hidden space-y-6">
-      <div>
-        <h2 class="text-2xl font-black text-slate-900">I Miei Preferiti</h2>
-        <p class="text-xs text-slate-500">I giochi salvati sul tuo dispositivo.</p>
-      </div>
-      <div id="preferitiGrid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"></div>
-    </section>
-
-    <!-- VISTA REGISTRAZIONE / AREA SOCI -->
-    <section id="viewRegistrazione" class="hidden max-w-2xl mx-auto space-y-6">
-      <div class="bg-white border border-amber-200/80 rounded-2xl p-6 shadow-sm space-y-4">
-        <h2 class="text-xl font-black text-slate-900">Registrazione Nuovo Socio</h2>
-        <p class="text-xs text-slate-600">Compila i dati per richiedere l'iscrizione all'associazione GIOCALTA.</p>
-        <form id="formRegistrazioneSocio" onsubmit="if (typeof gestisciRegistrazioneSocio === 'function') return gestisciRegistrazioneSocio(event);" class="space-y-3 text-xs">
+      <!-- AREA PERSONALE DEL SOCIO -->
+      <div id="boxAreaPersonale" class="hidden bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Nome e Cognome</label>
-            <input type="text" id="socioNome" required class="w-full border border-slate-300 rounded-lg p-2.5" />
+            <h2 class="text-2xl font-black text-slate-900">Benvenuto, <span id="socioNomeLabel" class="text-orange-600">Socio</span> 👋</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Gestisci i tuoi giochi preferiti, controlla i tuoi noleggi e vota i sondaggi.</p>
           </div>
+          <button onclick="eseguiLogout()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs px-4 py-2 border border-rose-200 transition-all">
+            Esci / Logout
+          </button>
+        </div>
+
+        <div class="bg-amber-50/50 p-4 border border-amber-200 rounded space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <span>🔒</span> Dati Account &amp; Password
+          </h3>
+          <div class="text-xs space-y-1">
+            <p><strong>Email:</strong> <span id="profiloEmail" class="text-slate-600"></span></p>
+            <div class="flex items-center gap-2 pt-1">
+              <strong>Password:</strong>
+              <span id="profiloPassword" class="font-mono bg-white px-2 py-0.5 border border-amber-200">••••••••</span>
+              <button onclick="togglePasswordInChiaro()" id="btnMostraPass" class="text-xs text-orange-600 font-bold hover:underline ml-1">Mostra</button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-amber-200/60 space-y-2">
+            <label class="block text-xs font-bold text-slate-700">Cambia Password</label>
+            <div class="flex gap-2">
+              <input type="password" id="nuovaPasswordInput" placeholder="Nuova password" class="w-full px-3 py-1.5 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              <button onclick="cambiaPasswordSocio()" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-4 py-1.5 text-xs shrink-0 shadow-sm">Aggiorna</button>
+            </div>
+            <div id="cambioPassMessaggio" class="hidden text-xs font-bold p-2 text-center"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+            <span>📦</span> I tuoi Noleggi in Corso
+          </h3>
+          <div id="mieiNoleggiContainer" class="bg-amber-50/50 p-4 border border-amber-200 text-xs text-slate-600 rounded">
+            <p>Non hai noleggi attivi in questo momento. Scegli un gioco dal catalogo e prenotalo via WhatsApp!</p>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-slate-100">
+          <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+            <span>📊</span> Sondaggi in Corso (Vota ora)
+          </h3>
+          <div id="sondaggiSocioContainer" class="space-y-3">
+            <p class="text-xs text-slate-500">Caricamento sondaggi...</p>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+              <span>❤️</span> I tuoi Preferiti (<span id="countPrefArea">0</span>)
+            </h3>
+            <button onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">Vedi tutti ➔</button>
+          </div>
+          <div id="preferitiAreaGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEZIONE 1.9: PANNELLO AMMINISTRATIVO (#staff) -->
+    <div id="viewStaff" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
+      <div id="boxStaffLogin" class="bg-white p-6 md:p-8 border border-amber-200/80 shadow-sm max-w-md mx-auto space-y-5">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded">Gestione Interna</span>
+          <h2 class="text-2xl font-black text-slate-900 mt-1 flex items-center gap-2">
+            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            Pannello Staff GIOCALTA
+          </h2>
+          <p class="text-xs text-slate-600 mt-1">Inserisci la password staff verificata lato server tramite <code>STAFF_PASSWORD</code>.</p>
+        </div>
+        <form id="formStaffLogin" onsubmit="gestisciStaffLogin(event)" class="space-y-4">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Email</label>
-            <input type="email" id="socioEmail" required class="w-full border border-slate-300 rounded-lg p-2.5" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password Staff *</label>
+            <input type="password" id="staffPasswordInput" required autocomplete="current-password" placeholder="Inserisci password staff" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-orange-600 focus:outline-none">
           </div>
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Telefono / WhatsApp</label>
-            <input type="tel" id="socioTelefono" required class="w-full border border-slate-300 rounded-lg p-2.5" />
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Password</label>
-            <input type="password" id="socioPassword" required class="w-full border border-slate-300 rounded-lg p-2.5" />
-          </div>
-          <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-black py-3 rounded-xl">
-            Invia Richiesta di Iscrizione
+          <button type="submit" id="btnStaffLogin" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-3 text-xs md:text-sm shadow transition-all">
+            Accedi al Pannello
           </button>
         </form>
-        <div id="registrazioneSocioMsg" class="hidden text-xs font-bold p-3 rounded-lg"></div>
-      </div>
-    </section>
-
-    <!-- VISTA STAFF -->
-    <section id="viewStaff" class="hidden space-y-6">
-      <!-- LOGIN STAFF -->
-      <div id="boxStaffLogin" class="max-w-md mx-auto bg-white border border-amber-200 rounded-2xl p-6 shadow-sm space-y-4">
-        <h2 class="text-lg font-black text-slate-900">Accesso Staff GIOCALTA</h2>
-        <p class="text-xs text-slate-500">Inserisci la password staff per gestire prestiti, soci, sondaggi e catalogo.</p>
-        <form onsubmit="gestisciStaffLogin(event)" class="space-y-3">
-          <input type="password" id="staffPasswordInput" placeholder="Password staff" required class="w-full border border-slate-300 rounded-lg p-2.5 text-sm" />
-          <button type="submit" id="btnStaffLogin" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-black text-xs py-3 rounded-xl">
-            Accedi al Pannello Staff
-          </button>
-        </form>
-        <div id="staffLoginMsg" class="hidden"></div>
+        <div id="staffLoginMsg" class="hidden text-center text-xs font-bold p-3 rounded"></div>
       </div>
 
-      <!-- DASHBOARD STAFF -->
       <div id="boxStaffDashboard" class="hidden space-y-5">
-        <div class="bg-white border border-amber-200/80 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-orange-900 p-5 md:p-6 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-700">
           <div>
-            <h2 class="text-lg font-black text-slate-900">Gestione Staff</h2>
-            <p id="staffStatsSummary" class="text-xs font-semibold text-slate-500">Soci: 0 • Prestiti: 0</p>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-orange-600 text-white px-2 py-0.5 rounded">Amministrazione</span>
+            <h2 class="text-xl md:text-2xl font-black mt-1">Console Operativa GIOCALTA</h2>
+            <p class="text-xs text-amber-100/80" id="staffStatsSummary">Noleggi, Soci, Sondaggi e Agenda &amp; Catalogo</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="caricaStaffOverview()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs">
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="caricaStaffOverview()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded transition-colors">
               ↻ Aggiorna
             </button>
-            <button type="button" onclick="eseguiLogoutStaff()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-950 text-white font-bold text-xs">
+            <button onclick="eseguiLogoutStaff()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-3.5 py-2 rounded transition-colors">
               Esci Staff
             </button>
           </div>
         </div>
 
-        <div id="staffGlobalFeedback" class="hidden"></div>
+        <div id="staffGlobalFeedback" class="hidden text-xs font-bold p-3 rounded border"></div>
 
-        <!-- TAB STAFF -->
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="staffTab-noleggi" onclick="cambiaSchedaStaff('noleggi')" class="px-4 py-2 rounded-xl bg-orange-600 text-white font-black text-xs">Prestiti</button>
-          <button type="button" id="staffTab-soci" onclick="cambiaSchedaStaff('soci')" class="px-4 py-2 rounded-xl bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200">Soci</button>
-          <button type="button" id="staffTab-sondaggi" onclick="cambiaSchedaStaff('sondaggi')" class="px-4 py-2 rounded-xl bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200">Sondaggi</button>
-          <button type="button" id="staffTab-agenda-catalogo" onclick="cambiaSchedaStaff('agenda-catalogo')" class="px-4 py-2 rounded-xl bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200">Agenda &amp; Catalogo</button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 border border-amber-200/80 shadow-sm">
+          <button onclick="cambiaSchedaStaff('noleggi')" id="staffTab-noleggi" class="py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all">
+            📦 Noleggi
+          </button>
+          <button onclick="cambiaSchedaStaff('soci')" id="staffTab-soci" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
+            👥 Soci
+          </button>
+          <button onclick="cambiaSchedaStaff('sondaggi')" id="staffTab-sondaggi" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
+            📊 Sondaggi
+          </button>
+          <button onclick="cambiaSchedaStaff('agenda-catalogo')" id="staffTab-agenda-catalogo" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
+            📅 Agenda &amp; Catalogo
+          </button>
         </div>
 
-        <!-- SCHEDA PRESTITI -->
-        <div id="staffPanel-noleggi" class="space-y-4">
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-            <h3 class="font-black text-sm text-slate-900">Assegna Nuovo Prestito</h3>
-            <form onsubmit="gestisciAssegnaNoleggio(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-              <input type="text" id="noleggioSocio" list="listaSociSuggest" placeholder="Email o nome socio" required class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="noleggioGioco" list="listaGiochiSuggest" placeholder="Titolo gioco" required class="border border-slate-300 rounded-lg p-2" />
-              <input type="date" id="noleggioData" class="border border-slate-300 rounded-lg p-2" />
-              <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-black rounded-lg p-2">Assegna Prestito</button>
-              <label class="sm:col-span-4 inline-flex items-center gap-2 text-slate-600 font-semibold">
-                <input type="checkbox" id="noleggioAggiornaDisp" checked class="rounded" />
-                <span>Segna automaticamente il gioco come non disponibile (NO) a catalogo</span>
-              </label>
+        <!-- SCHEDA 1: NOLEGGI -->
+        <div id="staffPanel-noleggi" class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-6">
+          <div>
+            <h3 class="text-base font-black text-slate-900 mb-3">Assegna Nuovo Noleggio</h3>
+            <form id="formAssegnaNoleggio" onsubmit="gestisciAssegnaNoleggio(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Email o ID Socio *</label>
+                <input type="text" id="noleggioSocio" list="listaSociSuggest" required placeholder="socio@email.it o SOCIO-2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <datalist id="listaSociSuggest"></datalist>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Gioco *</label>
+                <input type="text" id="noleggioGioco" list="listaGiochiSuggest" required placeholder="Es. Stone Age" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <datalist id="listaGiochiSuggest"></datalist>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Data</label>
+                <input type="date" id="noleggioData" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
+              <div class="md:col-span-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="noleggioAggiornaDisp" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
+                  <span>Segna automaticamente il gioco come non disponibile (NO)</span>
+                </label>
+                <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-5 text-xs shadow transition-colors">
+                  Assegna Noleggio
+                </button>
+              </div>
             </form>
-            <datalist id="listaSociSuggest"></datalist>
-            <datalist id="listaGiochiSuggest"></datalist>
           </div>
 
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="staffNoleggiContatore" class="text-xs font-black text-slate-800">Prestiti visualizzati: 0</span>
-              <button type="button" id="btnFiltroSoloNoleggiati" onclick="toggleFiltroSoloNoleggiati()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+          <div class="border-t border-slate-100 pt-5 space-y-3">
+            <h4 class="text-sm font-black text-slate-900">Elenco Noleggi (Restituzione)</h4>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] text-slate-500 font-semibold" id="staffNoleggiContatore"></span>
+              <button type="button" id="btnFiltroSoloNoleggiati" onclick="toggleFiltroSoloNoleggiati()" class="px-3 py-1.5 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-[11px]">
                 Mostra: Tutti
               </button>
             </div>
-            <div id="staffNoleggiLista" class="space-y-2 text-xs"></div>
+            <div id="staffNoleggiLista" class="space-y-2 text-xs">
+              <p class="text-slate-400">Caricamento noleggi...</p>
+            </div>
           </div>
         </div>
 
-        <!-- SCHEDA SOCI -->
-        <div id="staffPanel-soci" class="hidden bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <input type="text" id="staffFiltroSociInput" oninput="renderStaffSoci()" placeholder="Cerca socio per nome o email..." class="border border-slate-300 rounded-lg p-2" />
-            <select id="staffFiltroStatoSocio" onchange="renderStaffSoci()" class="border border-slate-300 rounded-lg p-2 bg-white">
-              <option value="">Tutti gli stati</option>
-              <option value="attivo">Attivo</option>
-              <option value="sospeso">Sospeso</option>
-            </select>
+        <!-- SCHEDA 2: SOCI -->
+        <div id="staffPanel-soci" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-black text-slate-900">Gestione Soci &amp; Richieste</h3>
+              <span class="text-[11px] text-slate-500">Cerca per nome, email o telefono e filtra per stato</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="staffFiltroSociInput" oninput="renderStaffSoci()" placeholder="Cerca socio..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs w-full sm:w-52 focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              <select id="staffFiltroStatoSocio" onchange="renderStaffSoci()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <option value="">Tutti gli stati</option>
+                <option value="attivo">Attivi</option>
+                <option value="sospeso">Sospesi</option>
+                <option value="in attesa">In attesa</option>
+              </select>
+            </div>
           </div>
-          <div id="staffSociLista" class="space-y-2 text-xs"></div>
-        </div>
-
-        <!-- SCHEDA SONDAGGI -->
-        <div id="staffPanel-sondaggi" class="hidden space-y-4">
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-            <h3 class="font-black text-sm text-slate-900">Crea Nuovo Sondaggio</h3>
-            <form onsubmit="gestisciCreaSondaggio(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <input type="text" id="sondaggioTitolo" placeholder="Domanda del sondaggio" required class="sm:col-span-2 border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="sondaggioOpz1" placeholder="Opzione 1" required class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="sondaggioOpz2" placeholder="Opzione 2" required class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="sondaggioOpz3" placeholder="Opzione 3 (opzionale)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="sondaggioOpz4" placeholder="Opzione 4 (opzionale)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="sondaggioSfondo" placeholder="URL sfondo (opzionale)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="sondaggioTrasparenza" placeholder="Trasparenza (opzionale)" class="border border-slate-300 rounded-lg p-2" />
-              <button type="submit" class="sm:col-span-2 bg-orange-600 hover:bg-orange-700 text-white font-black rounded-lg p-2.5">Pubblica Sondaggio</button>
-            </form>
-          </div>
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-2">
-            <h3 class="font-black text-sm text-slate-900">Sondaggi Esistenti</h3>
-            <div id="staffSondaggiLista" class="space-y-2 text-xs"></div>
+          <div id="staffSociLista" class="space-y-2.5 text-xs max-h-96 overflow-y-auto pr-1">
+            <p class="text-slate-400">Caricamento soci...</p>
           </div>
         </div>
 
-        <!-- SCHEDA AGENDA & CATALOGO -->
-        <div id="staffPanel-agenda-catalogo" class="hidden space-y-5">
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-            <h3 class="font-black text-sm text-slate-900">Aggiungi Evento in Agenda</h3>
-            <form onsubmit="gestisciAggiungiEvento(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <input type="text" id="eventoGiorno" placeholder="Giorno (es. 15)" required class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="eventoMese" placeholder="Mese (es. Dic)" required class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="eventoAnno" placeholder="Anno (2026)" value="2026" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="eventoTitolo" placeholder="Titolo evento" required class="sm:col-span-2 border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="eventoTipo" placeholder="Tipo (es. Serata Ludica)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="eventoFoto" placeholder="URL foto copertina" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="eventoAltreFoto" placeholder="Altre foto separate da virgola" class="sm:col-span-2 border border-slate-300 rounded-lg p-2" />
-              <textarea id="eventoDescrizione" placeholder="Descrizione evento" rows="2" class="sm:col-span-3 border border-slate-300 rounded-lg p-2"></textarea>
-              <label class="sm:col-span-3 inline-flex items-center gap-2 text-slate-700 font-semibold">
-                <input type="checkbox" id="eventoGalleria" checked class="rounded" />
-                <span>Mostra in Galleria</span>
-              </label>
-              <button type="submit" class="sm:col-span-3 bg-orange-600 hover:bg-orange-700 text-white font-black rounded-lg p-2.5">Salva Evento</button>
-            </form>
-          </div>
-
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-            <h3 class="font-black text-sm text-slate-900">Disponibilità Rapida Gioco</h3>
-            <form onsubmit="gestisciAggiornaDisponibilita(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <input type="text" id="dispGiocoTitolo" list="listaGiochiSuggest" placeholder="Titolo gioco" required class="border border-slate-300 rounded-lg p-2" />
-              <select id="dispNuovoStato" class="border border-slate-300 rounded-lg p-2 bg-white">
-                <option value="true">Disponibile (SI)</option>
-                <option value="false">In prestito (NO)</option>
-              </select>
-              <button type="submit" class="bg-slate-900 hover:bg-slate-950 text-white font-black rounded-lg p-2">Aggiorna Stato</button>
-            </form>
-          </div>
-
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 id="titoloFormGiocoStaff" class="font-black text-sm text-slate-900">Aggiungi o Modifica Gioco</h3>
-              <button type="button" onclick="resetFormGiocoStaff()" class="text-xs font-bold text-slate-600 hover:text-slate-900">Nuovo gioco</button>
-            </div>
-            <form id="formSalvaGioco" onsubmit="gestisciSalvaGioco(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <input type="hidden" id="giocoModificaTitoloOriginale" value="" />
-              <input type="text" id="giocoIdFisso" placeholder="ID numerico (opzionale)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoTitolo" placeholder="Titolo gioco" required class="sm:col-span-2 border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoTipo" placeholder="Generi (es. Strategia, Carte)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoCategoriaPrincipale" placeholder="Categoria (strategia, party...)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoPersone" placeholder="Giocatori (es. 2-4)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoTopPersone" placeholder="Best giocatori (es. 3-4)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoTempo" placeholder="Durata (es. 60 min)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoDifficolta" placeholder="Difficoltà (es. Media)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoEta" placeholder="Età (es. 10+)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoVoto" placeholder="Voto (es. 7.8)" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoPeso" placeholder="Peso BGG (es. 2.4)" class="border border-slate-300 rounded-lg p-2" />
-              <select id="giocoDisponibile" class="border border-slate-300 rounded-lg p-2 bg-white">
-                <option value="SI">Disponibile: SI</option>
-                <option value="NO">Disponibile: NO</option>
-              </select>
-              <select id="giocoVisibile" class="border border-slate-300 rounded-lg p-2 bg-white">
-                <option value="SI">Visibile: SI</option>
-                <option value="NO">Visibile: NO</option>
-              </select>
-              <input type="text" id="giocoFoto" placeholder="URL foto" class="border border-slate-300 rounded-lg p-2" />
-              <input type="text" id="giocoTutorial" placeholder="Link tutorial YouTube" class="sm:col-span-2 border border-slate-300 rounded-lg p-2" />
-              <textarea id="giocoDescrizione" placeholder="Descrizione gioco" rows="3" class="sm:col-span-3 border border-slate-300 rounded-lg p-2"></textarea>
-              <button type="submit" class="sm:col-span-3 bg-orange-600 hover:bg-orange-700 text-white font-black rounded-lg p-2.5">Salva Gioco</button>
-            </form>
-          </div>
-
-          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-black text-sm text-slate-900">Elenco Giochi a Catalogo</h3>
-              <input type="text" id="staffFiltroGiochiInput" oninput="renderStaffGiochiLista()" placeholder="Filtra per titolo..." class="border border-slate-300 rounded-lg p-2 text-xs" />
-            </div>
-            <div id="staffGiochiLista" class="space-y-2 text-xs max-h-96 overflow-y-auto"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODALE MODIFICA SOCIO -->
-      <div id="modalModificaSocio" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-        <div class="bg-white border border-amber-200 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <h3 class="font-black text-sm text-slate-900">Modifica Socio</h3>
-            <button type="button" onclick="chiudiModificaSocioStaff()" class="text-slate-400 hover:text-slate-800 font-bold">✕</button>
-          </div>
-          <form onsubmit="salvaModificaSocioStaff(event)" class="space-y-3 text-xs">
-            <input type="hidden" id="editSocioRiga" value="" />
+        <!-- SCHEDA 3: SONDAGGI -->
+        <div id="staffPanel-sondaggi" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-5">
+          <h3 class="text-base font-black text-slate-900">Crea Nuovo Sondaggio</h3>
+          <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-4">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">Nome</label>
-              <input type="text" id="editSocioNome" required class="w-full border border-slate-300 rounded-lg p-2" />
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Domanda / Titolo Sondaggio *</label>
+              <input type="text" id="sondaggioTitolo" required placeholder="Es. Quale gioco intavoliamo venerdì sera?" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
             </div>
-            <div>
-              <label class="block font-bold text-slate-700 mb-1">Email</label>
-              <input type="email" id="editSocioEmail" required class="w-full border border-slate-300 rounded-lg p-2" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 1 *</label>
+                <input type="text" id="sondaggioOpz1" required placeholder="Opzione A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 2 *</label>
+                <input type="text" id="sondaggioOpz2" required placeholder="Opzione B" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 3 (opzionale)</label>
+                <input type="text" id="sondaggioOpz3" placeholder="Opzione C" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 4 (opzionale)</label>
+                <input type="text" id="sondaggioOpz4" placeholder="Opzione D" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
             </div>
-            <div>
-              <label class="block font-bold text-slate-700 mb-1">Telefono</label>
-              <input type="text" id="editSocioTelefono" class="w-full border border-slate-300 rounded-lg p-2" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Sfondo Card (URL immagine o colore hex, opzionale)</label>
+                <input type="text" id="sondaggioSfondo" placeholder="https://... oppure #fef3c7" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Trasparenza Overlay (0.1 - 1, opzionale)</label>
+                <input type="text" id="sondaggioTrasparenza" placeholder="0.8" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
             </div>
-            <div>
-              <label class="block font-bold text-slate-700 mb-1">Stato</label>
-              <select id="editSocioStato" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-                <option value="Attivo">Attivo</option>
-                <option value="Sospeso">Sospeso</option>
-              </select>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" onclick="chiudiModificaSocioStaff()" class="px-3 py-2 rounded-lg border border-slate-300 font-bold">Annulla</button>
-              <button type="submit" class="px-4 py-2 rounded-lg bg-orange-600 text-white font-black">Salva</button>
-            </div>
+            <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">
+              Pubblica Sondaggio
+            </button>
           </form>
         </div>
+
+        <!-- SCHEDA 4: AGENDA & CATALOGO -->
+        <div id="staffPanel-agenda-catalogo" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-8">
+          <div class="space-y-4">
+            <h3 class="text-base font-black text-slate-900">Aggiungi Evento in Agenda</h3>
+            <form id="formAggiungiEvento" onsubmit="gestisciAggiungiEvento(event)" class="space-y-3">
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Giorno *</label>
+                  <input type="text" id="eventoGiorno" required placeholder="24" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Mese *</label>
+                  <input type="text" id="eventoMese" required placeholder="Nov" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Anno *</label>
+                  <input type="text" id="eventoAnno" required value="2026" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Evento *</label>
+                  <input type="text" id="eventoTitolo" required placeholder="Serata Giochi di Strategia" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Tipologia</label>
+                  <input type="text" id="eventoTipo" placeholder="Serata Ludica" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrizione *</label>
+                <textarea id="eventoDescrizione" rows="2" required placeholder="Dettagli sull'incontro, orari e giochi previsti..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Foto Copertina (URL)</label>
+                  <input type="text" id="eventoFoto" placeholder="https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Altre Foto (URL separati da virgola)</label>
+                  <input type="text" id="eventoAltreFoto" placeholder="https://..., https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div class="flex items-end pb-1">
+                  <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="eventoGalleria" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
+                    <span>Mostra anche in Galleria</span>
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">
+                Aggiungi in Agenda
+              </button>
+            </form>
+          </div>
+
+          <div class="border-t border-slate-100 pt-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="titoloFormGiocoStaff" class="text-base font-black text-slate-900">Aggiungi o Modifica Gioco a Catalogo</h3>
+              <button type="button" onclick="resetFormGiocoStaff()" class="text-xs font-bold text-orange-600 hover:underline">
+                + Nuovo Gioco
+              </button>
+            </div>
+
+            <form id="formSalvaGioco" onsubmit="gestisciSalvaGioco(event)" class="space-y-3 bg-amber-50/40 p-4 border border-amber-200/80 rounded">
+              <input type="hidden" id="giocoModificaTitoloOriginale" value="">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">ID / Ordine</label>
+                  <input type="number" id="giocoIdFisso" placeholder="Auto" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Gioco *</label>
+                  <input type="text" id="giocoTitolo" required placeholder="Es. Ark Nova" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Genere / Categoria *</label>
+                  <input type="text" id="giocoTipo" required placeholder="Es. Strategia / Gestionale" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Giocatori</label>
+                  <input type="text" id="giocoPersone" placeholder="Es. 1-4" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Top Giocatori</label>
+                  <input type="text" id="giocoTopPersone" placeholder="Es. 2-3" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Durata</label>
+                  <input type="text" id="giocoTempo" placeholder="Es. 90-120 min" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Complessità</label>
+                  <input type="text" id="giocoDifficolta" placeholder="Semplice / Media / Elevata" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Età Minima</label>
+                  <input type="text" id="giocoEta" placeholder="Es. 14" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Voto BGG</label>
+                  <input type="text" id="giocoVoto" placeholder="Es. 8.5" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Peso (1-5)</label>
+                  <input type="text" id="giocoPeso" placeholder="Es. 3.7" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Disponibilità</label>
+                  <select id="giocoDisponibile" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                    <option value="SI">Disponibile (SI)</option>
+                    <option value="NO">Noleggiato (NO)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Visibile a Catalogo</label>
+                  <select id="giocoVisibile" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                    <option value="SI">Visibile (SI)</option>
+                    <option value="NO">Nascosto (NO)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Categoria Principale (Col. P)</label>
+                  <select id="giocoCategoriaPrincipale" class="w-full px-3 py-2 bg-white border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                    <option value="">Auto da genere</option>
+                    <option value="party">🎉 Party Game</option>
+                    <option value="famiglia">👨‍👩‍👧‍👦 Introduttivi Family</option>
+                    <option value="strategia">🧠 Strategia</option>
+                    <option value="avventura">⚔️ Avventura e Tematici</option>
+                    <option value="cooperativo">🤝 Cooperativi</option>
+                    <option value="carte">🃏 Carte / Astratti</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">URL Foto Copertina</label>
+                  <input type="text" id="giocoFoto" placeholder="https://..." class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Link Tutorial YouTube</label>
+                  <input type="text" id="giocoTutorial" placeholder="https://youtube.com/..." class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrizione</label>
+                <textarea id="giocoDescrizione" rows="2" placeholder="Panoramica del gioco..." class="w-full px-3 py-2 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" id="btnSalvaGiocoStaff" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-5 text-xs shadow transition-colors">
+                  Salva Gioco
+                </button>
+                <button type="button" onclick="resetFormGiocoStaff()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold py-2 px-4 text-xs transition-colors">
+                  Annulla / Svuota
+                </button>
+              </div>
+            </form>
+
+            <div class="space-y-2.5 pt-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider">Gestione Rapida Giochi in Catalogo</h4>
+                <input type="text" id="staffFiltroGiochiInput" oninput="renderStaffGiochiLista()" placeholder="Filtra giochi per titolo o genere..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs w-full sm:w-64 focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
+              <div id="staffGiochiLista" class="max-h-72 overflow-y-auto space-y-2 text-xs pr-1"></div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-6 space-y-4">
+            <h3 class="text-base font-black text-slate-900">Aggiorna Disponibilità Gioco a Catalogo</h3>
+            <form id="formAggiornaDisponibilita" onsubmit="gestisciAggiornaDisponibilita(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Gioco *</label>
+                <input type="text" id="dispGiocoTitolo" list="listaGiochiSuggest" required placeholder="Nome del gioco" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nuovo Stato *</label>
+                <select id="dispNuovoStato" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  <option value="true">Disponibile (SI)</option>
+                  <option value="false">Noleggiato (NO)</option>
+                </select>
+              </div>
+              <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-4 text-xs shadow transition-colors">
+                Salva Stato Gioco
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <!-- VISTA CHI SIAMO -->
-    <section id="viewInfo" class="hidden max-w-3xl mx-auto bg-white border border-amber-200/80 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
-      <h2 class="text-2xl font-black text-slate-900">Chi Siamo — GIOCALTA</h2>
-      <p class="text-sm text-slate-700 leading-relaxed">
-        <strong>GIOCALTA</strong> nasce a Caltagirone con l'obiettivo di promuovere la cultura del gioco da tavolo, l'incontro sociale e il prestito ludico tra appassionati, famiglie e nuovi giocatori.
-      </p>
-      <p class="text-sm text-slate-700 leading-relaxed">
-        Attraverso il catalogo digitale puoi consultare i giochi disponibili, scoprire le novità editoriali e partecipare alle iniziative in programma.
-      </p>
-    </section>
+    <!-- SEZIONE 2: INFO & REGOLAMENTO -->
+    <div id="viewInfo" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
+      <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 mb-2">Info &amp; Regolamento Noleggio</h2>
+          <p class="text-xs md:text-sm text-slate-600">Benvenuti in <strong>GIOCALTA</strong>, il servizio dedicato al noleggio di giochi da tavolo a Caltagirone e dintorni.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-amber-50/70 p-4 border border-amber-100 space-y-2">
+            <span class="text-2xl">🎲</span>
+            <h3 class="font-extrabold text-slate-800 text-sm">1. Scegli il Gioco</h3>
+            <p class="text-slate-600 leading-relaxed">Sfoglia il catalogo e controlla giocatori, durata, complessità e disponibilità immediata.</p>
+          </div>
+          <div class="bg-amber-50/70 p-4 border border-amber-100 space-y-2">
+            <span class="text-2xl">💬</span>
+            <h3 class="font-extrabold text-slate-800 text-sm">2. Prenota su WhatsApp</h3>
+            <p class="text-slate-600 leading-relaxed">Clicca sul tasto verde nella scheda del gioco per inviare la richiesta e concordare ritiro e consegna.</p>
+          </div>
+          <div class="bg-amber-50/70 p-4 border border-amber-100 space-y-2">
+            <span class="text-2xl">✨</span>
+            <h3 class="font-extrabold text-slate-800 text-sm">3. Gioca e Restituisci</h3>
+            <p class="text-slate-600 leading-relaxed">Cura componenti e scatola come se fossero tuoi e restituisci il gioco nei tempi concordati.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <!-- VISTA CONTATTI -->
-    <section id="viewContatti" class="hidden max-w-3xl mx-auto bg-white border border-amber-200/80 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
-      <h2 class="text-2xl font-black text-slate-900">Contatti</h2>
-      <p class="text-sm text-slate-700 leading-relaxed">
-        Sede e attività ludiche: <strong>Caltagirone (CT)</strong>.
-      </p>
-      <p class="text-sm text-slate-700 leading-relaxed">
-        Per informazioni su prestiti, serate di gioco o iscrizioni puoi contattare lo staff direttamente tramite WhatsApp.
-      </p>
-      <a href="https://wa.me/393292242750" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl">
-        💬 Scrivi su WhatsApp
-      </a>
-    </section>
+    <!-- SEZIONE 3: CONTATTI -->
+    <div id="viewContatti" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
+      <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 mb-2">Contatti &amp; Dove Siamo</h2>
+          <p class="text-xs md:text-sm text-slate-600">Hai dubbi su un titolo, vuoi consigli per una serata o vuoi prenotare un noleggio?</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm">
+          <div class="bg-amber-50/50 p-5 border border-amber-100 space-y-3">
+            <h3 class="font-extrabold text-slate-800 text-base">GIOCALTA</h3>
+            <p class="text-slate-600"><strong>📍 Sede:</strong> Caltagirone (CT), Sicilia</p>
+            <p class="text-slate-600"><strong>📱 WhatsApp:</strong> +39 329 224 2750</p>
+            <div class="pt-2">
+              <a href="https://wa.me/393292242750" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 text-xs shadow transition-all">
+                💬 Scrivici su WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-1">Orari &amp; Disponibilità</h3>
+              <p class="text-slate-600 text-xs leading-relaxed">Ritiri, consegne e sessioni di gioco si concordano direttamente su WhatsApp in base alla disponibilità del momento.</p>
+            </div>
+            <button onclick="apriCatalogoPuro()" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-4 text-xs transition-all">
+              Torna al Catalogo ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEZIONE 4: SCHEDA DETTAGLIO GIOCO -->
+    <div id="viewGioco" class="hidden max-w-4xl mx-auto">
+      <button onclick="tornaAlCatalogo(true)" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">
+        ⬅️ Torna indietro
+      </button>
+      <div id="dettaglioGiocoContainer" class="bg-white shadow-md border border-amber-200/60 overflow-hidden mb-12"></div>
+    </div>
+
+    <!-- SEZIONE 5: SCHEDA DETTAGLIO EVENTO -->
+    <div id="viewEvento" class="hidden max-w-4xl mx-auto">
+      <button onclick="tornaIndietroEvento()" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">
+        ⬅️ Torna indietro
+      </button>
+      <div id="dettaglioEventoContainer" class="bg-white shadow-md border border-amber-200/60 overflow-hidden mb-12 p-6 md:p-8 space-y-6"></div>
+    </div>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
-    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div>
-        <span class="font-black text-white">GIOCALTA</span> • Caltagirone
-      </div>
-      <div class="flex items-center gap-4">
-        <button type="button" onclick="apriInformativaGiocalta('privacy')" class="hover:text-white underline">Privacy Policy</button>
-        <button type="button" onclick="apriInformativaGiocalta('cookie')" class="hover:text-white underline">Cookie Policy</button>
-      </div>
-    </div>
+  <!-- FOOTER PULITO -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-6 px-4 text-xs mt-auto border-t border-slate-800">
+    <p class="font-bold text-slate-300">GIOCALTA • Noleggio Giochi da Tavolo a Caltagirone</p>
+    <p class="mt-1 text-[11px] text-slate-500">Catalogo sincronizzato in tempo reale con Google Sheets</p>
   </footer>
+
+  <!-- MODAL MODIFICA SOCIO STAFF -->
+  <div id="modalModificaSocio" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-amber-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
+        <h3 class="font-black text-slate-900 text-sm">Modifica dati socio</h3>
+        <button type="button" onclick="chiudiModificaSocioStaff()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">&times;</button>
+      </div>
+
+      <form id="formModificaSocioStaff" onsubmit="salvaModificaSocioStaff(event)" class="p-5 space-y-3.5 text-xs">
+        <input type="hidden" id="editSocioRiga">
+
+        <div>
+          <label for="editSocioNome" class="block font-bold text-slate-700 mb-1">Nome e Cognome</label>
+          <input type="text" id="editSocioNome" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+        </div>
+
+        <div>
+          <label for="editSocioEmail" class="block font-bold text-slate-700 mb-1">Email</label>
+          <input type="email" id="editSocioEmail" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+        </div>
+
+        <div>
+          <label for="editSocioTelefono" class="block font-bold text-slate-700 mb-1">Telefono / WhatsApp</label>
+          <input type="text" id="editSocioTelefono" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+        </div>
+
+        <div>
+          <label for="editSocioStato" class="block font-bold text-slate-700 mb-1">Stato socio</label>
+          <select id="editSocioStato" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-orange-500">
+            <option value="Attivo">Attivo</option>
+            <option value="Registrato">Registrato</option>
+            <option value="Sospeso">Sospeso</option>
+            <option value="In attesa">In attesa</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="chiudiModificaSocioStaff()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">Annulla</button>
+          <button type="submit" id="btnSalvaModificaSocio" class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-black">Salva modifiche</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="js/catalogo.js"></script>
   <script src="js/staff.js"></script>
