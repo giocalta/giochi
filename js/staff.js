@@ -1,372 +1,625 @@
-let staffSessionPassword = '';
-let staffAuthenticated = false;
-let staffSociList = [];
-let staffNoleggiList = [];
-let staffGiochiList = [];
-let staffTentativiFalliti = 0;
-let staffBloccatoFinoA = 0;
-let mostraSoloNoleggiati = false;
+(function() {
+  const STORAGE_STAFF_AUTH = "giocalta_staff_auth_v1";
 
-function mostraFeedbackStaff(msg, tipo = 'ok') {
-  const box = document.getElementById('staffGlobalFeedback');
-  if (!box) return;
-  box.textContent = msg;
-  box.className = tipo === 'ok'
-    ? 'text-xs font-bold p-3 rounded border bg-emerald-50 text-emerald-800 border-emerald-200'
-    : 'text-xs font-bold p-3 rounded border bg-red-50 text-red-800 border-red-200';
-  box.classList.remove('hidden');
-}
-
-window.aggiornaVistaStaff = function() {
-  const loginBox = document.getElementById('boxStaffLogin');
-  const dashBox = document.getElementById('boxStaffDashboard');
-  if (staffAuthenticated && staffSessionPassword) {
-    loginBox?.classList.add('hidden');
-    dashBox?.classList.remove('hidden');
-    aggiornaDatalistStaff();
-    renderStaffGiochiLista();
-    caricaStaffOverview();
-  } else {
-    loginBox?.classList.remove('hidden');
-    dashBox?.classList.add('hidden');
-  }
-};
-
-window.gestisciStaffLogin = function(e) {
-  e.preventDefault();
-  const pwd = document.getElementById('staffPasswordInput').value;
-  const msg = document.getElementById('staffLoginMsg');
-  const ora = Date.now();
-  if (ora < staffBloccatoFinoA) {
-    msg.textContent = `Troppi tentativi. Riprova tra ${Math.ceil((staffBloccatoFinoA - ora) / 1000)}s.`;
-    msg.className = 'text-center text-xs font-bold p-3 rounded bg-red-50 text-red-700 border border-red-200';
-    msg.classList.remove('hidden');
-    return;
+  function getStaffEndpoint() {
+    return (
+      window.API_URL ||
+      window.GAS_URL ||
+      window.STAFF_API_URL ||
+      window.SCRIPT_URL ||
+      ""
+    );
   }
 
-  fetch(APPS_SCRIPT_URL + '?action=staffOverview&staffPassword=' + encodeURIComponent(pwd))
-    .then(r => r.json())
-    .then(data => {
-      if (data && data.status === 'success') {
-        staffSessionPassword = pwd;
-        staffAuthenticated = true;
-        staffTentativiFalliti = 0;
-        document.getElementById('staffPasswordInput').value = '';
-        msg.classList.add('hidden');
-        window.aggiornaVistaStaff();
-        applicaOverviewStaff(data);
+  function getStaffToken() {
+    try {
+      return sessionStorage.getItem(STORAGE_STAFF_AUTH) || localStorage.getItem(STORAGE_STAFF_AUTH) || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function setStaffToken(token) {
+    try {
+      if (token) {
+        sessionStorage.setItem(STORAGE_STAFF_AUTH, token);
       } else {
-        staffAuthenticated = false;
-        staffTentativiFalliti++;
-        if (staffTentativiFalliti >= 5) { staffBloccatoFinoA = Date.now() + 60000; staffTentativiFalliti = 0; }
-        msg.textContent = data?.message || 'Password staff non valida.';
-        msg.className = 'text-center text-xs font-bold p-3 rounded bg-red-50 text-red-700 border border-red-200';
-        msg.classList.remove('hidden');
+        sessionStorage.removeItem(STORAGE_STAFF_AUTH);
+        localStorage.removeItem(STORAGE_STAFF_AUTH);
       }
-    });
-};
-
-window.eseguiLogoutStaff = function() {
-  staffSessionPassword = '';
-  staffAuthenticated = false;
-  document.getElementById('staffGlobalFeedback')?.classList.add('hidden');
-  window.aggiornaVistaStaff();
-};
-
-window.cambiaSchedaStaff = function(scheda) {
-  ['noleggi', 'soci', 'sondaggi', 'agenda-catalogo'].forEach(id => {
-    const tab = document.getElementById('staffTab-' + id);
-    const panel = document.getElementById('staffPanel-' + id);
-    if (tab) tab.className = id === scheda ? 'py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white' : 'py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700';
-    if (panel) panel.classList.toggle('hidden', id !== scheda);
-  });
-};
-
-function aggiornaDatalistStaff() {
-  const dlGiochi = document.getElementById('listaGiochiSuggest');
-  if (dlGiochi) {
-    const titoli = staffGiochiList.length ? staffGiochiList.map(g => g.titolo) : window.giochiData.map(g => g.titolo);
-    dlGiochi.innerHTML = titoli.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
+    } catch (_) {}
   }
-  const dlSoci = document.getElementById('listaSociSuggest');
-  if (dlSoci) dlSoci.innerHTML = staffSociList.map(s => `<option value="${escapeHtml(s.email)}">${escapeHtml(s.nome)}</option>`).join('');
-}
 
-window.caricaStaffOverview = function() {
-  if (!staffAuthenticated || !staffSessionPassword) return;
-  fetch(APPS_SCRIPT_URL + '?action=staffOverview&staffPassword=' + encodeURIComponent(staffSessionPassword))
-    .then(r => r.json())
-    .then(data => { if (data && data.status === 'success') applicaOverviewStaff(data); });
-};
+  function mostraFeedback(testo, isErrore) {
+    const box = document.getElementById("staffGlobalFeedback");
+    if (!box) return;
+    box.textContent = testo;
+    box.className = isErrore
+      ? "text-xs font-bold p-3 rounded border bg-rose-50 text-rose-700 border-rose-200"
+      : "text-xs font-bold p-3 rounded border bg-emerald-50 text-emerald-700 border-emerald-200";
+    box.classList.remove("hidden");
+  }
 
-function applicaOverviewStaff(data) {
-  staffSociList = data.soci || [];
-  staffNoleggiList = data.noleggi || [];
-  staffGiochiList = data.giochi || [];
-  const inCorso = staffNoleggiList.filter(n => !String(n.stato || '').toLowerCase().includes('restituit')).length;
-  const sum = document.getElementById('staffStatsSummary');
-  if (sum) sum.textContent = `Soci: ${staffSociList.length} • Prestiti in corso: ${inCorso} • Sondaggi: ${data.sondaggiCount || 0} • Eventi: ${data.agendaCount || 0}`;
-  aggiornaDatalistStaff();
-  window.renderStaffSoci();
-  renderStaffNoleggi();
-  window.renderStaffGiochiLista();
-}
+  async function chiamaBackend(payload) {
+    const endpoint = getStaffEndpoint();
+    if (!endpoint) {
+      throw new Error("URL backend non configurato");
+    }
+    const body = Object.assign({}, payload, {
+      staffToken: getStaffToken()
+    });
+    const resp = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    });
+    const data = await resp.json();
+    if (data && data.success === false) {
+      throw new Error(data.error || data.message || "Operazione non riuscita");
+    }
+    return data;
+  }
 
-window.renderStaffSoci = function() {
-  const cont = document.getElementById('staffSociLista');
-  if (!cont) return;
-  const q = (document.getElementById('staffFiltroSociInput')?.value || '').trim().toLowerCase();
-  const stFilter = (document.getElementById('staffFiltroStatoSocio')?.value || '').trim().toLowerCase();
+  function aggiornaVistaLoginStaff() {
+    const autenticato = Boolean(getStaffToken());
+    const loginBox = document.getElementById("boxStaffLogin");
+    const dashBox = document.getElementById("boxStaffDashboard");
+    if (loginBox) loginBox.classList.toggle("hidden", autenticato);
+    if (dashBox) dashBox.classList.toggle("hidden", !autenticato);
+  }
 
-  const lista = staffSociList.filter(s => {
-    const st = String(s.stato || '').toLowerCase();
-    const okSt = !stFilter || st.includes(stFilter);
-    const okQ = !q || [s.nome, s.email, s.telefono, s.id].some(v => String(v || '').toLowerCase().includes(q));
-    return okSt && okQ;
-  });
+  window.gestisciStaffLogin = async function(event) {
+    if (event) event.preventDefault();
+    const input = document.getElementById("staffPasswordInput");
+    const msg = document.getElementById("staffLoginMsg");
+    const btn = document.getElementById("btnStaffLogin");
+    const password = input ? input.value.trim() : "";
+    if (!password) return;
 
-  cont.innerHTML = lista.length ? lista.map(s => {
-    const st = String(s.stato || '').toLowerCase();
-    const isAtt = ['attivo', 'registrato', 'socio', 'tesserato'].includes(st);
-    return `<div class="p-3 border border-amber-200 rounded bg-amber-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><div class="font-extrabold text-slate-900">${escapeHtml(s.nome)} <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${escapeHtml(s.stato)}</span></div><div class="text-[11px] text-slate-600">${escapeHtml(s.email)} ${s.telefono ? '• ' + escapeHtml(s.telefono) : ''}</div></div><div class="flex gap-1.5"><button type="button" onclick="apriModificaSocioStaff(${Number(s.riga || 0)})" class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1.5 rounded text-[11px]">Modifica</button>${!isAtt ? `<button type="button" onclick="cambiaStatoSocioStaff(${Number(s.riga || 0)}, 'Attivo')" class="bg-emerald-600 text-white font-bold px-2.5 py-1.5 rounded text-[11px]">Approva</button>` : `<button type="button" onclick="cambiaStatoSocioStaff(${Number(s.riga || 0)}, 'Sospeso')" class="bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2.5 py-1.5 rounded text-[11px]">Disattiva</button>`}</div></div>`;
-  }).join('') : '<p class="text-slate-400">Nessun socio trovato.</p>';
-};
+    if (btn) btn.disabled = true;
+    if (msg) {
+      msg.className = "text-center text-xs font-bold p-3 rounded bg-amber-50 text-amber-800";
+      msg.textContent = "Verifica accesso staff in corso...";
+      msg.classList.remove("hidden");
+    }
 
-window.cambiaStatoSocioStaff = function(riga, stato) {
-  chiamaAppsScript({ action: 'attivaSocio', staffPassword: staffSessionPassword, riga: Number(riga), stato }).then(res => {
-    if (res && res.status === 'success') { mostraFeedbackStaff('Stato socio aggiornato.', 'ok'); window.caricaStaffOverview(); }
-  });
-};
+    try {
+      const data = await chiamaBackend({ action: "staffLogin", password: password });
+      setStaffToken(data.token || data.staffToken || password);
+      if (input) input.value = "";
+      if (msg) msg.classList.add("hidden");
+      aggiornaVistaLoginStaff();
+      await window.caricaStaffOverview();
+    } catch (err) {
+      if (msg) {
+        msg.className = "text-center text-xs font-bold p-3 rounded bg-rose-50 text-rose-700 border border-rose-200";
+        msg.textContent = err.message || "Password staff non valida.";
+        msg.classList.remove("hidden");
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
 
-window.apriModificaSocioStaff = function(riga) {
-  const s = staffSociList.find(x => Number(x.riga || 0) === Number(riga));
-  if (!s) return;
-  document.getElementById('editSocioRiga').value = riga;
-  document.getElementById('editSocioNome').value = s.nome || '';
-  document.getElementById('editSocioEmail').value = s.email || '';
-  document.getElementById('editSocioTelefono').value = s.telefono || '';
-  document.getElementById('editSocioStato').value = s.stato || 'Attivo';
-  document.getElementById('modalModificaSocio')?.classList.remove('hidden');
-};
+  window.eseguiLogoutStaff = function() {
+    setStaffToken("");
+    aggiornaVistaLoginStaff();
+  };
 
-window.chiudiModificaSocioStaff = function() {
-  document.getElementById('modalModificaSocio')?.classList.add('hidden');
-};
+  window.cambiaSchedaStaff = function(scheda) {
+    const schede = ["noleggi", "soci", "sondaggi", "agenda-catalogo"];
+    schede.forEach(nome => {
+      const tab = document.getElementById("staffTab-" + nome);
+      const panel = document.getElementById("staffPanel-" + nome);
+      const attiva = nome === scheda;
+      if (tab) {
+        tab.classList.toggle("bg-orange-600", attiva);
+        tab.classList.toggle("text-white", attiva);
+        tab.classList.toggle("font-black", attiva);
+        tab.classList.toggle("bg-slate-50", !attiva);
+        tab.classList.toggle("text-slate-700", !attiva);
+        tab.classList.toggle("font-bold", !attiva);
+      }
+      if (panel) {
+        panel.classList.toggle("hidden", !attiva);
+      }
+    });
 
-window.salvaModificaSocioStaff = function(e) {
-  e.preventDefault();
-  chiamaAppsScript({
-    action: 'modificaSocio',
-    staffPassword: staffSessionPassword,
-    riga: Number(document.getElementById('editSocioRiga').value),
-    nome: document.getElementById('editSocioNome').value.trim(),
-    email: document.getElementById('editSocioEmail').value.trim(),
-    telefono: document.getElementById('editSocioTelefono').value.trim(),
-    stato: document.getElementById('editSocioStato').value
-  }).then(res => {
-    if (res && res.status === 'success') {
+    if (scheda === "sondaggi") {
+      window.caricaSondaggiStaff();
+    } else if (scheda === "soci") {
+      window.renderStaffSoci();
+    } else if (scheda === "agenda-catalogo") {
+      window.renderStaffGiochiLista();
+    }
+  };
+
+  let soloNoleggiatiAttivo = false;
+
+  window.toggleFiltroSoloNoleggiati = function() {
+    soloNoleggiatiAttivo = !soloNoleggiatiAttivo;
+    const btn = document.getElementById("btnFiltroSoloNoleggiati");
+    if (btn) {
+      btn.textContent = soloNoleggiatiAttivo ? "Mostra: Solo In Prestito" : "Mostra: Tutti";
+    }
+    window.renderStaffNoleggi();
+  };
+
+  window.renderStaffNoleggi = function() {
+    const container = document.getElementById("staffNoleggiLista");
+    const contatore = document.getElementById("staffNoleggiContatore");
+    if (!container) return;
+
+    const overview = window.staffOverviewData || {};
+    let lista = Array.isArray(overview.noleggi) ? overview.noleggi : (Array.isArray(overview.prestiti) ? overview.prestiti : []);
+    if (soloNoleggiatiAttivo) {
+      lista = lista.filter(n => {
+        const stato = String(n.stato || n.status || "").toLowerCase();
+        return !stato.includes("restit") && stato !== "chiuso" && stato !== "concluso";
+      });
+    }
+
+    if (contatore) {
+      contatore.textContent = "Prestiti visualizzati: " + lista.length;
+    }
+
+    if (!lista.length) {
+      container.innerHTML = '<p class="text-slate-400 py-2">Nessun prestito trovato.</p>';
+      return;
+    }
+
+    container.innerHTML = lista.map((n, idx) => {
+      const id = n.id ?? n.riga ?? (idx + 1);
+      const socio = n.socio || n.email || n.nomeSocio || "Socio";
+      const gioco = n.gioco || n.titolo || "Gioco";
+      const dataPrestito = n.data || n.dataPrestito || "";
+      const stato = n.stato || "In corso";
+      return `
+        <div class="p-3 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="font-black text-slate-900">${gioco}</span>
+            <span class="text-slate-600"> — ${socio}</span>
+            ${dataPrestito ? `<span class="text-[11px] text-slate-500 ml-2">(${dataPrestito})</span>` : ""}
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900">${stato}</span>
+            <button type="button" onclick="chiudiNoleggioStaff('${String(id).replace(/'/g, "\\'")}', '${String(gioco).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Segna Rientrato</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  };
+
+  window.gestisciAssegnaNoleggio = async function(event) {
+    if (event) event.preventDefault();
+    const socio = (document.getElementById("noleggioSocio")?.value || "").trim();
+    const gioco = (document.getElementById("noleggioGioco")?.value || "").trim();
+    const data = (document.getElementById("noleggioData")?.value || "").trim();
+    const aggiornaDisp = Boolean(document.getElementById("noleggioAggiornaDisp")?.checked);
+    if (!socio || !gioco) return;
+
+    try {
+      await chiamaBackend({
+        action: "assegnaNoleggio",
+        socio: socio,
+        gioco: gioco,
+        data: data,
+        aggiornaDisponibilita: aggiornaDisp
+      });
+      mostraFeedback("Prestito assegnato a " + socio + " per \"" + gioco + "\".", false);
+      if (event.target) event.target.reset();
+      await window.caricaStaffOverview();
+    } catch (err) {
+      mostraFeedback("Errore assegnazione prestito: " + err.message, true);
+    }
+  };
+
+  window.chiudiNoleggioStaff = async function(id, gioco) {
+    try {
+      await chiamaBackend({
+        action: "chiudiNoleggio",
+        id: id,
+        gioco: gioco
+      });
+      mostraFeedback("Rientro registrato per \"" + gioco + "\".", false);
+      await window.caricaStaffOverview();
+    } catch (err) {
+      mostraFeedback("Errore chiusura prestito: " + err.message, true);
+    }
+  };
+
+  window.renderStaffSoci = function() {
+    const container = document.getElementById("staffSociLista");
+    if (!container) return;
+    const overview = window.staffOverviewData || {};
+    const soci = Array.isArray(overview.soci) ? overview.soci : [];
+    const filtroTesto = (document.getElementById("staffFiltroSociInput")?.value || "").toLowerCase().trim();
+    const filtroStato = (document.getElementById("staffFiltroStatoSocio")?.value || "").toLowerCase().trim();
+
+    const filtrati = soci.filter(s => {
+      const nome = String(s.nome || s.nomeCognome || "").toLowerCase();
+      const email = String(s.email || "").toLowerCase();
+      const stato = String(s.stato || s.status || "").toLowerCase();
+      const okTesto = !filtroTesto || nome.includes(filtroTesto) || email.includes(filtroTesto);
+      const okStato = !filtroStato || stato.includes(filtroStato);
+      return okTesto && okStato;
+    });
+
+    if (!filtrati.length) {
+      container.innerHTML = '<p class="text-slate-400 py-2">Nessun socio corrispondente.</p>';
+      return;
+    }
+
+    container.innerHTML = filtrati.map((s, idx) => {
+      const riga = s.riga ?? s.id ?? (idx + 2);
+      const nome = s.nome || s.nomeCognome || "Socio";
+      const email = s.email || "";
+      const telefono = s.telefono || "";
+      const stato = s.stato || s.status || "Registrato";
+      return `
+        <div class="p-3 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-black text-slate-900">${nome} <span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-800 ml-1">${stato}</span></div>
+            <div class="text-[11px] text-slate-600">${email}${telefono ? " • " + telefono : ""}</div>
+          </div>
+          <button type="button" onclick="apriModificaSocioStaff('${riga}', '${String(nome).replace(/'/g, "\\'")}', '${String(email).replace(/'/g, "\\'")}', '${String(telefono).replace(/'/g, "\\'")}', '${String(stato).replace(/'/g, "\\'")}')" class="px-3 py-1 rounded bg-slate-900 text-white font-bold text-[11px] self-start sm:self-center">Modifica</button>
+        </div>
+      `;
+    }).join("");
+  };
+
+  window.apriModificaSocioStaff = function(riga, nome, email, telefono, stato) {
+    const modal = document.getElementById("modalModificaSocio");
+    if (!modal) return;
+    document.getElementById("editSocioRiga").value = riga;
+    document.getElementById("editSocioNome").value = nome;
+    document.getElementById("editSocioEmail").value = email;
+    document.getElementById("editSocioTelefono").value = telefono;
+    document.getElementById("editSocioStato").value = stato || "Attivo";
+    modal.classList.remove("hidden");
+  };
+
+  window.chiudiModificaSocioStaff = function() {
+    const modal = document.getElementById("modalModificaSocio");
+    if (modal) modal.classList.add("hidden");
+  };
+
+  window.salvaModificaSocioStaff = async function(event) {
+    if (event) event.preventDefault();
+    const riga = document.getElementById("editSocioRiga")?.value;
+    const nome = (document.getElementById("editSocioNome")?.value || "").trim();
+    const email = (document.getElementById("editSocioEmail")?.value || "").trim();
+    const telefono = (document.getElementById("editSocioTelefono")?.value || "").trim();
+    const stato = (document.getElementById("editSocioStato")?.value || "Attivo").trim();
+
+    try {
+      await chiamaBackend({
+        action: "aggiornaSocio",
+        riga: riga,
+        nome: nome,
+        email: email,
+        telefono: telefono,
+        stato: stato
+      });
       window.chiudiModificaSocioStaff();
-      mostraFeedbackStaff('Dati socio salvati.', 'ok');
-      window.caricaStaffOverview();
+      mostraFeedback("Dati socio aggiornati.", false);
+      await window.caricaStaffOverview();
+    } catch (err) {
+      mostraFeedback("Errore aggiornamento socio: " + err.message, true);
     }
-  });
-};
+  };
 
-window.toggleFiltroSoloNoleggiati = function() {
-  mostraSoloNoleggiati = !mostraSoloNoleggiati;
-  const btn = document.getElementById('btnFiltroSoloNoleggiati');
-  if (btn) btn.textContent = mostraSoloNoleggiati ? 'Mostra: Solo in corso' : 'Mostra: Tutti';
-  renderStaffNoleggi();
-};
+  function estraiListaSondaggi(overview) {
+    if (!overview) return [];
+    if (Array.isArray(overview.sondaggi)) return overview.sondaggi;
+    if (overview.data && Array.isArray(overview.data.sondaggi)) return overview.data.sondaggi;
+    if (Array.isArray(window.sondaggiCache)) return window.sondaggiCache;
+    return [];
+  }
 
-function renderStaffNoleggi() {
-  const cont = document.getElementById('staffNoleggiLista');
-  if (!cont) return;
-  const lista = mostraSoloNoleggiati ? staffNoleggiList.filter(n => String(n.stato || '').toLowerCase() !== 'restituito') : staffNoleggiList;
-  const cnt = document.getElementById('staffNoleggiContatore');
-  if (cnt) cnt.textContent = mostraSoloNoleggiati ? `In corso: ${lista.length}` : `Totale: ${staffNoleggiList.length}`;
+  window.renderStaffSondaggi = function(lista) {
+    const container = document.getElementById("staffSondaggiLista");
+    if (!container) return;
 
-  cont.innerHTML = lista.length ? lista.map(n => {
-    const isRest = String(n.stato || '').toLowerCase() === 'restituito';
-    return `<div class="p-3 border border-slate-200 rounded bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><div class="font-extrabold text-slate-900">🎲 ${escapeHtml(n.gioco)} <span class="text-[10px] px-2 py-0.5 rounded bg-orange-100 text-orange-800">${escapeHtml(n.stato)}</span></div><div class="text-[11px] text-slate-600">Socio: <strong>${escapeHtml(n.socio)}</strong> • Data: ${escapeHtml(formattaDataItaliana(n.data) || '-')}</div></div>${!isRest ? `<button type="button" onclick="chiudiNoleggioStaff(${Number(n.riga)}, '${encodeURIComponent(n.gioco)}')" class="bg-slate-900 text-white font-bold px-3 py-1.5 rounded text-[11px]">Chiudi / Restituito</button>` : ''}</div>`;
-  }).join('') : '<p class="text-slate-400">Nessun prestito registrato.</p>';
-}
+    const items = Array.isArray(lista) ? lista : estraiListaSondaggi(window.staffOverviewData);
+    window.sondaggiCache = items;
 
-window.gestisciAssegnaNoleggio = function(e) {
-  e.preventDefault();
-  chiamaAppsScript({
-    action: 'assegnaNoleggio',
-    staffPassword: staffSessionPassword,
-    socio: document.getElementById('noleggioSocio').value.trim(),
-    gioco: document.getElementById('noleggioGioco').value.trim(),
-    data: document.getElementById('noleggioData').value,
-    aggiornaDisponibilita: document.getElementById('noleggioAggiornaDisp').checked
-  }).then(res => {
-    if (res && res.status === 'success') {
-      mostraFeedbackStaff('Prestito assegnato.', 'ok');
-      document.getElementById('noleggioGioco').value = '';
-      window.caricaStaffOverview();
-      ricaricaSheet_('processGoogleSheetsData', '');
+    if (!items.length) {
+      container.innerHTML = '<p class="text-slate-400 py-2">Nessun sondaggio presente al momento.</p>';
+      return;
     }
-  });
-};
 
-window.chiudiNoleggioStaff = function(riga, giocoEnc) {
-  chiamaAppsScript({ action: 'chiudiNoleggio', staffPassword: staffSessionPassword, riga, gioco: decodeURIComponent(giocoEnc || ''), aggiornaDisponibilita: true })
-    .then(res => {
-      if (res && res.status === 'success') {
-        mostraFeedbackStaff('Prestito chiuso.', 'ok');
-        window.caricaStaffOverview();
-        ricaricaSheet_('processGoogleSheetsData', '');
+    container.innerHTML = items.map((s, idx) => {
+      const id = s.id ?? s.ID ?? s.riga ?? (idx + 1);
+      const titolo = s.titolo || s.domanda || s.title || ("Sondaggio #" + id);
+      const statoRaw = String(s.stato || s.status || (s.attivo === false ? "chiuso" : "attivo")).toLowerCase();
+      const isChiuso = statoRaw.includes("chius") || statoRaw === "no" || statoRaw === "false";
+      const nuovoStato = isChiuso ? "Attivo" : "Chiuso";
+      const opzioni = [s.opz1 || s.opzione1, s.opz2 || s.opzione2, s.opz3 || s.opzione3, s.opz4 || s.opzione4]
+        .filter(Boolean);
+
+      return `
+        <div class="p-3.5 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-black text-slate-900">${titolo}</span>
+              <span class="px-2 py-0.5 text-[10px] font-black rounded ${isChiuso ? "bg-slate-200 text-slate-700" : "bg-emerald-100 text-emerald-800"}">
+                ${isChiuso ? "CHIUSO" : "ATTIVO"}
+              </span>
+            </div>
+            ${opzioni.length ? `<p class="text-[11px] text-slate-600">Opzioni: ${opzioni.join(" • ")}</p>` : ""}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="toggleStatoSondaggioStaff('${String(id).replace(/'/g, "\\'")}', '${nuovoStato}')" class="px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-950 text-white font-bold text-[11px]">
+              ${isChiuso ? "Riapri" : "Chiudi"}
+            </button>
+            <button type="button" onclick="eliminaSondaggioStaff('${String(id).replace(/'/g, "\\'")}', '${String(titolo).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px]">
+              Elimina
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  };
+
+  window.caricaSondaggiStaff = async function() {
+    const container = document.getElementById("staffSondaggiLista");
+    if (container) {
+      container.innerHTML = '<p class="text-slate-400 py-2">Caricamento sondaggi...</p>';
+    }
+    try {
+      const endpoint = getStaffEndpoint();
+      if (!endpoint) {
+        window.renderStaffSondaggi([]);
+        return;
       }
-    });
-};
-
-window.gestisciCreaSondaggio = function(e) {
-  e.preventDefault();
-  const opzioni = ['sondaggioOpz1', 'sondaggioOpz2', 'sondaggioOpz3', 'sondaggioOpz4'].map(id => document.getElementById(id).value.trim()).filter(Boolean);
-  chiamaAppsScript({
-    action: 'creaSondaggio',
-    staffPassword: staffSessionPassword,
-    titolo: document.getElementById('sondaggioTitolo').value.trim(),
-    opzioni,
-    sfondo: document.getElementById('sondaggioSfondo').value.trim(),
-    trasparenza: document.getElementById('sondaggioTrasparenza').value.trim()
-  }).then(res => {
-    if (res && res.status === 'success') {
-      mostraFeedbackStaff('Sondaggio pubblicato.', 'ok');
-      document.getElementById('formCreaSondaggio').reset();
-      caricaSondaggi();
-      window.caricaStaffOverview();
+      const res = await fetch(endpoint + (endpoint.includes("?") ? "&" : "?") + "action=getSondaggi");
+      const data = await res.json();
+      const lista = Array.isArray(data) ? data : (data.sondaggi || data.items || []);
+      window.renderStaffSondaggi(lista);
+    } catch (_) {
+      window.renderStaffSondaggi();
     }
-  });
-};
+  };
 
-window.gestisciAggiungiEvento = function(e) {
-  e.preventDefault();
-  chiamaAppsScript({
-    action: 'aggiungiEvento',
-    staffPassword: staffSessionPassword,
-    giorno: document.getElementById('eventoGiorno').value.trim(),
-    mese: document.getElementById('eventoMese').value.trim(),
-    anno: document.getElementById('eventoAnno').value.trim(),
-    titolo: document.getElementById('eventoTitolo').value.trim(),
-    tipo: document.getElementById('eventoTipo').value.trim() || 'Serata Ludica',
-    descrizione: document.getElementById('eventoDescrizione').value.trim(),
-    fotoHome: document.getElementById('eventoFoto').value.trim(),
-    altreFoto: document.getElementById('eventoAltreFoto').value.trim(),
-    mostraInGalleria: document.getElementById('eventoGalleria').checked ? 'SI' : 'NO'
-  }).then(res => {
-    if (res && res.status === 'success') {
-      mostraFeedbackStaff('Evento aggiunto in agenda.', 'ok');
-      document.getElementById('formAggiungiEvento').reset();
-      ricaricaSheet_('processAgendaData', '&sheet=Agenda');
-      window.caricaStaffOverview();
+  window.gestisciCreaSondaggio = async function(event) {
+    if (event) event.preventDefault();
+    const titolo = (document.getElementById("sondaggioTitolo")?.value || "").trim();
+    const opz1 = (document.getElementById("sondaggioOpz1")?.value || "").trim();
+    const opz2 = (document.getElementById("sondaggioOpz2")?.value || "").trim();
+    const opz3 = (document.getElementById("sondaggioOpz3")?.value || "").trim();
+    const opz4 = (document.getElementById("sondaggioOpz4")?.value || "").trim();
+    const sfondo = (document.getElementById("sondaggioSfondo")?.value || "").trim();
+    const trasparenza = (document.getElementById("sondaggioTrasparenza")?.value || "").trim();
+
+    if (!titolo || !opz1 || !opz2) return;
+
+    try {
+      await chiamaBackend({
+        action: "creaSondaggio",
+        titolo: titolo,
+        opz1: opz1,
+        opz2: opz2,
+        opz3: opz3,
+        opz4: opz4,
+        sfondo: sfondo,
+        trasparenza: trasparenza
+      });
+      mostraFeedback("Sondaggio pubblicato con successo.", false);
+      if (event.target) event.target.reset();
+      await window.caricaSondaggiStaff();
+      if (typeof window.caricaSondaggiHome === "function") window.caricaSondaggiHome();
+    } catch (err) {
+      mostraFeedback("Errore creazione sondaggio: " + err.message, true);
     }
-  });
-};
+  };
 
-window.resetFormGiocoStaff = function() {
-  document.getElementById('formSalvaGioco')?.reset();
-  document.getElementById('giocoModificaTitoloOriginale').value = '';
-  document.getElementById('titoloFormGiocoStaff').textContent = 'Aggiungi o Modifica Gioco';
-};
+  window.toggleStatoSondaggioStaff = async function(id, nuovoStato) {
+    try {
+      await chiamaBackend({
+        action: "aggiornaStatoSondaggio",
+        id: id,
+        stato: nuovoStato
+      });
+      mostraFeedback("Stato sondaggio aggiornato a: " + nuovoStato, false);
+      await window.caricaSondaggiStaff();
+      if (typeof window.caricaSondaggiHome === "function") window.caricaSondaggiHome();
+    } catch (err) {
+      mostraFeedback("Errore aggiornamento sondaggio: " + err.message, true);
+    }
+  };
 
-window.caricaGiocoInFormStaff = function(idGioco) {
-  const g = window.giochiData.find(x => x.id === decodeURIComponent(idGioco));
-  if (!g) return;
-  document.getElementById('giocoModificaTitoloOriginale').value = g.titolo;
-  document.getElementById('giocoIdFisso').value = g.idFisso || '';
-  document.getElementById('giocoTitolo').value = g.titolo || '';
-  document.getElementById('giocoTipo').value = g.tipo || '';
-  document.getElementById('giocoPersone').value = g.persone !== '-' ? g.persone : '';
-  document.getElementById('giocoTopPersone').value = g.topPersone || '';
-  document.getElementById('giocoTempo').value = g.tempo !== '-' ? g.tempo : '';
-  document.getElementById('giocoDifficolta').value = g.difficolta !== '-' ? g.difficolta : '';
-  document.getElementById('giocoEta').value = g.eta || '';
-  document.getElementById('giocoVoto').value = g.voto || '';
-  document.getElementById('giocoPeso').value = g.peso ? String(g.peso).replace(/\s*\/\s*5$/i, '') : '';
-  document.getElementById('giocoDisponibile').value = g.disponibile ? 'SI' : 'NO';
-  document.getElementById('giocoCategoriaPrincipale').value = g.categoriaPrincipale || '';
-  document.getElementById('giocoFoto').value = g.foto || '';
-  document.getElementById('giocoTutorial').value = g.tutorial || '';
-  document.getElementById('giocoDescrizione').value = g.descrizione || '';
-  document.getElementById('titoloFormGiocoStaff').textContent = 'Modifica Gioco: ' + g.titolo;
-};
+  window.eliminaSondaggioStaff = async function(id, titolo) {
+    if (!confirm('Vuoi eliminare il sondaggio "' + titolo + '"?')) return;
+    try {
+      await chiamaBackend({
+        action: "eliminaSondaggio",
+        id: id
+      });
+      mostraFeedback("Sondaggio eliminato.", false);
+      await window.caricaSondaggiStaff();
+      if (typeof window.caricaSondaggiHome === "function") window.caricaSondaggiHome();
+    } catch (err) {
+      mostraFeedback("Errore eliminazione sondaggio: " + err.message, true);
+    }
+  };
 
-window.gestisciSalvaGioco = function(e) {
-  e.preventDefault();
-  const orig = document.getElementById('giocoModificaTitoloOriginale').value.trim();
-  chiamaAppsScript({
-    action: orig ? 'modificaGioco' : 'aggiungiGioco',
-    staffPassword: staffSessionPassword,
-    titoloOriginale: orig,
-    id: document.getElementById('giocoIdFisso').value.trim(),
-    idFisso: document.getElementById('giocoIdFisso').value.trim(),
-    foto: document.getElementById('giocoFoto').value.trim(),
-    titolo: document.getElementById('giocoTitolo').value.trim(),
-    persone: document.getElementById('giocoPersone').value.trim(),
-    topPersone: document.getElementById('giocoTopPersone').value.trim(),
-    tempo: document.getElementById('giocoTempo').value.trim(),
-    difficolta: document.getElementById('giocoDifficolta').value.trim(),
-    tipo: document.getElementById('giocoTipo').value.trim(),
-    tutorial: document.getElementById('giocoTutorial').value.trim(),
-    eta: document.getElementById('giocoEta').value.trim(),
-    voto: document.getElementById('giocoVoto').value.trim(),
-    peso: document.getElementById('giocoPeso').value.trim(),
-    disponibile: document.getElementById('giocoDisponibile').value,
-    descrizione: document.getElementById('giocoDescrizione').value.trim(),
-    visibile: document.getElementById('giocoVisibile').value,
-    categoriaPrincipale: document.getElementById('giocoCategoriaPrincipale').value.trim()
-  }).then(res => {
-    if (res && res.status === 'success') {
-      mostraFeedbackStaff('Gioco salvato.', 'ok');
+  window.gestisciAggiungiEvento = async function(event) {
+    if (event) event.preventDefault();
+    const payload = {
+      action: "aggiungiEvento",
+      giorno: (document.getElementById("eventoGiorno")?.value || "").trim(),
+      mese: (document.getElementById("eventoMese")?.value || "").trim(),
+      anno: (document.getElementById("eventoAnno")?.value || "").trim(),
+      titolo: (document.getElementById("eventoTitolo")?.value || "").trim(),
+      tipo: (document.getElementById("eventoTipo")?.value || "").trim(),
+      descrizione: (document.getElementById("eventoDescrizione")?.value || "").trim(),
+      foto: (document.getElementById("eventoFoto")?.value || "").trim(),
+      altreFoto: (document.getElementById("eventoAltreFoto")?.value || "").trim(),
+      galleria: Boolean(document.getElementById("eventoGalleria")?.checked)
+    };
+    try {
+      await chiamaBackend(payload);
+      mostraFeedback("Evento aggiunto in agenda.", false);
+      if (event.target) event.target.reset();
+    } catch (err) {
+      mostraFeedback("Errore aggiunta evento: " + err.message, true);
+    }
+  };
+
+  window.resetFormGiocoStaff = function() {
+    const form = document.getElementById("formSalvaGioco");
+    if (form) form.reset();
+    const orig = document.getElementById("giocoModificaTitoloOriginale");
+    if (orig) orig.value = "";
+    const titoloForm = document.getElementById("titoloFormGiocoStaff");
+    if (titoloForm) titoloForm.textContent = "Aggiungi o Modifica Gioco";
+  };
+
+  window.gestisciSalvaGioco = async function(event) {
+    if (event) event.preventDefault();
+    const payload = {
+      action: "salvaGioco",
+      titoloOriginale: (document.getElementById("giocoModificaTitoloOriginale")?.value || "").trim(),
+      idFisso: (document.getElementById("giocoIdFisso")?.value || "").trim(),
+      titolo: (document.getElementById("giocoTitolo")?.value || "").trim(),
+      tipo: (document.getElementById("giocoTipo")?.value || "").trim(),
+      persone: (document.getElementById("giocoPersone")?.value || "").trim(),
+      topPersone: (document.getElementById("giocoTopPersone")?.value || "").trim(),
+      tempo: (document.getElementById("giocoTempo")?.value || "").trim(),
+      difficolta: (document.getElementById("giocoDifficolta")?.value || "").trim(),
+      eta: (document.getElementById("giocoEta")?.value || "").trim(),
+      voto: (document.getElementById("giocoVoto")?.value || "").trim(),
+      peso: (document.getElementById("giocoPeso")?.value || "").trim(),
+      disponibile: (document.getElementById("giocoDisponibile")?.value || "SI").trim(),
+      visibile: (document.getElementById("giocoVisibile")?.value || "SI").trim(),
+      categoriaPrincipale: (document.getElementById("giocoCategoriaPrincipale")?.value || "").trim(),
+      foto: (document.getElementById("giocoFoto")?.value || "").trim(),
+      tutorial: (document.getElementById("giocoTutorial")?.value || "").trim(),
+      descrizione: (document.getElementById("giocoDescrizione")?.value || "").trim()
+    };
+    try {
+      await chiamaBackend(payload);
+      mostraFeedback("Gioco salvato correttamente.", false);
       window.resetFormGiocoStaff();
-      ricaricaSheet_('processGoogleSheetsData', '');
-      window.caricaStaffOverview();
+      await window.caricaStaffOverview();
+    } catch (err) {
+      mostraFeedback("Errore salvataggio gioco: " + err.message, true);
     }
-  });
-};
+  };
 
-window.nascondiGiocoStaff = function(idGioco) {
-  const g = window.giochiData.find(x => x.id === decodeURIComponent(idGioco));
-  if (!g || !confirm(`Nascondere "${g.titolo}" dal catalogo?`)) return;
-  chiamaAppsScript({ action: 'nascondiGioco', staffPassword: staffSessionPassword, gioco: g.titolo, visibile: 'NO' })
-    .then(res => {
-      if (res && res.status === 'success') {
-        mostraFeedbackStaff('Gioco nascosto.', 'ok');
-        ricaricaSheet_('processGoogleSheetsData', '');
-        window.caricaStaffOverview();
+  window.renderStaffGiochiLista = function() {
+    const container = document.getElementById("staffGiochiLista");
+    if (!container) return;
+    const giochi = Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : (Array.isArray(window.listaGiochi) ? window.listaGiochi : []);
+    const filtro = (document.getElementById("staffFiltroGiochiInput")?.value || "").toLowerCase().trim();
+    const filtrati = giochi.filter(g => !filtro || String(g.titolo || g.nome || "").toLowerCase().includes(filtro));
+
+    if (!filtrati.length) {
+      container.innerHTML = '<p class="text-slate-400 py-2">Nessun gioco in elenco.</p>';
+      return;
+    }
+
+    container.innerHTML = filtrati.slice(0, 60).map(g => {
+      const titolo = g.titolo || g.nome || "";
+      const disp = g.disponibile === false || String(g.disponibile).toUpperCase() === "NO" ? "NO" : "SI";
+      return `
+        <div class="p-2.5 border border-amber-200/70 bg-white rounded flex items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-slate-900">${titolo}</span>
+            <span class="text-[10px] ml-2 px-1.5 py-0.5 rounded font-bold ${disp === "SI" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">Disp: ${disp}</span>
+          </div>
+          <button type="button" onclick="caricaGiocoInFormStaff('${String(titolo).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded bg-slate-900 text-white font-bold text-[10px]">Modifica</button>
+        </div>
+      `;
+    }).join("");
+  };
+
+  window.caricaGiocoInFormStaff = function(titolo) {
+    const giochi = Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : (Array.isArray(window.listaGiochi) ? window.listaGiochi : []);
+    const g = giochi.find(item => (item.titolo || item.nome) === titolo);
+    if (!g) return;
+    document.getElementById("giocoModificaTitoloOriginale").value = g.titolo || g.nome || "";
+    document.getElementById("giocoTitolo").value = g.titolo || g.nome || "";
+    document.getElementById("giocoTipo").value = g.tipo || g.genere || "";
+    document.getElementById("giocoPersone").value = g.persone || g.giocatori || "";
+    document.getElementById("giocoTempo").value = g.tempo || g.durata || "";
+    document.getElementById("giocoDifficolta").value = g.difficolta || "";
+    document.getElementById("giocoEta").value = g.eta || "";
+    document.getElementById("giocoVoto").value = g.voto || "";
+    document.getElementById("giocoPeso").value = g.peso || "";
+    document.getElementById("giocoFoto").value = g.foto || g.immagine || "";
+    document.getElementById("giocoTutorial").value = g.tutorial || "";
+    document.getElementById("giocoDescrizione").value = g.descrizione || "";
+    document.getElementById("titoloFormGiocoStaff").textContent = "Modifica Gioco: " + (g.titolo || g.nome);
+  };
+
+  window.gestisciAggiornaDisponibilita = async function(event) {
+    if (event) event.preventDefault();
+    const titolo = (document.getElementById("dispGiocoTitolo")?.value || "").trim();
+    const disponibile = document.getElementById("dispNuovoStato")?.value === "true";
+    if (!titolo) return;
+
+    try {
+      await chiamaBackend({
+        action: "aggiornaDisponibilita",
+        titolo: titolo,
+        disponibile: disponibile ? "SI" : "NO"
+      });
+      mostraFeedback("Disponibilità aggiornata per \"" + titolo + "\".", false);
+      if (event.target) event.target.reset();
+      await window.caricaStaffOverview();
+    } catch (err) {
+      mostraFeedback("Errore aggiornamento disponibilità: " + err.message, true);
+    }
+  };
+
+  window.caricaStaffOverview = async function() {
+    aggiornaVistaLoginStaff();
+    if (!getStaffToken()) return;
+
+    try {
+      const data = await chiamaBackend({ action: "staffOverview" });
+      const overview = data.overview || data;
+      window.staffOverviewData = overview;
+
+      const summaryEl = document.getElementById("staffStatsSummary");
+      if (summaryEl) {
+        const nSoci = Array.isArray(overview.soci) ? overview.soci.length : 0;
+        const nNoleggi = Array.isArray(overview.noleggi) ? overview.noleggi.length : (Array.isArray(overview.prestiti) ? overview.prestiti.length : 0);
+        const nSondaggi = Array.isArray(overview.sondaggi) ? overview.sondaggi.length : 0;
+        summaryEl.textContent = "Soci: " + nSoci + " • Prestiti: " + nNoleggi + " • Sondaggi: " + nSondaggi;
       }
-    });
-};
 
-window.renderStaffGiochiLista = function() {
-  const cont = document.getElementById('staffGiochiLista');
-  if (!cont) return;
-  const q = (document.getElementById('staffFiltroGiochiInput')?.value || '').trim().toLowerCase();
-  const lista = window.giochiData.filter(g => !q || g.titolo.toLowerCase().includes(q) || g.tipo.toLowerCase().includes(q));
-  cont.innerHTML = lista.map(g => `<div class="p-2.5 border border-slate-200 rounded bg-white flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold text-slate-900 truncate">${escapeHtml(g.titolo)}</div><div class="text-[11px] text-slate-500 truncate">${escapeHtml(g.tipo)}</div></div><div class="flex gap-1.5 shrink-0"><button type="button" onclick="caricaGiocoInFormStaff('${encodeURIComponent(g.id)}')" class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded text-[11px]">Modifica</button><button type="button" onclick="nascondiGiocoStaff('${encodeURIComponent(g.id)}')" class="bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2.5 py-1 rounded text-[11px]">Nascondi</button></div></div>`).join('');
-};
+      const dlSoci = document.getElementById("listaSociSuggest");
+      if (dlSoci && Array.isArray(overview.soci)) {
+        dlSoci.innerHTML = overview.soci
+          .map(s => `<option value="${s.email || s.nome || ""}"></option>`)
+          .join("");
+      }
 
-window.gestisciAggiornaDisponibilita = function(e) {
-  e.preventDefault();
-  chiamaAppsScript({
-    action: 'aggiornaStatoGioco',
-    staffPassword: staffSessionPassword,
-    gioco: document.getElementById('dispGiocoTitolo').value.trim(),
-    disponibile: document.getElementById('dispNuovoStato').value === 'true'
-  }).then(res => {
-    if (res && res.status === 'success') {
-      mostraFeedbackStaff('Disponibilità aggiornata.', 'ok');
-      ricaricaSheet_('processGoogleSheetsData', '');
+      const dlGiochi = document.getElementById("listaGiochiSuggest");
+      const giochi = Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : (Array.isArray(window.listaGiochi) ? window.listaGiochi : []);
+      if (dlGiochi && giochi.length) {
+        dlGiochi.innerHTML = giochi
+          .map(g => `<option value="${g.titolo || g.nome || ""}"></option>`)
+          .join("");
+      }
+
+      window.renderStaffNoleggi();
+      window.renderStaffSoci();
+      window.renderStaffSondaggi(overview.sondaggi);
+      window.renderStaffGiochiLista();
+    } catch (err) {
+      mostraFeedback("Aggiornamento overview staff: " + err.message, true);
+      window.caricaSondaggiStaff();
+    }
+  };
+
+  window.addEventListener("load", function() {
+    aggiornaVistaLoginStaff();
+    if (getStaffToken()) {
       window.caricaStaffOverview();
     }
   });
-};
-
-function ricaricaSheet_(handlerName, extraParam) {
-  const s = document.createElement('script');
-  s.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:${handlerName}${extraParam}&cb=${Date.now()}`;
-  document.body.appendChild(s);
-}
+})();
