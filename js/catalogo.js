@@ -17,39 +17,72 @@ window.sondaggiData = window.sondaggiData || [];
 window.votiUtenteMap = window.votiUtenteMap || JSON.parse(localStorage.getItem('giocalta_voti_sondaggi') || '{}');
 
 let newsAutoScrollTimer = null;
-let savedScrollPosition = 0;
-let ultimaSezioneVisitata = 'home';
-let sezionePrecedenteScheda = 'home';
 let inCambioSezione = false;
 let ignoraProssimoHashChange = false;
 
-function registraSezioneAttuale(nuovaSezione) {
-  if (!nuovaSezione) return;
-  const pulita = String(nuovaSezione).replace(/^#/, '').toLowerCase();
-  if (pulita !== 'gioco' && pulita !== 'evento') {
-    if (ultimaSezioneVisitata && ultimaSezioneVisitata !== pulita && ultimaSezioneVisitata !== 'gioco' && ultimaSezioneVisitata !== 'evento') {
-      sezionePrecedenteScheda = ultimaSezioneVisitata;
-    }
-    ultimaSezioneVisitata = pulita;
-    window.ultimaSezioneVisitata = pulita;
-  } else if (ultimaSezioneVisitata && ultimaSezioneVisitata !== 'gioco' && ultimaSezioneVisitata !== 'evento') {
-    sezionePrecedenteScheda = ultimaSezioneVisitata;
-  }
-}
-
-window.getSezioneRitornoScheda = function() {
-  return (sezionePrecedenteScheda && sezionePrecedenteScheda !== 'gioco' && sezionePrecedenteScheda !== 'evento')
-    ? sezionePrecedenteScheda
-    : 'catalogo';
+let statoSchedaGioco = {
+  sezioneRitorno: 'home',
+  scrollY: 0
 };
 
-function chiamaAppsScript(payload) {
-  return fetch(APPS_SCRIPT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload)
-  }).then(res => res.json());
-}
+let statoSchedaEvento = {
+  sezioneRitorno: 'home',
+  scrollY: 0
+};
+
+window.preparaAperturaGioco = function(sezioneOrigine) {
+  const pulita = String(sezioneOrigine || 'catalogo').replace(/^#/, '').toLowerCase();
+  const scrollCorrente = window.pageYOffset || document.documentElement.scrollTop || 0;
+  if (pulita !== 'gioco' && pulita !== 'evento') {
+    statoSchedaGioco = {
+      sezioneRitorno: pulita,
+      scrollY: scrollCorrente
+    };
+    window.sezioneRitornoGioco = pulita;
+  }
+};
+
+window.getSezioneRitornoScheda = function() {
+  const s = (statoSchedaGioco && statoSchedaGioco.sezioneRitorno) || window.sezioneRitornoGioco || 'catalogo';
+  return (s !== 'gioco' && s !== 'evento') ? s : 'catalogo';
+};
+
+window.indietroDaSchedaGioco = function() {
+  const destinazione = window.getSezioneRitornoScheda();
+  const yTarget = (statoSchedaGioco && typeof statoSchedaGioco.scrollY === 'number') ? statoSchedaGioco.scrollY : 0;
+
+  if (typeof window.cambiaSezione === 'function') {
+    window.cambiaSezione(destinazione, { noHash: true, noScrollReset: true });
+  }
+
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: yTarget, behavior: 'instant' in window ? 'instant' : 'auto' });
+  });
+};
+
+window.preparaAperturaEvento = function(sezioneOrigine) {
+  const pulita = String(sezioneOrigine || 'home').replace(/^#/, '').toLowerCase();
+  const scrollCorrente = window.pageYOffset || document.documentElement.scrollTop || 0;
+  if (pulita !== 'gioco' && pulita !== 'evento') {
+    statoSchedaEvento = {
+      sezioneRitorno: pulita,
+      scrollY: scrollCorrente
+    };
+  }
+};
+
+window.indietroDaSchedaEvento = function() {
+  const destinazione = (statoSchedaEvento && statoSchedaEvento.sezioneRitorno) || 'home';
+  const yTarget = (statoSchedaEvento && typeof statoSchedaEvento.scrollY === 'number') ? statoSchedaEvento.scrollY : 0;
+
+  if (typeof window.cambiaSezione === 'function') {
+    window.cambiaSezione(destinazione, { noHash: true, noScrollReset: true });
+  }
+
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: yTarget, behavior: 'instant' in window ? 'instant' : 'auto' });
+  });
+};
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -59,18 +92,6 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
-}
-
-function formattaDataItaliana(dataStr) {
-  if (!dataStr) return '';
-  const s = String(dataStr).trim();
-  const matchIso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (matchIso) return `${matchIso[3]}/${matchIso[2]}/${matchIso[1]}`;
-  const d = new Date(s);
-  if (!isNaN(d.getTime())) {
-    return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-  }
-  return s;
 }
 
 window.apriInformativaGiocalta = function(tipo) {
@@ -108,7 +129,6 @@ window.cambiaSezione = function(nomeSezione, opzioni) {
   try {
     const opts = opzioni || {};
     const sezionePulita = String(nomeSezione || 'home').replace(/^#/, '').toLowerCase();
-    registraSezioneAttuale(sezionePulita);
 
     if (!opts.noHash && sezionePulita && window.location.hash !== '#' + sezionePulita) {
       ignoraProssimoHashChange = true;
@@ -162,25 +182,26 @@ window.cambiaSezione = function(nomeSezione, opzioni) {
       if (typeof caricaSondaggi === 'function') caricaSondaggi();
       if (typeof caricaPreferitiGlobali === 'function') caricaPreferitiGlobali();
       avviaAutoScrollNews();
-      window.scrollTo(0, 0);
+      if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else if (sezionePulita === 'catalogo') {
       applicaFiltri();
+      if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else if (sezionePulita === 'galleria') {
       renderPaginaGalleria();
-      window.scrollTo(0, 0);
+      if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else if (sezionePulita === 'preferiti') {
       if (typeof renderPreferiti === 'function') renderPreferiti();
-      window.scrollTo(0, 0);
+      if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else if (sezionePulita === 'registrazione') {
       if (typeof caricaSondaggi === 'function') caricaSondaggi();
       if (typeof verificaStatoSessioneSocio === 'function') verificaStatoSessioneSocio();
-      window.scrollTo(0, 0);
+      if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else if (sezionePulita === 'staff') {
       if (typeof caricaStaffOverview === 'function') caricaStaffOverview();
       else if (typeof aggiornaVistaStaff === 'function') aggiornaVistaStaff();
-      window.scrollTo(0, 0);
+      if (!opts.noScrollReset) window.scrollTo(0, 0);
     } else {
-      window.scrollTo(0, 0);
+      if (!opts.noScrollReset) window.scrollTo(0, 0);
     }
   } finally {
     inCambioSezione = false;
@@ -547,8 +568,7 @@ function renderAgenda() {
     const item = document.createElement('div');
     item.className = 'bg-white border border-amber-200/85 shadow-sm w-[300px] md:w-[350px] shrink-0 flex flex-col overflow-hidden cursor-pointer group hover:shadow-md transition-all';
     item.onclick = () => {
-      savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-      registraSezioneAttuale('home');
+      window.preparaAperturaEvento('home');
       mostraDettaglioEvento(ev.id, true);
     };
     const urlFoto = ev.fotoHome || ev.fotoGalleria;
@@ -584,8 +604,7 @@ function renderPaginaGalleria() {
     const card = document.createElement('div');
     card.className = 'bg-white border border-amber-200/80 shadow-sm overflow-hidden cursor-pointer group hover:shadow-xl transition-all relative';
     card.onclick = () => {
-      savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-      registraSezioneAttuale('galleria');
+      window.preparaAperturaEvento('galleria');
       mostraDettaglioEvento(ev.id, true);
     };
     const foto = ev.fotoGalleria || ev.fotoHome || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';
@@ -606,7 +625,6 @@ function renderPaginaGalleria() {
 function mostraDettaglioEvento(idEvento, scrollInCima) {
   const evento = window.eventiData.find(e => e.id === idEvento);
   if (!evento) return;
-  registraSezioneAttuale('evento');
 
   ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewGioco'].forEach(id => {
     const el = document.getElementById(id);
@@ -620,7 +638,8 @@ function mostraDettaglioEvento(idEvento, scrollInCima) {
   const fotoGrid = (evento.altreFoto || []).map(fUrl => `<div class="h-48 bg-slate-100 overflow-hidden border"><img src="${escapeHtml(fUrl)}" class="w-full h-full object-cover"></div>`).join('');
   container.innerHTML = `
     <div class="space-y-4">
-      <span class="text-xs font-bold text-orange-700 bg-orange-100 px-2.5 py-1">${escapeHtml(evento.tipo)}</span>
+      <button type="button" onclick="indietroDaSchedaEvento()" class="bg-white hover:bg-amber-50 text-slate-900 px-3.5 py-1.5 text-xs font-bold border border-amber-200 shadow-sm inline-flex items-center gap-1.5">← Torna indietro</button>
+      <span class="text-xs font-bold text-orange-700 bg-orange-100 px-2.5 py-1 block w-fit">${escapeHtml(evento.tipo)}</span>
       <h2 class="text-2xl font-black text-slate-900">${escapeHtml(evento.titolo)}</h2>
       <p class="text-xs text-slate-500">${escapeHtml(evento.giorno)} ${escapeHtml(evento.mese)} ${escapeHtml(evento.anno)}</p>
       <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(evento.descrizione)}</p>
@@ -639,8 +658,7 @@ function renderHomeContenuti() {
       const card = document.createElement('div');
       card.className = 'bg-white border border-amber-200/80 shadow-sm w-[280px] md:w-[320px] shrink-0 flex flex-col overflow-hidden cursor-pointer group hover:shadow-md transition-all';
       card.onclick = () => {
-        savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-        registraSezioneAttuale('home');
+        window.preparaAperturaGioco('home');
         mostraDettaglioGioco(g.id, true);
       };
       card.innerHTML = `
@@ -668,8 +686,7 @@ function renderHomeContenuti() {
       const card = document.createElement('div');
       card.className = 'bg-white border border-amber-200/80 shadow-sm w-[280px] md:w-[320px] shrink-0 flex flex-col overflow-hidden cursor-pointer group hover:shadow-md transition-all';
       card.onclick = () => {
-        savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-        registraSezioneAttuale('home');
+        window.preparaAperturaGioco('home');
         mostraDettaglioGioco(g.id, true);
       };
       card.innerHTML = `
@@ -711,8 +728,7 @@ function renderGrigliaGiochi(lista, containerId) {
     const card = document.createElement('div');
     card.className = 'bg-white shadow-sm border border-amber-200/60 overflow-hidden flex flex-row md:flex-col items-center md:items-stretch hover:shadow-lg transition-all cursor-pointer group h-36 md:h-auto p-2 md:p-0 gap-3.5 md:gap-0 relative';
     card.onclick = () => {
-      savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-      registraSezioneAttuale(sezioneCard);
+      window.preparaAperturaGioco(sezioneCard);
       mostraDettaglioGioco(g.id, true);
     };
 
@@ -744,7 +760,6 @@ function renderGrigliaGiochi(lista, containerId) {
 window.mostraDettaglioGioco = function(idGioco, scrollInCima) {
   const gioco = window.giochiData.find(g => g.id === idGioco);
   if (!gioco) return;
-  registraSezioneAttuale('gioco');
 
   ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewEvento'].forEach(id => {
     const el = document.getElementById(id);
