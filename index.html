@@ -104,7 +104,7 @@
       </div>
     </header>
 
-    <!-- BARRA RICERCA (DIV CONTENTEDITABLE SENZA AUTOFILL PASSWORD) -->
+    <!-- BARRA RICERCA -->
     <div id="stickySearchContainer" class="hidden bg-amber-50/95 backdrop-blur-md py-2 border-b border-amber-200/80 relative">
       <div class="max-w-6xl mx-auto px-2.5 md:px-4 relative">
         <div class="bg-white p-1.5 md:p-2 shadow-sm border border-amber-200/80 relative">
@@ -808,124 +808,15 @@
     </div>
   </footer>
 
-  <!-- CARICAMENTO IN 4 PARTI (GLOBALE + CATALOGO + SOCI + STAFF) -->
+  <!-- CARICAMENTO IN 4 PARTI (CATALOGO + SOCI + STAFF + ROUTER) -->
   <script src="js/catalogo.js"></script>
   <script src="js/soci.js"></script>
   <script src="js/staff.js"></script>
   <script>
     (function() {
       const SEZIONI_PRINCIPALI = ['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'info', 'contatti', 'staff'];
-      let sezioneAttuale = 'home';
-      let sezionePrecedente = 'home';
-
-      function aggiornaCronologiaSezione(nuovaSezione) {
-        if (!nuovaSezione) return;
-        const pulita = String(nuovaSezione).replace(/^#/, '').toLowerCase();
-        if (pulita === 'gioco' || pulita === 'evento') {
-          if (sezioneAttuale && sezioneAttuale !== 'gioco' && sezioneAttuale !== 'evento') {
-            sezionePrecedente = sezioneAttuale;
-          }
-          sezioneAttuale = pulita;
-          return;
-        }
-        if (SEZIONI_PRINCIPALI.includes(pulita)) {
-          if (sezioneAttuale && sezioneAttuale !== pulita && sezioneAttuale !== 'gioco' && sezioneAttuale !== 'evento') {
-            sezionePrecedente = sezioneAttuale;
-          }
-          sezioneAttuale = pulita;
-          window.ultimaSezioneVisitata = pulita;
-        }
-      }
-
-      function aggiornaStatoVisivoNav(sezione) {
-        SEZIONI_PRINCIPALI.forEach(nome => {
-          const btn = document.getElementById('nav-' + nome);
-          if (!btn) return;
-          const attiva = nome === sezione;
-          btn.classList.toggle('bg-white', attiva);
-          btn.classList.toggle('text-orange-600', attiva);
-          btn.classList.toggle('font-bold', attiva);
-          btn.classList.toggle('shadow-sm', attiva);
-          btn.classList.toggle('text-amber-100', !attiva);
-          btn.classList.toggle('font-semibold', !attiva);
-        });
-
-        const searchBar = document.getElementById('stickySearchContainer');
-        if (searchBar) {
-          const mostraRicerca = (sezione === 'catalogo' || sezione === 'preferiti');
-          searchBar.classList.toggle('hidden', !mostraRicerca);
-        }
-      }
-
-      function mostraVistaEsatta(sezione) {
-        const mappaViste = {
-          home: 'viewHome',
-          catalogo: 'viewCatalogo',
-          galleria: 'viewGalleria',
-          preferiti: 'viewPreferiti',
-          registrazione: 'viewRegistrazione',
-          info: 'viewInfo',
-          contatti: 'viewContatti',
-          staff: 'viewStaff',
-          gioco: 'viewGioco',
-          evento: 'viewEvento'
-        };
-
-        Object.values(mappaViste).forEach(idVista => {
-          const el = document.getElementById(idVista);
-          if (el) el.classList.add('hidden');
-        });
-
-        const targetId = mappaViste[sezione] || 'viewHome';
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) targetEl.classList.remove('hidden');
-
-        if (mappaViste[sezione] && SEZIONI_PRINCIPALI.includes(sezione)) {
-          aggiornaStatoVisivoNav(sezione);
-        }
-      }
-
-      function avvolgiFunzioniNavigazione() {
-        if (typeof window.cambiaSezione === 'function' && !window.cambiaSezione.__giocaltaWrapped) {
-          const origCambiaSezione = window.cambiaSezione;
-          const wrappedCambiaSezione = function(sezione, ...rest) {
-            aggiornaCronologiaSezione(sezione);
-            const res = origCambiaSezione.apply(this, [sezione, ...rest]);
-            mostraVistaEsatta(sezione);
-            return res;
-          };
-          wrappedCambiaSezione.__giocaltaWrapped = true;
-          window.cambiaSezione = wrappedCambiaSezione;
-        }
-
-        if (typeof window.apriDettaglioGioco === 'function' && !window.apriDettaglioGioco.__giocaltaWrapped) {
-          const origApriGioco = window.apriDettaglioGioco;
-          const wrappedApriGioco = function(...args) {
-            if (sezioneAttuale && sezioneAttuale !== 'gioco') {
-              sezionePrecedente = sezioneAttuale;
-            }
-            sezioneAttuale = 'gioco';
-            const res = origApriGioco.apply(this, args);
-            mostraVistaEsatta('gioco');
-            return res;
-          };
-          wrappedApriGioco.__giocaltaWrapped = true;
-          window.apriDettaglioGioco = wrappedApriGioco;
-        }
-      }
-
-      document.addEventListener('click', function(e) {
-        const trigger = e.target.closest('[onclick*="apriDettaglioGioco"], [data-gioco], .scheda-gioco');
-        if (trigger && sezioneAttuale && sezioneAttuale !== 'gioco') {
-          sezionePrecedente = sezioneAttuale;
-        }
-      }, true);
-
-      window.addEventListener('load', avvolgiFunzioniNavigazione);
-      setTimeout(avvolgiFunzioniNavigazione, 200);
 
       window.filtraCatalogoDaGuida = function(opzioni) {
-        avvolgiFunzioniNavigazione();
         opzioni = opzioni || {};
         if (typeof window.azzeraFiltriModal === 'function') window.azzeraFiltriModal();
         const diffSelect = document.getElementById('difficultyFilter');
@@ -934,38 +825,38 @@
         if (opzioni.categoria && catSelect) catSelect.value = opzioni.categoria;
         if (typeof window.cambiaSezione === 'function') {
           window.cambiaSezione('catalogo');
-        } else {
-          aggiornaCronologiaSezione('catalogo');
-          mostraVistaEsatta('catalogo');
         }
         if (typeof window.applicaFiltri === 'function') window.applicaFiltri();
       };
 
       window.indietroDaSchedaGioco = function() {
-        avvolgiFunzioniNavigazione();
-        const destinazione = (sezionePrecedente && sezionePrecedente !== 'gioco')
-          ? sezionePrecedente
+        const destinazione = typeof window.getSezioneRitornoScheda === 'function'
+          ? window.getSezioneRitornoScheda()
           : 'catalogo';
-
-        sezioneAttuale = destinazione;
-        mostraVistaEsatta(destinazione);
-
-        if (destinazione === 'catalogo' && typeof window.applicaFiltri === 'function') {
-          try { window.applicaFiltri(); } catch (_) {}
+        if (typeof window.cambiaSezione === 'function') {
+          window.cambiaSezione(destinazione);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
       window.tornaIndietroEvento = function() {
-        avvolgiFunzioniNavigazione();
-        const destinazione = (sezionePrecedente && sezionePrecedente !== 'evento')
-          ? sezionePrecedente
+        const destinazione = typeof window.getSezioneRitornoScheda === 'function'
+          ? window.getSezioneRitornoScheda()
           : 'home';
-
-        sezioneAttuale = destinazione;
-        mostraVistaEsatta(destinazione);
+        if (typeof window.cambiaSezione === 'function') {
+          window.cambiaSezione(destinazione);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
+
+      window.addEventListener('hashchange', function() {
+        const h = window.location.hash.replace('#', '').toLowerCase();
+        if (h.startsWith('gioco=') && typeof window.mostraDettaglioGioco === 'function') {
+          window.mostraDettaglioGioco(h.replace('gioco=', '').trim(), true);
+        } else if (SEZIONI_PRINCIPALI.includes(h) && typeof window.cambiaSezione === 'function') {
+          window.cambiaSezione(h);
+        }
+      });
     })();
   </script>
 </body>
