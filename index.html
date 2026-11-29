@@ -2040,7 +2040,7 @@ let bannerFoto = urlFotoEvento
 
         card.innerHTML = `
           <div class="h-64 md:h-72 bg-slate-100 overflow-hidden relative">
-            <img src="escapeHtml(fotoGrid)"alt="{escapeHtml(ev.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+            <img src="${escapeHtml(fotoGrid)}"alt="{escapeHtml(ev.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30 group-hover:opacity-40 transition-opacity">
               <img src="logo-bianco.png" alt="Watermark" class="w-24 md:w-32 h-auto object-contain drop-shadow-lg" onerror="this.onerror=null; this.style.display='none';">
