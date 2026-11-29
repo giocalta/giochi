@@ -1,6 +1,6 @@
 (function() {
   const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1eDMtIft51K5Ur49-WCKUC7SYu_WkBEYOhq4Q/exec';
-  const STORAGE_STAFF_AUTH = 'giocalta_staff_auth_v1';
+  const STORAGE_STAFF_PWD = 'giocalta_staff_pwd_v1';
 
   function getStaffEndpoint() {
     return (
@@ -14,21 +14,21 @@
     );
   }
 
-  function getStaffToken() {
+  function getStaffPassword() {
     try {
-      return sessionStorage.getItem(STORAGE_STAFF_AUTH) || localStorage.getItem(STORAGE_STAFF_AUTH) || '';
+      return sessionStorage.getItem(STORAGE_STAFF_PWD) || localStorage.getItem(STORAGE_STAFF_PWD) || '';
     } catch (_) {
       return '';
     }
   }
 
-  function setStaffToken(token) {
+  function setStaffPassword(pwd) {
     try {
-      if (token) {
-        sessionStorage.setItem(STORAGE_STAFF_AUTH, token);
+      if (pwd) {
+        sessionStorage.setItem(STORAGE_STAFF_PWD, pwd);
       } else {
-        sessionStorage.removeItem(STORAGE_STAFF_AUTH);
-        localStorage.removeItem(STORAGE_STAFF_AUTH);
+        sessionStorage.removeItem(STORAGE_STAFF_PWD);
+        localStorage.removeItem(STORAGE_STAFF_PWD);
       }
     } catch (_) {}
   }
@@ -43,76 +43,42 @@
     box.classList.remove('hidden');
   }
 
-  async function chiamaBackendRaw(payload) {
+  async function chiamaGetStaff(action, extraParams) {
     const endpoint = getStaffEndpoint();
-    if (!endpoint) {
-      throw new Error('URL backend non configurato');
+    if (!endpoint) throw new Error('URL backend non configurato');
+    const params = new URLSearchParams(Object.assign({
+      action: action,
+      staffPassword: getStaffPassword()
+    }, extraParams || {}));
+    const url = endpoint + (endpoint.includes('?') ? '&' : '?') + params.toString();
+    const resp = await fetch(url);
+    const data = await resp.json();
+    if (data && (data.status === 'error' || data.success === false || data.error)) {
+      throw new Error(data.message || data.error || 'Errore richiesta');
     }
-    const token = getStaffToken();
+    return data;
+  }
+
+  async function chiamaPostStaff(payload) {
+    const endpoint = getStaffEndpoint();
+    if (!endpoint) throw new Error('URL backend non configurato');
     const body = Object.assign({}, payload, {
-      staffToken: token,
-      token: token,
-      password: payload.password || token
+      staffPassword: getStaffPassword()
     });
     const resp = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
     });
-    const text = await resp.text();
-    let data;
-    try {
-      data = JSON.parse(text);
-    } catch (_) {
-      throw new Error('Risposta non JSON dal backend: ' + text.slice(0, 140));
-    }
-    if (data && (data.success === false || data.ok === false || data.error)) {
-      const msgErr = data.error || data.message || 'Operazione non riuscita';
-      if (payload.action === 'staffLogin' || !/azione non valida|unknown action|action/i.test(msgErr)) {
-        throw new Error(msgErr);
-      }
+    const data = await resp.json();
+    if (data && (data.status === 'error' || data.success === false || data.error)) {
+      throw new Error(data.message || data.error || 'Operazione non riuscita');
     }
     return data;
-  }
-
-  async function chiamaBackend(payload) {
-    const data = await chiamaBackendRaw(payload);
-    if (data && (data.success === false || data.ok === false || data.error)) {
-      throw new Error(data.error || data.message || 'Operazione non riuscita');
-    }
-    return data;
-  }
-
-  function estraiArrayDaOggetto(obj, chiaviPossibili) {
-    if (!obj || typeof obj !== 'object') return [];
-    for (const k of chiaviPossibili) {
-      if (Array.isArray(obj[k])) return obj[k];
-    }
-    const subOggetti = [obj.overview, obj.data, obj.result, obj.payload].filter(Boolean);
-    for (const sub of subOggetti) {
-      if (typeof sub === 'object') {
-        for (const k of chiaviPossibili) {
-          if (Array.isArray(sub[k])) return sub[k];
-        }
-      }
-    }
-    return [];
-  }
-
-  function normalizzaOverview(rawData) {
-    const soci = estraiArrayDaOggetto(rawData, ['soci', 'elencoSoci', 'members', 'utenti']);
-    const noleggi = estraiArrayDaOggetto(rawData, ['noleggi', 'prestiti', 'prestitiAttivi', 'noleggiAttivi', 'loans']);
-    const sondaggi = estraiArrayDaOggetto(rawData, ['sondaggi', 'polls', 'surveys']);
-    return {
-      soci: soci,
-      noleggi: noleggi,
-      prestiti: noleggi,
-      sondaggi: sondaggi
-    };
   }
 
   function aggiornaVistaLoginStaff() {
-    const autenticato = Boolean(getStaffToken());
+    const autenticato = Boolean(getStaffPassword());
     const loginBox = document.getElementById('boxStaffLogin');
     const dashBox = document.getElementById('boxStaffDashboard');
     if (loginBox) loginBox.classList.toggle('hidden', autenticato);
@@ -134,45 +100,21 @@
       msg.classList.remove('hidden');
     }
 
-    const azioniLogin = ['staffLogin', 'loginStaff', 'verificaStaff', 'authStaff'];
-    let ultimoErrore = null;
-    let loginRiuscito = false;
-    let datiLogin = null;
-
-    for (const act of azioniLogin) {
-      try {
-        const res = await chiamaBackendRaw({ action: act, password: password });
-        if (res && (res.success === false || res.ok === false || res.error)) {
-          ultimoErrore = new Error(res.error || res.message || 'Password staff non valida.');
-          if (/password|credenzial|errat|invalid/i.test(ultimoErrore.message)) {
-            break;
-          }
-          continue;
-        }
-        loginRiuscito = true;
-        datiLogin = res;
-        break;
-      } catch (err) {
-        ultimoErrore = err;
-      }
-    }
-
     try {
-      if (!loginRiuscito) {
-        throw (ultimoErrore || new Error('Password staff non valida.'));
-      }
-      const tokenSalvato = (datiLogin && (datiLogin.token || datiLogin.staffToken)) || password;
-      setStaffToken(tokenSalvato);
+      setStaffPassword(password);
+      const data = await chiamaGetStaff('staffOverview', { staffPassword: password });
+      window.staffOverviewData = {
+        soci: Array.isArray(data.soci) ? data.soci : [],
+        noleggi: Array.isArray(data.noleggi) ? data.noleggi : [],
+        giochi: Array.isArray(data.giochi) ? data.giochi : []
+      };
       if (input) input.value = '';
       if (msg) msg.classList.add('hidden');
       aggiornaVistaLoginStaff();
-
-      if (datiLogin && (Array.isArray(datiLogin.soci) || Array.isArray(datiLogin.noleggi) || Array.isArray(datiLogin.prestiti) || datiLogin.overview)) {
-        window.staffOverviewData = normalizzaOverview(datiLogin);
-        aggiornaUiDaOverview();
-      }
-      await window.caricaStaffOverview();
+      aggiornaUiDaOverview();
     } catch (err) {
+      setStaffPassword('');
+      aggiornaVistaLoginStaff();
       if (msg) {
         msg.className = 'text-center text-xs font-bold p-3 rounded bg-rose-50 text-rose-700 border border-rose-200';
         msg.textContent = err.message || 'Password staff non valida.';
@@ -184,7 +126,8 @@
   };
 
   window.eseguiLogoutStaff = function() {
-    setStaffToken('');
+    setStaffPassword('');
+    window.staffOverviewData = null;
     aggiornaVistaLoginStaff();
   };
 
@@ -235,12 +178,9 @@
     if (!container) return;
 
     const overview = window.staffOverviewData || {};
-    let lista = Array.isArray(overview.noleggi) ? overview.noleggi : (Array.isArray(overview.prestiti) ? overview.prestiti : []);
+    let lista = Array.isArray(overview.noleggi) ? overview.noleggi : [];
     if (soloNoleggiatiAttivo) {
-      lista = lista.filter(n => {
-        const stato = String(n.stato || n.status || '').toLowerCase();
-        return !stato.includes('restit') && stato !== 'chiuso' && stato !== 'concluso';
-      });
+      lista = lista.filter(n => String(n.stato || '').toLowerCase() !== 'restituito');
     }
 
     if (contatore) {
@@ -253,11 +193,12 @@
     }
 
     container.innerHTML = lista.map((n, idx) => {
-      const id = n.id ?? n.riga ?? (idx + 1);
-      const socio = n.socio || n.email || n.nomeSocio || n.nome || 'Socio';
-      const gioco = n.gioco || n.titolo || n.nomeGioco || 'Gioco';
-      const dataPrestito = n.data || n.dataPrestito || n.data_prestito || '';
-      const stato = n.stato || n.status || 'In corso';
+      const riga = n.riga ?? (idx + 2);
+      const socio = n.socio || 'Socio';
+      const gioco = n.gioco || 'Gioco';
+      const dataPrestito = n.data || '';
+      const stato = n.stato || 'In corso';
+      const isRestituito = String(stato).toLowerCase() === 'restituito';
       return `
         <div class="p-3 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -266,8 +207,8 @@
             ${dataPrestito ? `<span class="text-[11px] text-slate-500 ml-2">(${dataPrestito})</span>` : ''}
           </div>
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900">${stato}</span>
-            <button type="button" onclick="chiudiNoleggioStaff('${String(id).replace(/'/g, "\\'")}', '${String(gioco).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Segna Rientrato</button>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isRestituito ? 'bg-slate-200 text-slate-700' : 'bg-amber-100 text-amber-900'}">${stato}</span>
+            ${!isRestituito ? `<button type="button" onclick="chiudiNoleggioStaff(${riga}, '${String(gioco).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Segna Rientrato</button>` : ''}
           </div>
         </div>
       `;
@@ -283,7 +224,7 @@
     if (!socio || !gioco) return;
 
     try {
-      await chiamaBackend({
+      await chiamaPostStaff({
         action: 'assegnaNoleggio',
         socio: socio,
         gioco: gioco,
@@ -298,12 +239,13 @@
     }
   };
 
-  window.chiudiNoleggioStaff = async function(id, gioco) {
+  window.chiudiNoleggioStaff = async function(riga, gioco) {
     try {
-      await chiamaBackend({
+      await chiamaPostStaff({
         action: 'chiudiNoleggio',
-        id: id,
-        gioco: gioco
+        riga: riga,
+        gioco: gioco,
+        aggiornaDisponibilita: true
       });
       mostraFeedback('Rientro registrato per "' + gioco + '".', false);
       await window.caricaStaffOverview();
@@ -321,9 +263,9 @@
     const filtroStato = (document.getElementById('staffFiltroStatoSocio')?.value || '').toLowerCase().trim();
 
     const filtrati = soci.filter(s => {
-      const nome = String(s.nome || s.nomeCognome || s.nominativo || '').toLowerCase();
-      const email = String(s.email || s.mail || '').toLowerCase();
-      const stato = String(s.stato || s.status || '').toLowerCase();
+      const nome = String(s.nome || '').toLowerCase();
+      const email = String(s.email || '').toLowerCase();
+      const stato = String(s.stato || '').toLowerCase();
       const okTesto = !filtroTesto || nome.includes(filtroTesto) || email.includes(filtroTesto);
       const okStato = !filtroStato || stato.includes(filtroStato);
       return okTesto && okStato;
@@ -335,18 +277,18 @@
     }
 
     container.innerHTML = filtrati.map((s, idx) => {
-      const riga = s.riga ?? s.row ?? s.id ?? (idx + 2);
-      const nome = s.nome || s.nomeCognome || s.nominativo || 'Socio';
-      const email = s.email || s.mail || '';
-      const telefono = s.telefono || s.cellulare || s.whatsapp || '';
-      const stato = s.stato || s.status || 'Registrato';
+      const riga = s.riga ?? (idx + 2);
+      const nome = s.nome || 'Socio';
+      const email = s.email || '';
+      const telefono = s.telefono || '';
+      const stato = s.stato || 'Attivo';
       return `
         <div class="p-3 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div class="font-black text-slate-900">${nome} <span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-800 ml-1">${stato}</span></div>
             <div class="text-[11px] text-slate-600">${email}${telefono ? ' • ' + telefono : ''}</div>
           </div>
-          <button type="button" onclick="apriModificaSocioStaff('${riga}', '${String(nome).replace(/'/g, "\\'")}', '${String(email).replace(/'/g, "\\'")}', '${String(telefono).replace(/'/g, "\\'")}', '${String(stato).replace(/'/g, "\\'")}')" class="px-3 py-1 rounded bg-slate-900 text-white font-bold text-[11px] self-start sm:self-center">Modifica</button>
+          <button type="button" onclick="apriModificaSocioStaff(${riga}, '${String(nome).replace(/'/g, "\\'")}', '${String(email).replace(/'/g, "\\'")}', '${String(telefono).replace(/'/g, "\\'")}', '${String(stato).replace(/'/g, "\\'")}')" class="px-3 py-1 rounded bg-slate-900 text-white font-bold text-[11px] self-start sm:self-center">Modifica</button>
         </div>
       `;
     }).join('');
@@ -370,15 +312,15 @@
 
   window.salvaModificaSocioStaff = async function(event) {
     if (event) event.preventDefault();
-    const riga = document.getElementById('editSocioRiga')?.value;
+    const riga = Number(document.getElementById('editSocioRiga')?.value);
     const nome = (document.getElementById('editSocioNome')?.value || '').trim();
     const email = (document.getElementById('editSocioEmail')?.value || '').trim();
     const telefono = (document.getElementById('editSocioTelefono')?.value || '').trim();
     const stato = (document.getElementById('editSocioStato')?.value || 'Attivo').trim();
 
     try {
-      await chiamaBackend({
-        action: 'aggiornaSocio',
+      await chiamaPostStaff({
+        action: 'modificaSocio',
         riga: riga,
         nome: nome,
         email: email,
@@ -393,19 +335,10 @@
     }
   };
 
-  function estraiListaSondaggi(overview) {
-    if (!overview) return [];
-    if (Array.isArray(overview.sondaggi)) return overview.sondaggi;
-    if (overview.data && Array.isArray(overview.data.sondaggi)) return overview.data.sondaggi;
-    if (Array.isArray(window.sondaggiCache)) return window.sondaggiCache;
-    return [];
-  }
-
   window.renderStaffSondaggi = function(lista) {
     const container = document.getElementById('staffSondaggiLista');
     if (!container) return;
-
-    const items = Array.isArray(lista) ? lista : estraiListaSondaggi(window.staffOverviewData);
+    const items = Array.isArray(lista) ? lista : (window.sondaggiCache || []);
     window.sondaggiCache = items;
 
     if (!items.length) {
@@ -413,34 +346,13 @@
       return;
     }
 
-    container.innerHTML = items.map((s, idx) => {
-      const id = s.id ?? s.ID ?? s.riga ?? (idx + 1);
-      const titolo = s.titolo || s.domanda || s.title || ('Sondaggio #' + id);
-      const statoRaw = String(s.stato || s.status || (s.attivo === false ? 'chiuso' : 'attivo')).toLowerCase();
-      const isChiuso = statoRaw.includes('chius') || statoRaw === 'no' || statoRaw === 'false';
-      const nuovoStato = isChiuso ? 'Attivo' : 'Chiuso';
-      const opzioni = [s.opz1 || s.opzione1, s.opz2 || s.opzione2, s.opz3 || s.opzione3, s.opz4 || s.opzione4]
-        .filter(Boolean);
-
+    container.innerHTML = items.map(s => {
+      const titolo = s.titolo || 'Sondaggio';
+      const opzioni = Array.isArray(s.opzioni) ? s.opzioni.map(o => `${o.testo} (${o.voti || 0})`).join(' • ') : '';
       return `
-        <div class="p-3.5 border border-amber-200/80 bg-amber-50/30 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-black text-slate-900">${titolo}</span>
-              <span class="px-2 py-0.5 text-[10px] font-black rounded ${isChiuso ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-800'}">
-                ${isChiuso ? 'CHIUSO' : 'ATTIVO'}
-              </span>
-            </div>
-            ${opzioni.length ? `<p class="text-[11px] text-slate-600">Opzioni: ${opzioni.join(' • ')}</p>` : ''}
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="toggleStatoSondaggioStaff('${String(id).replace(/'/g, "\\'")}', '${nuovoStato}')" class="px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-950 text-white font-bold text-[11px]">
-              ${isChiuso ? 'Riapri' : 'Chiudi'}
-            </button>
-            <button type="button" onclick="eliminaSondaggioStaff('${String(id).replace(/'/g, "\\'")}', '${String(titolo).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px]">
-              Elimina
-            </button>
-          </div>
+        <div class="p-3.5 border border-amber-200/80 bg-amber-50/30 rounded space-y-1">
+          <div class="font-black text-slate-900">${titolo}</div>
+          ${opzioni ? `<p class="text-[11px] text-slate-600">${opzioni}</p>` : ''}
         </div>
       `;
     }).join('');
@@ -452,79 +364,42 @@
       container.innerHTML = '<p class="text-slate-400 py-2">Caricamento sondaggi...</p>';
     }
     try {
-      const endpoint = getStaffEndpoint();
-      if (!endpoint) {
-        window.renderStaffSondaggi([]);
-        return;
-      }
-      const res = await fetch(endpoint + (endpoint.includes('?') ? '&' : '?') + 'action=getSondaggi');
-      const data = await res.json();
-      const lista = Array.isArray(data) ? data : (data.sondaggi || data.items || []);
+      const data = await chiamaGetStaff('getSondaggi');
+      const lista = Array.isArray(data) ? data : [];
       window.renderStaffSondaggi(lista);
-    } catch (_) {
-      window.renderStaffSondaggi();
+    } catch (err) {
+      if (container) container.innerHTML = '<p class="text-rose-600 py-2">' + err.message + '</p>';
     }
   };
 
   window.gestisciCreaSondaggio = async function(event) {
     if (event) event.preventDefault();
     const titolo = (document.getElementById('sondaggioTitolo')?.value || '').trim();
-    const opz1 = (document.getElementById('sondaggioOpz1')?.value || '').trim();
-    const opz2 = (document.getElementById('sondaggioOpz2')?.value || '').trim();
-    const opz3 = (document.getElementById('sondaggioOpz3')?.value || '').trim();
-    const opz4 = (document.getElementById('sondaggioOpz4')?.value || '').trim();
+    const opzioni = [
+      (document.getElementById('sondaggioOpz1')?.value || '').trim(),
+      (document.getElementById('sondaggioOpz2')?.value || '').trim(),
+      (document.getElementById('sondaggioOpz3')?.value || '').trim(),
+      (document.getElementById('sondaggioOpz4')?.value || '').trim()
+    ].filter(Boolean);
     const sfondo = (document.getElementById('sondaggioSfondo')?.value || '').trim();
     const trasparenza = (document.getElementById('sondaggioTrasparenza')?.value || '').trim();
 
-    if (!titolo || !opz1 || !opz2) return;
+    if (!titolo || opzioni.length < 2) return;
 
     try {
-      await chiamaBackend({
+      await chiamaPostStaff({
         action: 'creaSondaggio',
         titolo: titolo,
-        opz1: opz1,
-        opz2: opz2,
-        opz3: opz3,
-        opz4: opz4,
+        opzioni: opzioni,
         sfondo: sfondo,
         trasparenza: trasparenza
       });
       mostraFeedback('Sondaggio pubblicato con successo.', false);
       if (event.target) event.target.reset();
       await window.caricaSondaggiStaff();
-      if (typeof window.caricaSondaggiHome === 'function') window.caricaSondaggiHome();
+      if (typeof window.caricaSondaggi === 'function') window.caricaSondaggi();
     } catch (err) {
       mostraFeedback('Errore creazione sondaggio: ' + err.message, true);
-    }
-  };
-
-  window.toggleStatoSondaggioStaff = async function(id, nuovoStato) {
-    try {
-      await chiamaBackend({
-        action: 'aggiornaStatoSondaggio',
-        id: id,
-        stato: nuovoStato
-      });
-      mostraFeedback('Stato sondaggio aggiornato a: ' + nuovoStato, false);
-      await window.caricaSondaggiStaff();
-      if (typeof window.caricaSondaggiHome === 'function') window.caricaSondaggiHome();
-    } catch (err) {
-      mostraFeedback('Errore aggiornamento sondaggio: ' + err.message, true);
-    }
-  };
-
-  window.eliminaSondaggioStaff = async function(id, titolo) {
-    if (!confirm('Vuoi eliminare il sondaggio "' + titolo + '"?')) return;
-    try {
-      await chiamaBackend({
-        action: 'eliminaSondaggio',
-        id: id
-      });
-      mostraFeedback('Sondaggio eliminato.', false);
-      await window.caricaSondaggiStaff();
-      if (typeof window.caricaSondaggiHome === 'function') window.caricaSondaggiHome();
-    } catch (err) {
-      mostraFeedback('Errore eliminazione sondaggio: ' + err.message, true);
     }
   };
 
@@ -538,12 +413,12 @@
       titolo: (document.getElementById('eventoTitolo')?.value || '').trim(),
       tipo: (document.getElementById('eventoTipo')?.value || '').trim(),
       descrizione: (document.getElementById('eventoDescrizione')?.value || '').trim(),
-      foto: (document.getElementById('eventoFoto')?.value || '').trim(),
+      fotoHome: (document.getElementById('eventoFoto')?.value || '').trim(),
       altreFoto: (document.getElementById('eventoAltreFoto')?.value || '').trim(),
-      galleria: Boolean(document.getElementById('eventoGalleria')?.checked)
+      mostraInGalleria: Boolean(document.getElementById('eventoGalleria')?.checked) ? 'SI' : 'NO'
     };
     try {
-      await chiamaBackend(payload);
+      await chiamaPostStaff(payload);
       mostraFeedback('Evento aggiunto in agenda.', false);
       if (event.target) event.target.reset();
     } catch (err) {
@@ -562,9 +437,10 @@
 
   window.gestisciSalvaGioco = async function(event) {
     if (event) event.preventDefault();
+    const titoloOriginale = (document.getElementById('giocoModificaTitoloOriginale')?.value || '').trim();
     const payload = {
-      action: 'salvaGioco',
-      titoloOriginale: (document.getElementById('giocoModificaTitoloOriginale')?.value || '').trim(),
+      action: titoloOriginale ? 'modificaGioco' : 'aggiungiGioco',
+      titoloOriginale: titoloOriginale,
       idFisso: (document.getElementById('giocoIdFisso')?.value || '').trim(),
       titolo: (document.getElementById('giocoTitolo')?.value || '').trim(),
       tipo: (document.getElementById('giocoTipo')?.value || '').trim(),
@@ -583,7 +459,7 @@
       descrizione: (document.getElementById('giocoDescrizione')?.value || '').trim()
     };
     try {
-      await chiamaBackend(payload);
+      await chiamaPostStaff(payload);
       mostraFeedback('Gioco salvato correttamente.', false);
       window.resetFormGiocoStaff();
       await window.caricaStaffOverview();
@@ -595,9 +471,9 @@
   window.renderStaffGiochiLista = function() {
     const container = document.getElementById('staffGiochiLista');
     if (!container) return;
-    const giochi = Array.isArray(window.giochiData) ? window.giochiData : (Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : []);
+    const giochi = Array.isArray(window.giochiData) ? window.giochiData : [];
     const filtro = (document.getElementById('staffFiltroGiochiInput')?.value || '').toLowerCase().trim();
-    const filtrati = giochi.filter(g => !filtro || String(g.titolo || g.nome || '').toLowerCase().includes(filtro));
+    const filtrati = giochi.filter(g => !filtro || String(g.titolo || '').toLowerCase().includes(filtro));
 
     if (!filtrati.length) {
       container.innerHTML = '<p class="text-slate-400 py-2">Nessun gioco in elenco.</p>';
@@ -605,8 +481,8 @@
     }
 
     container.innerHTML = filtrati.slice(0, 60).map(g => {
-      const titolo = g.titolo || g.nome || '';
-      const disp = g.disponibile === false || String(g.disponibile).toUpperCase() === 'NO' ? 'NO' : 'SI';
+      const titolo = g.titolo || '';
+      const disp = g.disponibile === false ? 'NO' : 'SI';
       return `
         <div class="p-2.5 border border-amber-200/70 bg-white rounded flex items-center justify-between gap-2">
           <div>
@@ -620,22 +496,22 @@
   };
 
   window.caricaGiocoInFormStaff = function(titolo) {
-    const giochi = Array.isArray(window.giochiData) ? window.giochiData : (Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : []);
-    const g = giochi.find(item => (item.titolo || item.nome) === titolo);
+    const giochi = Array.isArray(window.giochiData) ? window.giochiData : [];
+    const g = giochi.find(item => item.titolo === titolo);
     if (!g) return;
-    document.getElementById('giocoModificaTitoloOriginale').value = g.titolo || g.nome || '';
-    document.getElementById('giocoTitolo').value = g.titolo || g.nome || '';
-    document.getElementById('giocoTipo').value = g.tipo || g.genere || '';
-    document.getElementById('giocoPersone').value = g.persone || g.giocatori || '';
-    document.getElementById('giocoTempo').value = g.tempo || g.durata || '';
+    document.getElementById('giocoModificaTitoloOriginale').value = g.titolo || '';
+    document.getElementById('giocoTitolo').value = g.titolo || '';
+    document.getElementById('giocoTipo').value = g.tipo || '';
+    document.getElementById('giocoPersone').value = g.persone || '';
+    document.getElementById('giocoTempo').value = g.tempo || '';
     document.getElementById('giocoDifficolta').value = g.difficolta || '';
     document.getElementById('giocoEta').value = g.eta || '';
     document.getElementById('giocoVoto').value = g.voto || '';
-    document.getElementById('giocoPeso').value = g.peso || '';
-    document.getElementById('giocoFoto').value = g.foto || g.immagine || '';
+    document.getElementById('giocoPeso').value = g.peso ? String(g.peso).replace(/\s*\/\s*5$/, '') : '';
+    document.getElementById('giocoFoto').value = g.foto || '';
     document.getElementById('giocoTutorial').value = g.tutorial || '';
     document.getElementById('giocoDescrizione').value = g.descrizione || '';
-    document.getElementById('titoloFormGiocoStaff').textContent = 'Modifica Gioco: ' + (g.titolo || g.nome);
+    document.getElementById('titoloFormGiocoStaff').textContent = 'Modifica Gioco: ' + g.titolo;
   };
 
   window.gestisciAggiornaDisponibilita = async function(event) {
@@ -645,10 +521,10 @@
     if (!titolo) return;
 
     try {
-      await chiamaBackend({
-        action: 'aggiornaDisponibilita',
-        titolo: titolo,
-        disponibile: disponibile ? 'SI' : 'NO'
+      await chiamaPostStaff({
+        action: 'aggiornaStatoGioco',
+        gioco: titolo,
+        disponibile: disponibile
       });
       mostraFeedback('Disponibilità aggiornata per "' + titolo + '".', false);
       if (event.target) event.target.reset();
@@ -659,14 +535,13 @@
   };
 
   function aggiornaUiDaOverview() {
-    const overview = window.staffOverviewData || { soci: [], noleggi: [], prestiti: [], sondaggi: [] };
+    const overview = window.staffOverviewData || { soci: [], noleggi: [] };
     const nSoci = Array.isArray(overview.soci) ? overview.soci.length : 0;
-    const nNoleggi = Array.isArray(overview.noleggi) ? overview.noleggi.length : (Array.isArray(overview.prestiti) ? overview.prestiti.length : 0);
-    const nSondaggi = Array.isArray(overview.sondaggi) ? overview.sondaggi.length : 0;
+    const nNoleggi = Array.isArray(overview.noleggi) ? overview.noleggi.length : 0;
 
     const summaryEl = document.getElementById('staffStatsSummary');
     if (summaryEl) {
-      summaryEl.textContent = 'Soci: ' + nSoci + ' • Prestiti: ' + nNoleggi + ' • Sondaggi: ' + nSondaggi;
+      summaryEl.textContent = 'Soci: ' + nSoci + ' • Prestiti: ' + nNoleggi;
     }
 
     const dlSoci = document.getElementById('listaSociSuggest');
@@ -677,50 +552,32 @@
     }
 
     const dlGiochi = document.getElementById('listaGiochiSuggest');
-    const giochi = Array.isArray(window.giochiData) ? window.giochiData : (Array.isArray(window.giochiCatalogo) ? window.giochiCatalogo : []);
+    const giochi = Array.isArray(window.giochiData) ? window.giochiData : [];
     if (dlGiochi && giochi.length) {
       dlGiochi.innerHTML = giochi
-        .map(g => `<option value="${g.titolo || g.nome || ''}"></option>`)
+        .map(g => `<option value="${g.titolo || ''}"></option>`)
         .join('');
     }
 
     window.renderStaffNoleggi();
     window.renderStaffSoci();
-    window.renderStaffSondaggi(overview.sondaggi);
     window.renderStaffGiochiLista();
   }
 
   window.caricaStaffOverview = async function() {
     aggiornaVistaLoginStaff();
-    if (!getStaffToken()) return;
+    if (!getStaffPassword()) return;
 
-    const azioniOverview = ['staffOverview', 'getStaffOverview', 'caricaStaffOverview', 'getStaffData', 'overview'];
-    let trovata = null;
-    let ultimoErrore = null;
-
-    for (const act of azioniOverview) {
-      try {
-        const res = await chiamaBackendRaw({ action: act });
-        if (res && (res.success === false || res.ok === false || res.error)) {
-          ultimoErrore = new Error(res.error || res.message || 'Errore overview');
-          continue;
-        }
-        const norm = normalizzaOverview(res);
-        trovata = norm;
-        if (norm.soci.length > 0 || norm.noleggi.length > 0 || norm.sondaggi.length > 0) {
-          break;
-        }
-      } catch (err) {
-        ultimoErrore = err;
-      }
-    }
-
-    if (trovata) {
-      window.staffOverviewData = trovata;
+    try {
+      const data = await chiamaGetStaff('staffOverview');
+      window.staffOverviewData = {
+        soci: Array.isArray(data.soci) ? data.soci : [],
+        noleggi: Array.isArray(data.noleggi) ? data.noleggi : [],
+        giochi: Array.isArray(data.giochi) ? data.giochi : []
+      };
       aggiornaUiDaOverview();
-    } else if (ultimoErrore) {
-      mostraFeedback('Errore caricamento dati staff: ' + ultimoErrore.message, true);
-      window.caricaSondaggiStaff();
+    } catch (err) {
+      mostraFeedback('Errore caricamento dati staff: ' + err.message, true);
     }
   };
 
@@ -728,7 +585,7 @@
 
   window.addEventListener('load', function() {
     aggiornaVistaLoginStaff();
-    if (getStaffToken()) {
+    if (getStaffPassword()) {
       window.caricaStaffOverview();
     }
   });
