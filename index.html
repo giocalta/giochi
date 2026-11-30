@@ -3844,16 +3844,12 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
       : window.getLinkSezioneGiocalta('catalogo');
     const testo = 'Scopri "' + titoloGioco + '" su GIOCALTA';
 
-    if (navigator.share) {
-      navigator.share({
-        title: 'GIOCALTA - ' + titoloGioco,
-        text: testo,
-        url: linkCondivisione
-      }).catch(function(err) {
-        if (!err || err.name !== 'AbortError') {
-          window.apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
-        }
-      });
+    window.apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
+  };
+
+  window.condividiPaginaGioco = function(idGioco, titoloGioco) {
+    window.condividiGiocoGiocalta(idGioco);
+  };
     } else {
       window.apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
     }
