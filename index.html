@@ -3834,12 +3834,14 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     `;
   };
 
- window.condividiGiocoGiocalta = function(idGioco, event) {
+window.condividiGiocoGiocalta = function(idGioco, event) {
     if (event) event.stopPropagation();
     const gioco = (Array.isArray(window.giochiData) && window.giochiData.find(g => g.id === idGioco)) || getGiocoCorrente_();
-    const titoloGioco = gioco.titolo || 'GIOCALTA';
-    const idPulito = gioco.id || idGioco;
-    const linkCondivisione = idPulito ? window.getLinkSezioneGiocalta('gioco=' + encodeURIComponent(idPulito)) : window.getLinkSezioneGiocalta('catalogo');
+    const idPulito = (gioco && gioco.id) ? gioco.id : idGioco;
+    const titoloGioco = (gioco && gioco.titolo) ? gioco.titolo : 'GIOCALTA';
+    const linkCondivisione = idPulito
+      ? window.getLinkSezioneGiocalta('gioco=' + encodeURIComponent(idPulito))
+      : window.getLinkSezioneGiocalta('catalogo');
     const testo = 'Scopri "' + titoloGioco + '" su GIOCALTA';
 
     if (navigator.share) {
@@ -3856,6 +3858,23 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
       window.apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
     }
   };
+
+  window.condividiPaginaGioco = function(idGioco, titoloGioco) {
+    window.condividiGiocoGiocalta(idGioco);
+  };
+
+  const origMostraDettaglio = window.mostraDettaglioGioco;
+  if (typeof origMostraDettaglio === 'function') {
+    window.mostraDettaglioGioco = function(idGioco, scrollInCima) {
+      origMostraDettaglio.apply(this, arguments);
+      if (idGioco) {
+        const nuovoHash = '#gioco=' + encodeURIComponent(idGioco);
+        if (window.location.hash !== nuovoHash) {
+          history.replaceState({ vista: 'dettaglio', giocoId: idGioco }, '', nuovoHash);
+        }
+      }
+    };
+  }
 
   function assicuraPulsanteCondividi_() {
     const container = document.getElementById('dettaglioGiocoContainer');
