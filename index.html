@@ -2406,17 +2406,21 @@ function condividiGiocoGiocalta(idGioco, event) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(testoCompleto).catch(function() {});
         }
-        if (navigator.share) {
-          navigator.share({
-            title: nomeSocial + ' - GIOCALTA',
-            text: testoCompleto,
-            url: link
-          }).catch(function(err) {
-            if (!err || err.name !== 'AbortError') {
-              alert('Testo e link copiati! Aprirà ' + nomeSocial + ': incolla dove vuoi condividere.');
-              window.open(urlSocial, '_blank', 'noopener,noreferrer');
-            }
-          });
+       if (navigator.share) {
+  navigator.share({
+    title: nomeSocial + ' - GIOCALTA',
+    text: testoCompleto,
+    url: link
+  }).catch(function(err) {
+    if (!err || err.name !== 'AbortError') {
+      alert('Testo e link copiati! Aprirà ' + nomeSocial + ': incolla dove vuoi condividere.');
+      window.open(urlSocial, '_blank', 'noopener,noreferrer');
+    }
+  });
+} else {
+  alert('Testo e link copiati! Aprirà ' + nomeSocial + ': incolla dove vuoi condividere.');
+  window.open(urlSocial, '_blank', 'noopener,noreferrer');
+}
         } else {
           alert('Testo e link copiati! Aprirà ' + nomeSocial + ': incolla dove vuoi condividere.');
           window.open(urlSocial, '_blank', 'noopener,noreferrer');
