@@ -946,32 +946,48 @@
       </div>
     </div>
 
-   <!-- SEZIONE 2: INFO & REGOLAMENTO -->
+  <!-- SEZIONE 2: INFO & REGOLAMENTO -->
     <div id="viewInfo" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
       <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
-        <div>
-          <h2 class="text-2xl font-black text-slate-900 mb-2">Info: Scegliere e Restituire il Gioco</h2>
-          <p class="text-xs md:text-sm text-slate-600">In <strong>GIOCALTA</strong> trovi giochi da tavolo curati con attenzione: segui questi consigli per scegliere il titolo giusto e restituirlo completo e pulito.</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-amber-100 pb-4">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 mb-2">
+              Guida GIOCALTA
+            </span>
+            <h2 class="text-2xl font-black text-slate-900">Info & Regolamento Noleggio</h2>
+            <p class="text-xs md:text-sm text-slate-600 mt-1">Benvenuti in <strong>GIOCALTA</strong> a Caltagirone: ecco come scegliere il gioco adatto alla serata e come controllarlo per restituirlo completo e pulito.</p>
+          </div>
+          <button onclick="apriCatalogoPuro()" class="bg-amber-50 hover:bg-amber-100 text-slate-900 border border-amber-200 font-bold px-4 py-2.5 text-xs transition-all shrink-0">
+            Sfoglia il Catalogo ➔
+          </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="bg-amber-50/70 p-5 border border-amber-100 space-y-3">
-            <h3 class="font-extrabold text-slate-900 text-sm">🎲 Come scegliere il gioco</h3>
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🎲</span>
+              <h3 class="font-extrabold text-slate-900 text-sm">Come Scegliere il Gioco</h3>
+            </div>
+            <p class="text-slate-600 leading-relaxed">Incrocia questi parametri prima di prenotare così la partita fila liscia fin dal primo minuto:</p>
             <ul class="space-y-2 text-slate-700 leading-relaxed list-disc pl-4">
-              <li><strong>Giocatori ed età:</strong> verifica in quanti siete al tavolo e se ci sono bambini o persone alle prime armi.</li>
-              <li><strong>Durata della partita:</strong> scegli una durata adatta al tempo reale che avete (partita rapida, media o lunga).</li>
-              <li><strong>Complessità e genere:</strong> punta su party game o titoli agili per serate conviviali, oppure su giochi più strutturati per strategia o deduzione.</li>
-              <li><strong>Disponibilità:</strong> controlla nel catalogo che il titolo risulti disponibile prima di richiedere il noleggio.</li>
+              <li><strong>Giocatori ed età:</strong> controlla il numero ideale di partecipanti e se al tavolo ci sono bambini o giocatori alle prime armi.</li>
+              <li><strong>Durata reale:</strong> scegli un titolo in linea con il tempo che avete a disposizione (partita veloce, media o serata lunga).</li>
+              <li><strong>Stile e peso:</strong> preferisci giochi leggeri e immediati per serate in compagnia, oppure titoli più profondi per strategia e deduzione.</li>
+              <li><strong>Disponibilità:</strong> verifica che il gioco risulti disponibile prima di inviare la richiesta.</li>
             </ul>
           </div>
 
           <div class="bg-amber-50/70 p-5 border border-amber-100 space-y-3">
-            <h3 class="font-extrabold text-slate-900 text-sm">✨ Controllo per restituirlo completo e pulito</h3>
+            <div class="flex items-center gap-2">
+              <span class="text-xl">✨</span>
+              <h3 class="font-extrabold text-slate-900 text-sm">Restituzione Completa e Pulita</h3>
+            </div>
+            <p class="text-slate-600 leading-relaxed">Prima della riconsegna fai un controllo rapido così il gioco resta pronto per il prossimo tavolo:</p>
             <ul class="space-y-2 text-slate-700 leading-relaxed list-disc pl-4">
-              <li><strong>Superficie asciutta e pulita:</strong> tieni cibo, unto, bevande e liquidi lontani da carte, plance, tabelloni e fustelle.</li>
-              <li><strong>Conta tutti i pezzi:</strong> prima di chiudere la scatola, controlla sul tavolo e per terra pedine, dadi, carte, segnalini e gettoni.</li>
-              <li><strong>Riordino nella scatola:</strong> riponi carte e componenti nei rispettivi scomparti o bustine senza schiacciare nulla quando chiudi il coperchio.</li>
-              <li><strong>Segnalazione rapida:</strong> se trovi un componente rovinato o incompleto, avvisaci subito così possiamo sistemarlo per il prossimo turno.</li>
+              <li><strong>Tavolo pulito e asciutto:</strong> evita cibi unti, briciole, bevande e liquidi vicino a carte, plance, tabelloni e fustelle.</li>
+              <li><strong>Conteggio componenti:</strong> raccogli pedine, dadi, carte, segnalini e gettoni dal tavolo e dal pavimento prima di chiudere.</li>
+              <li><strong>Ordine nella scatola:</strong> riponi mazzi e pezzi nei rispettivi scomparti o bustine senza forzare o schiacciare il coperchio.</li>
+              <li><strong>Segnalazione tempestiva:</strong> se noti un pezzo mancante o danneggiato, avvisaci subito così lo sistemiamo.</li>
             </ul>
           </div>
         </div>
@@ -982,6 +998,9 @@
     <div id="viewContatti" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
       <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
         <div>
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 mb-2">
+            Sede GIOCALTA
+          </span>
           <h2 class="text-2xl font-black text-slate-900 mb-2">Contatti & Dove Siamo</h2>
           <p class="text-xs md:text-sm text-slate-600">Hai dubbi su un titolo, vuoi consigli per una serata o vuoi prenotare un noleggio a Caltagirone?</p>
         </div>
@@ -990,9 +1009,9 @@
           <div class="bg-amber-50/50 p-5 border border-amber-100 space-y-3">
             <h3 class="font-extrabold text-slate-800 text-base">GIOCALTA</h3>
             <p class="text-slate-600"><strong>📍 Sede:</strong> Via San Domenico Savio, Caltagirone (CT)</p>
-            <p class="text-slate-600"><strong>📱 WhatsApp:</strong> +39 329 224 2750</p>
+            <p class="text-slate-600"><strong>📱 WhatsApp / Tel:</strong> +39 333 345 5179</p>
             <div class="pt-2 flex flex-wrap gap-2">
-              <a href="https://wa.me/393292242750" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 text-xs shadow transition-all">
+              <a href="https://wa.me/393333455179" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 text-xs shadow transition-all">
                 💬 Scrivici su WhatsApp
               </a>
               <a href="https://www.google.com/maps/search/?api=1&query=Via+San+Domenico+Savio,+Caltagirone+CT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-slate-800 border border-amber-200 font-bold px-3.5 py-2.5 text-xs transition-all">
@@ -1004,7 +1023,7 @@
           <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col justify-between space-y-4">
             <div>
               <h3 class="font-extrabold text-slate-800 text-base mb-1">Orari & Disponibilità</h3>
-              <p class="text-slate-600 text-xs leading-relaxed">Ritiri, consegne e sessioni di gioco in Via San Domenico Savio si concordano direttamente su WhatsApp in base alla disponibilità del momento.</p>
+              <p class="text-slate-600 text-xs leading-relaxed">Ritiri, consegne e sessioni di gioco in Via San Domenico Savio si concordano direttamente al +39 333 345 5179 in base alla disponibilità del momento.</p>
             </div>
             <button onclick="apriCatalogoPuro()" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-4 text-xs transition-all">
               Torna al Catalogo ➔
@@ -1023,6 +1042,7 @@
         </div>
       </div>
     </div>
+    
     <!-- SEZIONE 4: SCHEDA DETTAGLIO GIOCO -->
     <div id="viewGioco" class="hidden max-w-4xl mx-auto">
       <button onclick="tornaAlCatalogo(true)" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">
