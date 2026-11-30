@@ -2327,7 +2327,7 @@ function condividiGiocoGiocalta(idGioco, event) {
       if (event) event.stopPropagation();
       const gioco = giochiData.find(g => g.id === idGioco);
       const titoloGioco = gioco ? gioco.titolo : 'GIOCALTA';
-      const linkCondivisione = window.location.origin + window.location.pathname + '#catalogo';
+      const linkCondivisione = window.location.origin + window.location.pathname + '#gioco=' + encodeURIComponent(idGioco);
       const testo = `Scopri "${titoloGioco}" su GIOCALTA`;
 
       if (navigator.share) {
@@ -3834,11 +3834,12 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     `;
   };
 
-  window.condividiGiocoGiocalta = function(idGioco, event) {
+ window.condividiGiocoGiocalta = function(idGioco, event) {
     if (event) event.stopPropagation();
     const gioco = (Array.isArray(window.giochiData) && window.giochiData.find(g => g.id === idGioco)) || getGiocoCorrente_();
     const titoloGioco = gioco.titolo || 'GIOCALTA';
-    const linkCondivisione = window.getLinkSezioneGiocalta('catalogo');
+    const idPulito = gioco.id || idGioco;
+    const linkCondivisione = idPulito ? window.getLinkSezioneGiocalta('gioco=' + encodeURIComponent(idPulito)) : window.getLinkSezioneGiocalta('catalogo');
     const testo = 'Scopri "' + titoloGioco + '" su GIOCALTA';
 
     if (navigator.share) {
