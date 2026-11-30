@@ -2406,8 +2406,7 @@ function condividiGiocoGiocalta(idGioco, event) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(testoCompleto).catch(function() {});
         }
-       if (navigator.share) {
- if (navigator.share) {
+     if (navigator.share) {
           navigator.share({
             title: nomeSocial + ' - GIOCALTA',
             text: testoCompleto,
