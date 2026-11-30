@@ -3797,7 +3797,7 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     window.open(urlSocial, '_blank', 'noopener,noreferrer');
   };
 
-  window.apriPannelloSocialGiocalta = function(titolo, testoCompleto, link) {
+ window.apriPannelloSocialGiocalta = function(titolo, testoCompleto, link) {
     const waUrl = 'https://wa.me/?text=' + encodeURIComponent(testoCompleto);
     const fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
     const tgUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(titolo);
