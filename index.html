@@ -618,20 +618,147 @@
 
         <div id="staffGlobalFeedback" class="hidden text-xs font-bold p-3 rounded border"></div>
 
-        <!-- 4 SCHEDE OPERATIVE -->
+       <!-- 4 SCHEDE OPERATIVE -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 border border-amber-200/80 shadow-sm">
-          <button onclick="cambiaSchedaStaff('noleggi')" id="staffTab-noleggi" class="py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all">
+          <button type="button" onclick="cambiaSchedaStaff('noleggi')" id="staffTab-noleggi" class="py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all">
             📦 Noleggi
           </button>
-          <button onclick="cambiaSchedaStaff('soci')" id="staffTab-soci" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
+          <button type="button" onclick="cambiaSchedaStaff('soci')" id="staffTab-soci" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
             👥 Soci
           </button>
-          <button onclick="cambiaSchedaStaff('sondaggi')" id="staffTab-sondaggi" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
-            📊 Sondaggi
+          <button type="button" onclick="cambiaSchedaStaff('sondaggi-agenda')" id="staffTab-sondaggi-agenda" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
+            📊📅 Sondaggi & Agenda
           </button>
-          <button onclick="cambiaSchedaStaff('agenda-catalogo')" id="staffTab-agenda-catalogo" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
-            📅 Agenda & Catalogo
+          <button type="button" onclick="cambiaSchedaStaff('catalogo')" id="staffTab-catalogo" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
+            🎲 Catalogo
           </button>
+        </div>
+
+        <!-- SCHEDA 3: SONDAGGI & AGENDA (STACCATA DAL CATALOGO) -->
+        <div id="staffPanel-sondaggi-agenda" class="hidden space-y-6">
+
+          <!-- BLOCCO SONDAGGI -->
+          <div class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="titoloFormSondaggioStaff" class="text-base font-black text-slate-900">Crea Nuovo Sondaggio</h3>
+                <button type="button" onclick="resetFormSondaggioStaff()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 underline">Pulisci / Nuovo</button>
+              </div>
+              <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-4">
+                <input type="hidden" id="sondaggioModificaId" value="">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Domanda / Titolo Sondaggio *</label>
+                  <input type="text" id="sondaggioTitolo" required placeholder="Es. Quale gioco intavoliamo venerdì sera?" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 1 *</label>
+                    <input type="text" id="sondaggioOpz1" required placeholder="Opzione A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 2 *</label>
+                    <input type="text" id="sondaggioOpz2" required placeholder="Opzione B" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 3 (opzionale)</label>
+                    <input type="text" id="sondaggioOpz3" placeholder="Opzione C" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 4 (opzionale)</label>
+                    <input type="text" id="sondaggioOpz4" placeholder="Opzione D" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Sfondo Card (URL immagine o colore hex, opzionale)</label>
+                    <input type="text" id="sondaggioSfondo" placeholder="https://... oppure #fef3c7" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Trasparenza Overlay (0.1 - 1, opzionale)</label>
+                    <input type="text" id="sondaggioTrasparenza" placeholder="0.8" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                </div>
+                <button type="submit" id="btnSalvaSondaggioStaff" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">
+                  Pubblica Sondaggio
+                </button>
+              </form>
+            </div>
+
+            <div class="border-t border-slate-100 pt-5 space-y-3">
+              <h4 class="text-sm font-black text-slate-900">Elenco Sondaggi (Modifica / Cancella)</h4>
+              <div id="staffSondaggiLista" class="space-y-2 text-xs">
+                <p class="text-slate-400">Nessun sondaggio presente.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCCO AGENDA -->
+          <div class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="titoloFormEventoStaff" class="text-base font-black text-slate-900">Aggiungi Evento in Agenda</h3>
+                <button type="button" onclick="resetFormEventoStaff()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 underline">Pulisci / Nuovo</button>
+              </div>
+              <form id="formAggiungiEvento" onsubmit="gestisciAggiungiEvento(event)" class="space-y-3">
+                <input type="hidden" id="eventoModificaId" value="">
+                <div class="grid grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Giorno *</label>
+                    <input type="text" id="eventoGiorno" required placeholder="24" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Mese *</label>
+                    <input type="text" id="eventoMese" required placeholder="Nov" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Anno *</label>
+                    <input type="text" id="eventoAnno" required value="2026" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Evento *</label>
+                    <input type="text" id="eventoTitolo" required placeholder="Serata Giochi di Strategia" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Tipologia</label>
+                    <input type="text" id="eventoTipo" placeholder="Serata Ludica" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrizione *</label>
+                  <textarea id="eventoDescrizione" rows="2" required placeholder="Dettagli sull'incontro, orari e giochi previsti..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Foto Copertina (URL)</label>
+                    <input type="text" id="eventoFoto" placeholder="https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Altre Foto (URL separati da virgola)</label>
+                    <input type="text" id="eventoAltreFoto" placeholder="https://..., https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                  </div>
+                  <div class="flex items-end pb-1">
+                    <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                      <input type="checkbox" id="eventoGalleria" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
+                      <span>Mostra anche in Galleria</span>
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" id="btnSalvaEventoStaff" class="bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">
+                  Aggiungi in Agenda
+                </button>
+              </form>
+            </div>
+
+            <div class="border-t border-slate-100 pt-5 space-y-3">
+              <h4 class="text-sm font-black text-slate-900">Elenco Eventi in Agenda (Modifica / Cancella)</h4>
+              <div id="staffAgendaLista" class="space-y-2 text-xs">
+                <p class="text-slate-400">Nessun evento presente in agenda.</p>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         <!-- SCHEDA 1: NOLEGGI -->
@@ -3019,6 +3146,25 @@ function condividiGiocoGiocalta(idGioco, event) {
       aggiornaVistaStaff();
     }
 
+    const STORAGE_SONDAGGI_STAFF = 'giocalta_staff_sondaggi_v1';
+    const STORAGE_AGENDA_STAFF = 'giocalta_staff_agenda_v1';
+
+    function leggiListaStaff_(chiave) {
+      try {
+        const raw = localStorage.getItem(chiave);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function salvaListaStaff_(chiave, lista) {
+      try {
+        localStorage.setItem(chiave, JSON.stringify(lista));
+      } catch (_) {}
+    }
+
     function cambiaSchedaStaff(scheda) {
       if (staffAuthenticated && !verificaSessioneStaffAttiva()) {
         aggiornaVistaStaff();
@@ -3026,7 +3172,7 @@ function condividiGiocoGiocalta(idGioco, event) {
       }
       toccaAttivitaStaff();
 
-      ['noleggi', 'soci', 'sondaggi', 'agenda-catalogo'].forEach(id => {
+      ['noleggi', 'soci', 'sondaggi-agenda', 'catalogo'].forEach(id => {
         const tab = document.getElementById('staffTab-' + id);
         const panel = document.getElementById('staffPanel-' + id);
         if (tab) {
@@ -3038,7 +3184,241 @@ function condividiGiocoGiocalta(idGioco, event) {
           panel.classList.toggle('hidden', id !== scheda);
         }
       });
+
+      if (scheda === 'sondaggi-agenda') {
+        renderStaffSondaggiLista();
+        renderStaffAgendaLista();
+      }
+      if (scheda === 'catalogo' && typeof renderStaffGiochiLista === 'function') {
+        renderStaffGiochiLista();
+      }
     }
+
+    function resetFormSondaggioStaff() {
+      const form = document.getElementById('formCreaSondaggio');
+      if (!form) return;
+      form.reset();
+      document.getElementById('sondaggioModificaId').value = '';
+      document.getElementById('titoloFormSondaggioStaff').textContent = 'Crea Nuovo Sondaggio';
+      document.getElementById('btnSalvaSondaggioStaff').textContent = 'Pubblica Sondaggio';
+    }
+
+    function modificaSondaggioStaff(id) {
+      const idDec = decodeURIComponent(id || '');
+      const lista = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
+      const item = lista.find(s => String(s.id) === idDec);
+      if (!item) return;
+
+      document.getElementById('sondaggioModificaId').value = item.id;
+      document.getElementById('sondaggioTitolo').value = item.titolo || '';
+      document.getElementById('sondaggioOpz1').value = (item.opzioni && item.opzioni[0]) || '';
+      document.getElementById('sondaggioOpz2').value = (item.opzioni && item.opzioni[1]) || '';
+      document.getElementById('sondaggioOpz3').value = (item.opzioni && item.opzioni[2]) || '';
+      document.getElementById('sondaggioOpz4').value = (item.opzioni && item.opzioni[3]) || '';
+      document.getElementById('sondaggioSfondo').value = item.sfondo || '';
+      document.getElementById('sondaggioTrasparenza').value = item.trasparenza || '';
+
+      document.getElementById('titoloFormSondaggioStaff').textContent = 'Modifica Sondaggio';
+      document.getElementById('btnSalvaSondaggioStaff').textContent = 'Aggiorna Sondaggio';
+      document.getElementById('formCreaSondaggio').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancellaSondaggioStaff(id) {
+      const idDec = decodeURIComponent(id || '');
+      if (!confirm('Cancellare questo sondaggio dall\'elenco?')) return;
+      const lista = leggiListaStaff_(STORAGE_SONDAGGI_STAFF).filter(s => String(s.id) !== idDec);
+      salvaListaStaff_(STORAGE_SONDAGGI_STAFF, lista);
+      renderStaffSondaggiLista();
+      mostraFeedbackStaff('Sondaggio cancellato.', 'ok');
+    }
+
+    function renderStaffSondaggiLista() {
+      const box = document.getElementById('staffSondaggiLista');
+      if (!box) return;
+      const lista = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
+      if (!lista.length) {
+        box.innerHTML = '<p class="text-slate-400">Nessun sondaggio presente.</p>';
+        return;
+      }
+      box.innerHTML = lista.map(s => `
+        <div class="p-3 border border-slate-200 rounded bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-extrabold text-slate-900">${escapeHtml(s.titolo || 'Sondaggio')}</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Opzioni: ${escapeHtml((s.opzioni || []).join(' • '))}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="modificaSondaggioStaff('${encodeURIComponent(s.id)}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded text-[11px]">Modifica</button>
+            <button type="button" onclick="cancellaSondaggioStaff('${encodeURIComponent(s.id)}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-2.5 py-1 rounded text-[11px]">Cancella</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function gestisciCreaSondaggio(e) {
+      e.preventDefault();
+      const idMod = document.getElementById('sondaggioModificaId').value.trim();
+      const titolo = document.getElementById('sondaggioTitolo').value.trim();
+      const opzioni = [
+        document.getElementById('sondaggioOpz1').value.trim(),
+        document.getElementById('sondaggioOpz2').value.trim(),
+        document.getElementById('sondaggioOpz3').value.trim(),
+        document.getElementById('sondaggioOpz4').value.trim()
+      ].filter(Boolean);
+      const sfondo = document.getElementById('sondaggioSfondo').value.trim();
+      const trasparenza = document.getElementById('sondaggioTrasparenza').value.trim();
+
+      const lista = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
+      if (idMod) {
+        const idx = lista.findIndex(s => String(s.id) === String(idMod));
+        if (idx !== -1) lista[idx] = { ...lista[idx], titolo, opzioni, sfondo, trasparenza };
+      } else {
+        lista.unshift({ id: 'sond_' + Date.now(), titolo, opzioni, sfondo, trasparenza });
+      }
+      salvaListaStaff_(STORAGE_SONDAGGI_STAFF, lista);
+      renderStaffSondaggiLista();
+
+      chiamaAppsScript({
+        action: idMod ? 'modificaSondaggio' : 'creaSondaggio',
+        staffPassword: staffSessionPassword,
+        id: idMod || undefined,
+        titolo,
+        opzioni,
+        sfondo,
+        trasparenza
+      })
+      .then(res => {
+        if (res && res.status === 'success') {
+          mostraFeedbackStaff(idMod ? 'Sondaggio aggiornato con successo.' : 'Sondaggio creato con successo.', 'ok');
+          resetFormSondaggioStaff();
+          if (typeof caricaSondaggi === 'function') caricaSondaggi();
+          caricaStaffOverview();
+        } else {
+          mostraFeedbackStaff('Sondaggio salvato nell\'elenco.', 'ok');
+          resetFormSondaggioStaff();
+        }
+      })
+      .catch(() => {
+        mostraFeedbackStaff('Sondaggio salvato nell\'elenco.', 'ok');
+        resetFormSondaggioStaff();
+      });
+    }
+
+    function resetFormEventoStaff() {
+      const form = document.getElementById('formAggiungiEvento');
+      if (!form) return;
+      form.reset();
+      document.getElementById('eventoModificaId').value = '';
+      document.getElementById('eventoAnno').value = '2026';
+      document.getElementById('eventoGalleria').checked = true;
+      document.getElementById('titoloFormEventoStaff').textContent = 'Aggiungi Evento in Agenda';
+      document.getElementById('btnSalvaEventoStaff').textContent = 'Aggiungi in Agenda';
+    }
+
+    function modificaEventoStaff(id) {
+      const idDec = decodeURIComponent(id || '');
+      const lista = leggiListaStaff_(STORAGE_AGENDA_STAFF);
+      const ev = lista.find(a => String(a.id) === idDec);
+      if (!ev) return;
+
+      document.getElementById('eventoModificaId').value = ev.id;
+      document.getElementById('eventoGiorno').value = ev.giorno || '';
+      document.getElementById('eventoMese').value = ev.mese || '';
+      document.getElementById('eventoAnno').value = ev.anno || '2026';
+      document.getElementById('eventoTitolo').value = ev.titolo || '';
+      document.getElementById('eventoTipo').value = ev.tipo || '';
+      document.getElementById('eventoDescrizione').value = ev.descrizione || '';
+      document.getElementById('eventoFoto').value = ev.fotoHome || '';
+      document.getElementById('eventoAltreFoto').value = ev.altreFoto || '';
+      document.getElementById('eventoGalleria').checked = ev.mostraInGalleria === 'SI';
+
+      document.getElementById('titoloFormEventoStaff').textContent = 'Modifica Evento in Agenda';
+      document.getElementById('btnSalvaEventoStaff').textContent = 'Aggiorna Evento';
+      document.getElementById('formAggiungiEvento').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancellaEventoStaff(id) {
+      const idDec = decodeURIComponent(id || '');
+      if (!confirm('Cancellare questo evento dall\'elenco Agenda?')) return;
+      const lista = leggiListaStaff_(STORAGE_AGENDA_STAFF).filter(a => String(a.id) !== idDec);
+      salvaListaStaff_(STORAGE_AGENDA_STAFF, lista);
+      renderStaffAgendaLista();
+      mostraFeedbackStaff('Evento cancellato dall\'elenco Agenda.', 'ok');
+    }
+
+    function renderStaffAgendaLista() {
+      const box = document.getElementById('staffAgendaLista');
+      if (!box) return;
+      const lista = leggiListaStaff_(STORAGE_AGENDA_STAFF);
+      if (!lista.length) {
+        box.innerHTML = '<p class="text-slate-400">Nessun evento presente in agenda.</p>';
+        return;
+      }
+      box.innerHTML = lista.map(ev => `
+        <div class="p-3 border border-amber-200/80 rounded bg-amber-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-extrabold text-slate-900">
+              <span class="text-orange-700">${escapeHtml(ev.giorno || '')} ${escapeHtml(ev.mese || '')} ${escapeHtml(ev.anno || '')}</span> • ${escapeHtml(ev.titolo || 'Evento')}
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(ev.tipo || 'Serata Ludica')} — ${escapeHtml(ev.descrizione || '')}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="modificaEventoStaff('${encodeURIComponent(ev.id)}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded text-[11px]">Modifica</button>
+            <button type="button" onclick="cancellaEventoStaff('${encodeURIComponent(ev.id)}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-2.5 py-1 rounded text-[11px]">Cancella</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function gestisciAggiungiEvento(e) {
+      e.preventDefault();
+      const idMod = document.getElementById('eventoModificaId').value.trim();
+      const payload = {
+        action: idMod ? 'modificaEvento' : 'aggiungiEvento',
+        staffPassword: staffSessionPassword,
+        id: idMod || undefined,
+        giorno: document.getElementById('eventoGiorno').value.trim(),
+        mese: document.getElementById('eventoMese').value.trim(),
+        anno: document.getElementById('eventoAnno').value.trim(),
+        titolo: document.getElementById('eventoTitolo').value.trim(),
+        tipo: document.getElementById('eventoTipo').value.trim() || 'Serata Ludica',
+        descrizione: document.getElementById('eventoDescrizione').value.trim(),
+        fotoHome: document.getElementById('eventoFoto').value.trim(),
+        altreFoto: document.getElementById('eventoAltreFoto').value.trim(),
+        mostraInGalleria: document.getElementById('eventoGalleria').checked ? 'SI' : 'NO'
+      };
+
+      const lista = leggiListaStaff_(STORAGE_AGENDA_STAFF);
+      if (idMod) {
+        const idx = lista.findIndex(a => String(a.id) === String(idMod));
+        if (idx !== -1) lista[idx] = { ...lista[idx], ...payload };
+      } else {
+        lista.unshift({ id: 'ev_' + Date.now(), ...payload });
+      }
+      salvaListaStaff_(STORAGE_AGENDA_STAFF, lista);
+      renderStaffAgendaLista();
+
+      chiamaAppsScript(payload)
+        .then(res => {
+          if (res && res.status === 'success') {
+            mostraFeedbackStaff(idMod ? 'Evento aggiornato in Agenda.' : 'Evento aggiunto all\'Agenda con successo.', 'ok');
+            resetFormEventoStaff();
+            if (typeof ricaricaAgendaSheet === 'function') ricaricaAgendaSheet();
+            caricaStaffOverview();
+          } else {
+            mostraFeedbackStaff('Evento salvato nell\'elenco Agenda.', 'ok');
+            resetFormEventoStaff();
+          }
+        })
+        .catch(() => {
+          mostraFeedbackStaff('Evento salvato nell\'elenco Agenda.', 'ok');
+          resetFormEventoStaff();
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderStaffSondaggiLista();
+      renderStaffAgendaLista();
+    });
 
     function aggiornaDatalistStaff() {
       const dlGiochi = document.getElementById('listaGiochiSuggest');
