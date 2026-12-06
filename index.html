@@ -1290,9 +1290,10 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
     function caricaSondaggi() {
       fetch(APPS_SCRIPT_URL + '?action=getSondaggi')
         .then(res => res.json())
-        .then(data => {
+       .then(data => {
           sondaggiData = Array.isArray(data) ? data : [];
           renderSondaggiHome();
+          if (typeof renderStaffSondaggiLista === 'function') { renderStaffSondaggiLista(); }
           if (!document.getElementById('viewRegistrazione').classList.contains('hidden')) {
             caricaSondaggiAreaPersonale();
           }
@@ -3248,18 +3249,60 @@ function condividiGiocoGiocalta(idGioco, event) {
       document.getElementById('btnSalvaSondaggioStaff').textContent = 'Pubblica Sondaggio';
     }
 
+    function estraiTestiOpzioniSondaggio_(opzioni) {
+      if (!Array.isArray(opzioni)) return [];
+      return opzioni.map(o => (typeof o === 'string' ? o : (o && o.testo) || '')).filter(Boolean);
+    }
+
+    function getListaSondaggiCompletaStaff_() {
+      const dalServer = Array.isArray(sondaggiData) ? sondaggiData : [];
+      const locali = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
+      const cancellati = locali.filter(x => x && x._cancellato).map(x => String(x.id));
+      const sostituiti = locali.filter(x => x && !x._cancellato);
+
+      const mappa = new Map();
+      dalServer.forEach((s, idx) => {
+        if (!s) return;
+        const idStr = String(s.id || ('sond_srv_' + idx));
+        if (cancellati.includes(idStr)) return;
+        mappa.set(idStr, {
+          id: idStr,
+          titolo: s.titolo || 'Sondaggio',
+          opzioni: estraiTestiOpzioniSondaggio_(s.opzioni),
+          sfondo: s.sfondo || '',
+          trasparenza: s.trasparenza || ''
+        });
+      });
+
+      sostituiti.forEach((s, idx) => {
+        if (!s) return;
+        const idStr = String(s.id || ('sond_loc_' + idx));
+        if (cancellati.includes(idStr)) return;
+        const prec = mappa.get(idStr) || {};
+        mappa.set(idStr, {
+          ...prec,
+          ...s,
+          id: idStr,
+          opzioni: estraiTestiOpzioniSondaggio_(s.opzioni || prec.opzioni)
+        });
+      });
+
+      return Array.from(mappa.values());
+    }
+
     function modificaSondaggioStaff(id) {
       const idDec = decodeURIComponent(id || '');
-      const lista = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
+      const lista = getListaSondaggiCompletaStaff_();
       const item = lista.find(s => String(s.id) === idDec);
       if (!item) return;
 
+      const opz = estraiTestiOpzioniSondaggio_(item.opzioni);
       document.getElementById('sondaggioModificaId').value = item.id;
       document.getElementById('sondaggioTitolo').value = item.titolo || '';
-      document.getElementById('sondaggioOpz1').value = (item.opzioni && item.opzioni[0]) || '';
-      document.getElementById('sondaggioOpz2').value = (item.opzioni && item.opzioni[1]) || '';
-      document.getElementById('sondaggioOpz3').value = (item.opzioni && item.opzioni[2]) || '';
-      document.getElementById('sondaggioOpz4').value = (item.opzioni && item.opzioni[3]) || '';
+      document.getElementById('sondaggioOpz1').value = opz[0] || '';
+      document.getElementById('sondaggioOpz2').value = opz[1] || '';
+      document.getElementById('sondaggioOpz3').value = opz[2] || '';
+      document.getElementById('sondaggioOpz4').value = opz[3] || '';
       document.getElementById('sondaggioSfondo').value = item.sfondo || '';
       document.getElementById('sondaggioTrasparenza').value = item.trasparenza || '';
 
@@ -3271,8 +3314,15 @@ function condividiGiocoGiocalta(idGioco, event) {
     function cancellaSondaggioStaff(id) {
       const idDec = decodeURIComponent(id || '');
       if (!confirm('Cancellare questo sondaggio dall\'elenco?')) return;
-      const lista = leggiListaStaff_(STORAGE_SONDAGGI_STAFF).filter(s => String(s.id) !== idDec);
-      salvaListaStaff_(STORAGE_SONDAGGI_STAFF, lista);
+      const locali = leggiListaStaff_(STORAGE_SONDAGGI_STAFF).filter(s => String(s.id) !== idDec);
+      locali.push({ id: idDec, _cancellato: true });
+      salvaListaStaff_(STORAGE_SONDAGGI_STAFF, locali);
+
+      if (Array.isArray(sondaggiData)) {
+        sondaggiData = sondaggiData.filter(s => String(s.id) !== idDec);
+        if (typeof renderSondaggiHome === 'function') renderSondaggiHome();
+        if (typeof caricaSondaggiAreaPersonale === 'function') caricaSondaggiAreaPersonale();
+      }
       renderStaffSondaggiLista();
       mostraFeedbackStaff('Sondaggio cancellato.', 'ok');
     }
@@ -3280,23 +3330,26 @@ function condividiGiocoGiocalta(idGioco, event) {
     function renderStaffSondaggiLista() {
       const box = document.getElementById('staffSondaggiLista');
       if (!box) return;
-      const lista = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
+      const lista = getListaSondaggiCompletaStaff_();
       if (!lista.length) {
         box.innerHTML = '<p class="text-slate-400">Nessun sondaggio presente.</p>';
         return;
       }
-      box.innerHTML = lista.map(s => `
-        <div class="p-3 border border-slate-200 rounded bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="font-extrabold text-slate-900">${escapeHtml(s.titolo || 'Sondaggio')}</div>
-            <div class="text-[11px] text-slate-600 mt-0.5">Opzioni: ${escapeHtml((s.opzioni || []).join(' • '))}</div>
+      box.innerHTML = lista.map(s => {
+        const opz = estraiTestiOpzioniSondaggio_(s.opzioni);
+        return `
+          <div class="p-3 border border-slate-200 rounded bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-extrabold text-slate-900">${escapeHtml(s.titolo || 'Sondaggio')}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Opzioni: ${escapeHtml(opz.join(' • '))}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="modificaSondaggioStaff('${encodeURIComponent(s.id)}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded text-[11px]">Modifica</button>
+              <button type="button" onclick="cancellaSondaggioStaff('${encodeURIComponent(s.id)}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-2.5 py-1 rounded text-[11px]">Cancella</button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="modificaSondaggioStaff('${encodeURIComponent(s.id)}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded text-[11px]">Modifica</button>
-            <button type="button" onclick="cancellaSondaggioStaff('${encodeURIComponent(s.id)}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-2.5 py-1 rounded text-[11px]">Cancella</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function gestisciCreaSondaggio(e) {
@@ -3360,7 +3413,7 @@ function condividiGiocoGiocalta(idGioco, event) {
     }
 
    function getListaEventiCompletaStaff_() {
-      const dalFoglio = Array.isArray(window.eventiData) ? window.eventiData : [];
+      const dalFoglio = (typeof eventiData !== 'undefined' && Array.isArray(eventiData)) ? eventiData : [];
       const locali = leggiListaStaff_(STORAGE_AGENDA_STAFF);
       const cancellati = locali.filter(x => x && x._cancellato).map(x => String(x.id));
       const sostituiti = locali.filter(x => x && !x._cancellato);
@@ -3423,8 +3476,8 @@ function condividiGiocoGiocalta(idGioco, event) {
       locali.push({ id: idDec, _cancellato: true });
       salvaListaStaff_(STORAGE_AGENDA_STAFF, locali);
 
-      if (Array.isArray(window.eventiData)) {
-        window.eventiData = window.eventiData.filter(ev => String(ev.id) !== idDec);
+    if (typeof eventiData !== 'undefined' && Array.isArray(eventiData)) {
+        eventiData = eventiData.filter(ev => String(ev.id) !== idDec);
         if (typeof renderAgenda === 'function') renderAgenda();
       }
       renderStaffAgendaLista();
