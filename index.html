@@ -2258,28 +2258,42 @@ let bannerFoto = urlFotoEvento
         }
       }
 
+     const fotoAlbumEvento = [];
+      if (evento.fotoGalleria) fotoAlbumEvento.push(evento.fotoGalleria);
+      if (Array.isArray(evento.altreFoto)) {
+        evento.altreFoto.forEach(u => {
+          if (u && !fotoAlbumEvento.includes(u)) fotoAlbumEvento.push(u);
+        });
+      }
+      window.__giocaltaAlbumEvento = fotoAlbumEvento;
+      window.__giocaltaAlbumTitolo = evento.titolo || 'Album Evento';
+
       let galleriaHtml = '';
       if (evento.altreFoto && evento.altreFoto.length > 0) {
         let gridFoto = '';
-        evento.altreFoto.forEach(fUrl => {
+        evento.altreFoto.forEach((fUrl) => {
+          const idxAlbum = Math.max(0, fotoAlbumEvento.indexOf(fUrl));
           gridFoto += `
-            <div class="h-48 md:h-64 bg-slate-100 overflow-hidden shadow-sm border border-slate-200 relative group">
-              <img src="${escapeHtml(fUrl)}" alt="Foto evento" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300">
+            <button type="button" onclick="apriAlbumEventoGiocalta(${idxAlbum})" class="h-48 md:h-64 w-full bg-slate-100 overflow-hidden shadow-sm border border-slate-200 relative group text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-orange-600">
+              <img src="${escapeHtml(fUrl)}" alt="Foto evento" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300">
               <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
                 <img src="logo-bianco.png" alt="Watermark" class="w-20 h-auto object-contain">
               </div>
-            </div>`;
+              <span class="absolute bottom-2 right-2 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded">🔍 Sfogliabile</span>
+            </button>`;
         });
         galleriaHtml = `
           <div class="border-t border-slate-100 pt-6 space-y-4 bg-white/90 p-4 rounded">
-            <h3 class="text-base font-black text-slate-900 flex items-center gap-2">📸 Tutte le Foto della Serata</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-black text-slate-900 flex items-center gap-2">📸 Tutte le Foto della Serata</h3>
+              <button type="button" onclick="apriAlbumEventoGiocalta(0)" class="text-xs font-bold text-orange-700 hover:text-orange-800 underline">Apri album (${fotoAlbumEvento.length})</button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${gridFoto}</div>
           </div>
         `;
       } else {
         galleriaHtml = `<div class="border-t border-slate-100 pt-6 text-center text-slate-400 text-xs py-8 bg-white/80"><p>Altre foto della serata in arrivo...</p></div>`;
       }
-
       let bannerCopertina = evento.fotoGalleria
         ? `<div class="h-64 md:h-96 bg-slate-100 overflow-hidden shadow-inner relative"><img src="${escapeHtml(evento.fotoGalleria)}" alt="${escapeHtml(evento.titolo)}" class="w-full h-full object-cover object-center"><div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30"><img src="logo-bianco.png" alt="Watermark" class="w-28 md:w-40 h-auto object-contain"></div></div>`
         : '';
@@ -2310,7 +2324,89 @@ let bannerFoto = urlFotoEvento
 
       if (scrollInCima) { window.scrollTo(0, 0); }
     }
+let __giocaltaIndiceFotoCorrente = 0;
 
+    function assicuraModalAlbumEvento_() {
+      if (document.getElementById('giocaltaAlbumModal')) return;
+      const modal = document.createElement('div');
+      modal.id = 'giocaltaAlbumModal';
+      modal.className = 'hidden fixed inset-0 z-50 bg-slate-950/90 flex flex-col justify-between p-3 sm:p-6 select-none';
+      modal.onclick = function(e) {
+        if (e.target === modal) chiudiAlbumEventoGiocalta();
+      };
+      modal.innerHTML = `
+        <div class="flex items-center justify-between text-white gap-3">
+          <div class="min-w-0">
+            <div id="giocaltaAlbumTitoloLbl" class="font-black text-sm sm:text-base truncate">Album Evento</div>
+            <div id="giocaltaAlbumContatore" class="text-xs text-amber-300 font-bold">1 / 1</div>
+          </div>
+          <button type="button" onclick="chiudiAlbumEventoGiocalta()" class="bg-white/10 hover:bg-white/20 text-white font-black px-3 py-1.5 rounded-lg text-sm">✕ Chiudi</button>
+        </div>
+
+        <div class="relative flex-1 flex items-center justify-center my-3 min-h-0">
+          <button type="button" onclick="spostaFotoAlbumEvento(-1)" aria-label="Foto precedente" class="z-10 bg-slate-900/80 hover:bg-orange-600 text-white font-black text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border border-white/20 shrink-0 mr-2">‹</button>
+          <div class="relative max-h-full max-w-4xl flex items-center justify-center overflow-hidden rounded-xl bg-black/40 border border-white/10 p-1">
+            <img id="giocaltaAlbumImgCorrente" src="" alt="Foto album" class="max-h-[70vh] w-auto max-w-full object-contain rounded-lg">
+          </div>
+          <button type="button" onclick="spostaFotoAlbumEvento(1)" aria-label="Foto successiva" class="z-10 bg-slate-900/80 hover:bg-orange-600 text-white font-black text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border border-white/20 shrink-0 ml-2">›</button>
+        </div>
+
+        <div id="giocaltaAlbumMiniature" class="flex items-center justify-center gap-2 overflow-x-auto py-1"></div>
+      `;
+      document.body.appendChild(modal);
+
+      document.addEventListener('keydown', function(e) {
+        const m = document.getElementById('giocaltaAlbumModal');
+        if (!m || m.classList.contains('hidden')) return;
+        if (e.key === 'Escape') chiudiAlbumEventoGiocalta();
+        else if (e.key === 'ArrowLeft') spostaFotoAlbumEvento(-1);
+        else if (e.key === 'ArrowRight') spostaFotoAlbumEvento(1);
+      });
+    }
+
+    function apriAlbumEventoGiocalta(indice) {
+      const foto = Array.isArray(window.__giocaltaAlbumEvento) ? window.__giocaltaAlbumEvento : [];
+      if (!foto.length) return;
+      assicuraModalAlbumEvento_();
+      __giocaltaIndiceFotoCorrente = Math.max(0, Math.min(Number(indice) || 0, foto.length - 1));
+      aggiornaVistaAlbumEvento_();
+      document.getElementById('giocaltaAlbumModal').classList.remove('hidden');
+    }
+
+    function chiudiAlbumEventoGiocalta() {
+      const m = document.getElementById('giocaltaAlbumModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function spostaFotoAlbumEvento(delta) {
+      const foto = Array.isArray(window.__giocaltaAlbumEvento) ? window.__giocaltaAlbumEvento : [];
+      if (!foto.length) return;
+      __giocaltaIndiceFotoCorrente = (__giocaltaIndiceFotoCorrente + delta + foto.length) % foto.length;
+      aggiornaVistaAlbumEvento_();
+    }
+
+    function aggiornaVistaAlbumEvento_() {
+      const foto = Array.isArray(window.__giocaltaAlbumEvento) ? window.__giocaltaAlbumEvento : [];
+      if (!foto.length) return;
+      const url = foto[__giocaltaIndiceFotoCorrente];
+      const img = document.getElementById('giocaltaAlbumImgCorrente');
+      const titolo = document.getElementById('giocaltaAlbumTitoloLbl');
+      const cont = document.getElementById('giocaltaAlbumContatore');
+      const miniBox = document.getElementById('giocaltaAlbumMiniature');
+
+      if (img) img.src = url;
+      if (titolo) titolo.textContent = window.__giocaltaAlbumTitolo || 'Album Evento';
+      if (cont) cont.textContent = (__giocaltaIndiceFotoCorrente + 1) + ' / ' + foto.length;
+
+      if (miniBox) {
+        miniBox.innerHTML = foto.map((f, i) => `
+          <button type="button" onclick="apriAlbumEventoGiocalta(${i})" class="w-12 h-12 rounded overflow-hidden border-2 shrink-0 transition-all ${i === __giocaltaIndiceFotoCorrente ? 'border-orange-500 scale-105' : 'border-white/20 opacity-60 hover:opacity-100'}">
+            <img src="${escapeHtml(f)}" alt="Miniatura ${i + 1}" class="w-full h-full object-cover">
+          </button>
+        `).join('');
+      }
+    }
+    
     function renderHomeContenuti() {
       renderAgenda();
 
@@ -3314,9 +3410,42 @@ function condividiGiocoGiocalta(idGioco, event) {
       document.getElementById('btnSalvaEventoStaff').textContent = 'Aggiungi in Agenda';
     }
 
+   function getListaEventiCompletaStaff_() {
+      const dalFoglio = Array.isArray(window.eventiData) ? window.eventiData : [];
+      const locali = leggiListaStaff_(STORAGE_AGENDA_STAFF);
+      const cancellati = locali.filter(x => x && x._cancellato).map(x => String(x.id));
+      const sostituiti = locali.filter(x => x && !x._cancellato);
+
+      const mappa = new Map();
+      dalFoglio.forEach(ev => {
+        if (!ev || !ev.id) return;
+        const idStr = String(ev.id);
+        if (cancellati.includes(idStr)) return;
+        mappa.set(idStr, {
+          id: idStr,
+          giorno: ev.giorno || '',
+          mese: ev.mese || '',
+          anno: ev.anno || '2026',
+          titolo: ev.titolo || '',
+          tipo: ev.tipo || 'Evento',
+          descrizione: ev.descrizione || '',
+          fotoHome: ev.fotoHome || '',
+          altreFoto: Array.isArray(ev.altreFoto) ? ev.altreFoto.join(', ') : (ev.altreFoto || ''),
+          mostraInGalleria: ev.vaInGalleria === false ? 'NO' : 'SI'
+        });
+      });
+
+      sostituiti.forEach(ev => {
+        if (!ev || !ev.id) return;
+        mappa.set(String(ev.id), { ...mappa.get(String(ev.id)), ...ev, id: String(ev.id) });
+      });
+
+      return Array.from(mappa.values());
+    }
+
     function modificaEventoStaff(id) {
       const idDec = decodeURIComponent(id || '');
-      const lista = leggiListaStaff_(STORAGE_AGENDA_STAFF);
+      const lista = getListaEventiCompletaStaff_();
       const ev = lista.find(a => String(a.id) === idDec);
       if (!ev) return;
 
@@ -3329,7 +3458,7 @@ function condividiGiocoGiocalta(idGioco, event) {
       document.getElementById('eventoDescrizione').value = ev.descrizione || '';
       document.getElementById('eventoFoto').value = ev.fotoHome || '';
       document.getElementById('eventoAltreFoto').value = ev.altreFoto || '';
-      document.getElementById('eventoGalleria').checked = ev.mostraInGalleria === 'SI';
+      document.getElementById('eventoGalleria').checked = ev.mostraInGalleria !== 'NO';
 
       document.getElementById('titoloFormEventoStaff').textContent = 'Modifica Evento in Agenda';
       document.getElementById('btnSalvaEventoStaff').textContent = 'Aggiorna Evento';
@@ -3339,8 +3468,14 @@ function condividiGiocoGiocalta(idGioco, event) {
     function cancellaEventoStaff(id) {
       const idDec = decodeURIComponent(id || '');
       if (!confirm('Cancellare questo evento dall\'elenco Agenda?')) return;
-      const lista = leggiListaStaff_(STORAGE_AGENDA_STAFF).filter(a => String(a.id) !== idDec);
-      salvaListaStaff_(STORAGE_AGENDA_STAFF, lista);
+      const locali = leggiListaStaff_(STORAGE_AGENDA_STAFF).filter(a => String(a.id) !== idDec);
+      locali.push({ id: idDec, _cancellato: true });
+      salvaListaStaff_(STORAGE_AGENDA_STAFF, locali);
+
+      if (Array.isArray(window.eventiData)) {
+        window.eventiData = window.eventiData.filter(ev => String(ev.id) !== idDec);
+        if (typeof renderAgenda === 'function') renderAgenda();
+      }
       renderStaffAgendaLista();
       mostraFeedbackStaff('Evento cancellato dall\'elenco Agenda.', 'ok');
     }
@@ -3348,7 +3483,7 @@ function condividiGiocoGiocalta(idGioco, event) {
     function renderStaffAgendaLista() {
       const box = document.getElementById('staffAgendaLista');
       if (!box) return;
-      const lista = leggiListaStaff_(STORAGE_AGENDA_STAFF);
+      const lista = getListaEventiCompletaStaff_();
       if (!lista.length) {
         box.innerHTML = '<p class="text-slate-400">Nessun evento presente in agenda.</p>';
         return;
