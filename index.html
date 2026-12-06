@@ -2305,6 +2305,9 @@ let __giocaltaIndiceFotoCorrente = 0;
           <button type="button" onclick="spostaFotoAlbumEvento(-1)" aria-label="Foto precedente" class="z-10 bg-slate-900/80 hover:bg-orange-600 text-white font-black text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border border-white/20 shrink-0 mr-2">‹</button>
           <div class="relative max-h-full max-w-4xl flex items-center justify-center overflow-hidden rounded-xl bg-black/40 border border-white/10 p-1">
             <img id="giocaltaAlbumImgCorrente" src="" alt="Foto album" class="max-h-[70vh] w-auto max-w-full object-contain rounded-lg">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
+              <img src="logo-bianco.png" alt="Watermark GIOCALTA" class="w-28 sm:w-40 h-auto object-contain">
+            </div>
           </div>
           <button type="button" onclick="spostaFotoAlbumEvento(1)" aria-label="Foto successiva" class="z-10 bg-slate-900/80 hover:bg-orange-600 text-white font-black text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border border-white/20 shrink-0 ml-2">›</button>
         </div>
