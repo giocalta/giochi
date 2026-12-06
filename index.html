@@ -2078,6 +2078,7 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
 
         eventiData.sort((a, b) => b.timestamp - a.timestamp);
         renderAgenda();
+        if (typeof renderStaffAgendaLista === 'function') { renderStaffAgendaLista(); }
         if (!document.getElementById('viewGalleria').classList.contains('hidden')) { renderPaginaGalleria(); }
       } catch (err) {
         console.error("Errore caricamento agenda:", err);
@@ -3365,16 +3366,16 @@ function condividiGiocoGiocalta(idGioco, event) {
       const sostituiti = locali.filter(x => x && !x._cancellato);
 
       const mappa = new Map();
-      dalFoglio.forEach(ev => {
-        if (!ev || !ev.id) return;
-        const idStr = String(ev.id);
+      dalFoglio.forEach((ev, idx) => {
+        if (!ev) return;
+        const idStr = String(ev.id || ev.titolo || ('ev_sheet_' + idx));
         if (cancellati.includes(idStr)) return;
         mappa.set(idStr, {
           id: idStr,
           giorno: ev.giorno || '',
           mese: ev.mese || '',
           anno: ev.anno || '2026',
-          titolo: ev.titolo || '',
+          titolo: ev.titolo || 'Evento senza titolo',
           tipo: ev.tipo || 'Evento',
           descrizione: ev.descrizione || '',
           fotoHome: ev.fotoHome || '',
@@ -3383,9 +3384,11 @@ function condividiGiocoGiocalta(idGioco, event) {
         });
       });
 
-      sostituiti.forEach(ev => {
-        if (!ev || !ev.id) return;
-        mappa.set(String(ev.id), { ...mappa.get(String(ev.id)), ...ev, id: String(ev.id) });
+      sostituiti.forEach((ev, idx) => {
+        if (!ev) return;
+        const idStr = String(ev.id || ev.titolo || ('ev_local_' + idx));
+        if (cancellati.includes(idStr)) return;
+        mappa.set(idStr, { ...(mappa.get(idStr) || {}), ...ev, id: idStr });
       });
 
       return Array.from(mappa.values());
