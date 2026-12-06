@@ -39,36 +39,36 @@
 
         <!-- NAVIGAZIONE ORIZZONTALE CON ICONE SVG ORIGINALI -->
         <nav class="flex items-center gap-1 bg-orange-900/30 p-1 rounded-md text-[11px] md:text-xs backdrop-blur-md border border-white/10 shadow-inner flex-wrap justify-end">
-          <button onclick="cambiaSezione('home')" id="nav-home" title="Home" class="px-2.5 py-1.5 rounded font-bold transition-all bg-white text-orange-600 shadow-sm flex items-center gap-1.5">
+          <button type="button" onclick="cambiaSezione('home')" id="nav-home" title="Home" class="px-2.5 py-1.5 rounded font-bold transition-all bg-white text-orange-600 shadow-sm flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
             <span class="hidden sm:inline">Home</span>
           </button>
-          <button onclick="apriCatalogoPuro()" id="nav-catalogo" title="Catalogo" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+          <button type="button" onclick="apriCatalogoPuro()" id="nav-catalogo" title="Catalogo" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
             <span class="hidden sm:inline">Catalogo</span>
           </button>
-          <button onclick="cambiaSezione('galleria')" id="nav-galleria" title="Galleria" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+          <button type="button" onclick="cambiaSezione('galleria')" id="nav-galleria" title="Galleria" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
             <span class="hidden sm:inline">Galleria</span>
           </button>
-          <button onclick="cambiaSezione('preferiti')" id="nav-preferiti" title="Preferiti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 relative">
+          <button type="button" onclick="cambiaSezione('preferiti')" id="nav-preferiti" title="Preferiti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 relative">
             <svg class="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             <span class="hidden sm:inline">Preferiti</span>
             <span id="prefCounterBadge" class="bg-rose-500 text-white text-[9px] px-1 py-0.1 rounded-full font-black hidden shadow">0</span>
           </button>
-          <button onclick="gestisciClickAreaSoci()" id="nav-registrazione" title="Area Soci" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+          <button type="button" onclick="gestisciClickAreaSoci()" id="nav-registrazione" title="Area Soci" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
             <span class="hidden sm:inline" id="navAreaSociText">Area Soci</span>
           </button>
-          <button onclick="cambiaSezione('info')" id="nav-info" title="Info" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+          <button type="button" onclick="cambiaSezione('info')" id="nav-info" title="Info" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             <span class="hidden sm:inline">Info</span>
           </button>
-          <button onclick="cambiaSezione('contatti')" id="nav-contatti" title="Contatti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+          <button type="button" onclick="cambiaSezione('contatti')" id="nav-contatti" title="Contatti" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
             <span class="hidden sm:inline">Contatti</span>
           </button>
-          <button onclick="cambiaSezione('staff')" id="nav-staff" title="Staff" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+          <button type="button" onclick="cambiaSezione('staff')" id="nav-staff" title="Staff" class="px-2.5 py-1.5 rounded font-semibold transition-all text-amber-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
             <span class="hidden sm:inline">Staff</span>
           </button>
@@ -76,7 +76,7 @@
       </div>
     </header>
 
-  <!-- BARRA RICERCA & PULSANTE FILTRI -->
+    <!-- BARRA RICERCA & PULSANTE FILTRI -->
     <div id="stickySearchContainer" class="hidden bg-amber-50/95 backdrop-blur-md py-2 border-b border-amber-200/80 relative">
       <div class="max-w-6xl mx-auto px-2.5 md:px-4 relative">
         <div class="bg-white p-1.5 md:p-2 shadow-sm border border-amber-200/80 relative">
@@ -98,129 +98,127 @@
             </button>
           </div>
         </div>
-      </div>
-    </div>
-          <!-- TENDINA DEI FILTRI -->
-          <div id="filterModal" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white shadow-2xl border border-amber-200 z-50 p-3 md:p-4">
-            <div class="grid grid-cols-2 lg:grid-cols-8 gap-x-3 gap-y-2.5 text-xs">
 
-              <!-- 1. CATEGORIA PRINCIPALE -->
-              <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                  <span>Cat. Principale</span>
-                </div>
-                <select id="mainCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="">Tutte</option>
-                  <option value="party">🎉 Party Game</option>
-                  <option value="famiglia">👨‍👩‍👧‍👦 Introduttivi Family</option>
-                  <option value="strategia">🧠 Strategia</option>
-                  <option value="avventura">⚔️ Avventura e Tematici</option>
-                  <option value="cooperativo">🤝 Cooperativi</option>
-                  <option value="carte">🃏 Carte / Astratti</option>
-                </select>
-              </div>
+        <!-- TENDINA DEI FILTRI -->
+        <div id="filterModal" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white shadow-2xl border border-amber-200 z-50 p-3 md:p-4">
+          <div class="grid grid-cols-2 lg:grid-cols-8 gap-x-3 gap-y-2.5 text-xs">
 
-              <!-- 2. GENERE SPECIFICO -->
-              <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
-                  <span>Genere Specifico</span>
-                </div>
-                <select id="specificCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="">Tutti i generi</option>
-                </select>
+            <!-- 1. CATEGORIA PRINCIPALE -->
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                <span>Cat. Principale</span>
               </div>
-
-              <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                  <span>Giocatori</span>
-                </div>
-                <select id="playersFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="">Tutti</option>
-                  <option value="1">1 Giocatore</option>
-                  <option value="2">2 Giocatori</option>
-                  <option value="3">3 Giocatori</option>
-                  <option value="4">4 Giocatori</option>
-                  <option value="5">5 Giocatori</option>
-                  <option value="6">6+ Giocatori</option>
-                </select>
-              </div>
-
-              <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                  <span>Tempo</span>
-                </div>
-                <select id="timeFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="">Tutti</option>
-                  <option value="30">Max 30 min</option>
-                  <option value="60">Max 1 ora</option>
-                  <option value="120+">Più di 2 ore</option>
-                </select>
-              </div>
-
-              <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
-                  <span>Complessità</span>
-                </div>
-                <select id="difficultyFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="">Tutti</option>
-                  <option value="semplice">Semplice</option>
-                  <option value="media">Media</option>
-                  <option value="elevata">Elevata</option>
-                </select>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <span>Voto Min.</span>
-                </div>
-                <select id="minRatingFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="">Tutti</option>
-                  <option value="7">7.0+ ⭐</option>
-                  <option value="7.5">7.5+ ⭐</option>
-                  <option value="8">8.0+ ⭐</option>
-                </select>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                  <span>Stato</span>
-                </div>
-                <select id="statusFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="">Tutti</option>
-                  <option value="disponibile">Disponibili</option>
-                  <option value="noleggiato">Noleggiati</option>
-                </select>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
-                  <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path></svg>
-                  <span>Ordina per</span>
-                </div>
-                <select id="sortOrder" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-900 font-bold focus:outline-none focus:ring-1 focus:ring-slate-900">
-                  <option value="recenti">✨ Recenti</option>
-                  <option value="az">🔤 A - Z</option>
-                  <option value="za">🔤 Z - A</option>
-                  <option value="voto">⭐ Voto</option>
-                </select>
-              </div>
+              <select id="mainCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutte</option>
+                <option value="party">🎉 Party Game</option>
+                <option value="famiglia">👨‍👩‍👧‍👦 Introduttivi Family</option>
+                <option value="strategia">🧠 Strategia</option>
+                <option value="avventura">⚔️ Avventura e Tematici</option>
+                <option value="cooperativo">🤝 Cooperativi</option>
+                <option value="carte">🃏 Carte / Astratti</option>
+              </select>
             </div>
 
-            <div class="mt-3 pt-2.5 border-t border-slate-200 flex gap-3 justify-center">
-              <button onclick="azzeraFiltriModal()" class="w-1/2 bg-white hover:bg-slate-100 text-rose-600 border border-rose-300 font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
-                Cancella
-              </button>
-              <button onclick="applicaFiltriModal()" class="w-1/2 bg-slate-900 hover:bg-slate-950 text-white font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
-                Applica
-              </button>
+            <!-- 2. GENERE SPECIFICO -->
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                <span>Genere Specifico</span>
+              </div>
+              <select id="specificCategoryFilter" onchange="applicaFiltri()" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti i generi</option>
+              </select>
             </div>
+
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span>Giocatori</span>
+              </div>
+              <select id="playersFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="1">1 Giocatore</option>
+                <option value="2">2 Giocatori</option>
+                <option value="3">3 Giocatori</option>
+                <option value="4">4 Giocatori</option>
+                <option value="5">5 Giocatori</option>
+                <option value="6">6+ Giocatori</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Tempo</span>
+              </div>
+              <select id="timeFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="30">Max 30 min</option>
+                <option value="60">Max 1 ora</option>
+                <option value="120+">Più di 2 ore</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1 pb-1 border-b border-slate-100 lg:border-b-0">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                <span>Complessità</span>
+              </div>
+              <select id="difficultyFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="semplice">Semplice</option>
+                <option value="media">Media</option>
+                <option value="elevata">Elevata</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>Voto Min.</span>
+              </div>
+              <select id="minRatingFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="7">7.0+ ⭐</option>
+                <option value="7.5">7.5+ ⭐</option>
+                <option value="8">8.0+ ⭐</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                <span>Stato</span>
+              </div>
+              <select id="statusFilter" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="">Tutti</option>
+                <option value="disponibile">Disponibili</option>
+                <option value="noleggiato">Noleggiati</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                <svg class="w-3.5 h-3.5 text-slate-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path></svg>
+                <span>Ordina per</span>
+              </div>
+              <select id="sortOrder" class="w-full py-1 px-1.5 bg-slate-50 border border-slate-200 text-slate-900 font-bold focus:outline-none focus:ring-1 focus:ring-slate-900">
+                <option value="recenti">✨ Recenti</option>
+                <option value="az">🔤 A - Z</option>
+                <option value="za">🔤 Z - A</option>
+                <option value="voto">⭐ Voto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-200 flex gap-3 justify-center">
+            <button type="button" onclick="azzeraFiltriModal()" class="w-1/2 bg-white hover:bg-slate-100 text-rose-600 border border-rose-300 font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
+              Cancella
+            </button>
+            <button type="button" onclick="applicaFiltriModal()" class="w-1/2 bg-slate-900 hover:bg-slate-950 text-white font-bold py-1.5 px-4 text-xs transition-all shadow-sm">
+              Applica
+            </button>
           </div>
         </div>
       </div>
@@ -243,7 +241,7 @@
           </div>
         </div>
         <div class="flex gap-3 z-10 shrink-0">
-          <button onclick="apriCatalogoPuro()" class="bg-slate-900 text-white hover:bg-slate-950 font-extrabold text-xs md:text-sm px-4 py-2 shadow transition-transform hover:scale-105 flex items-center gap-2">
+          <button type="button" onclick="apriCatalogoPuro()" class="bg-slate-900 text-white hover:bg-slate-950 font-extrabold text-xs md:text-sm px-4 py-2 shadow transition-transform hover:scale-105 flex items-center gap-2">
             <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
             Sfoglia Catalogo
           </button>
@@ -257,17 +255,17 @@
             <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
             Ultimi Giochi Inseriti
           </h2>
-          <button onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 hover:underline">
+          <button type="button" onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 hover:underline">
             Vedi tutti ➔
           </button>
         </div>
 
         <div class="relative group">
-          <button onclick="scorriCarosello('homeRecentGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <button type="button" onclick="scorriCarosello('homeRecentGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
 
           <div id="homeRecentGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"></div>
 
-          <button onclick="scorriCarosello('homeRecentGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+          <button type="button" onclick="scorriCarosello('homeRecentGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
         </div>
       </div>
 
@@ -276,19 +274,19 @@
         <div class="flex items-center justify-between px-2 md:px-0">
           <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
             <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            Agenda & Prossimi Eventi
+            Agenda &amp; Prossimi Eventi
           </h2>
           <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1">In Sede</span>
         </div>
 
         <div class="relative group">
-          <button onclick="scorriCarosello('agendaGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <button type="button" onclick="scorriCarosello('agendaGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
 
           <div id="agendaGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1">
             <p class="text-slate-400 text-xs py-4 px-2">Caricamento eventi dall'agenda...</p>
           </div>
 
-          <button onclick="scorriCarosello('agendaGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+          <button type="button" onclick="scorriCarosello('agendaGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
         </div>
       </div>
 
@@ -303,13 +301,13 @@
         </div>
 
         <div class="relative group" onmouseenter="fermaAutoScrollNews()" onmouseleave="avviaAutoScrollNews()">
-          <button onclick="scorriCarosello('newsGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <button type="button" onclick="scorriCarosello('newsGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
 
           <div id="newsGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1">
             <p class="text-slate-400 text-xs py-4 px-2">Caricamento notizie dal mondo ludico...</p>
           </div>
 
-          <button onclick="scorriCarosello('newsGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+          <button type="button" onclick="scorriCarosello('newsGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
         </div>
       </div>
 
@@ -320,17 +318,17 @@
             <svg class="w-5 h-5 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             I Più Amati Dalla Community
           </h2>
-          <button onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">
+          <button type="button" onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">
             Vedi tutti ♥ ➔
           </button>
         </div>
 
         <div class="relative group">
-          <button onclick="scorriCarosello('homeFavoritesGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
+          <button type="button" onclick="scorriCarosello('homeFavoritesGrid', -320)" class="absolute -left-1 md:-left-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">‹</button>
 
           <div id="homeFavoritesGrid" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1 px-1"></div>
 
-          <button onclick="scorriCarosello('homeFavoritesGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
+          <button type="button" onclick="scorriCarosello('homeFavoritesGrid', 320)" class="absolute -right-1 md:-right-3 top-1/2 -translate-y-1/2 z-20 bg-orange-600 hover:bg-orange-700 text-white w-9 h-9 shadow-lg flex items-center justify-center font-bold text-lg transition-transform active:scale-95">›</button>
         </div>
       </div>
 
@@ -368,7 +366,7 @@
         <div>
           <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2.5">
             <svg class="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            Galleria Eventi & Serate
+            Galleria Eventi &amp; Serate
           </h2>
           <p class="text-xs md:text-sm text-slate-500 mt-1">Tutti i ricordi e i momenti più belli delle serate di gioco a Caltagirone.</p>
         </div>
@@ -386,7 +384,7 @@
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">La tua lista personale salvata su questo dispositivo.</p>
         </div>
-        <button onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3.5 py-2 transition-colors">
+        <button type="button" onclick="apriCatalogoPuro()" class="text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3.5 py-2 transition-colors">
           + Aggiungi altri giochi
         </button>
       </div>
@@ -399,8 +397,8 @@
       <!-- SCHERMATA ACCESSO / REGISTRAZIONE (VISIBILE SE NON LOGGATO) -->
       <div id="boxAuthContenitore" class="space-y-6">
         <div class="flex border-b border-amber-200">
-          <button onclick="mostraTabAuth('login')" id="tabLoginBtn" class="flex-1 py-3 text-xs md:text-sm font-black text-orange-600 border-b-2 border-orange-600 bg-white">Accedi (Login)</button>
-          <button onclick="mostraTabAuth('registrazione')" id="tabRegBtn" class="flex-1 py-3 text-xs md:text-sm font-bold text-slate-500 hover:text-slate-900 bg-slate-50">Registrati</button>
+          <button type="button" onclick="mostraTabAuth('login')" id="tabLoginBtn" class="flex-1 py-3 text-xs md:text-sm font-black text-orange-600 border-b-2 border-orange-600 bg-white">Accedi (Login)</button>
+          <button type="button" onclick="mostraTabAuth('registrazione')" id="tabRegBtn" class="flex-1 py-3 text-xs md:text-sm font-bold text-slate-500 hover:text-slate-900 bg-slate-50">Registrati</button>
         </div>
 
         <!-- FORM LOGIN -->
@@ -465,7 +463,8 @@
               </label>
               <input type="number" id="regCaptchaRisposta" required placeholder="Scrivi il risultato in numeri" class="w-full px-3 py-2 bg-white border border-amber-300 text-xs md:text-sm font-bold focus:ring-2 focus:ring-orange-600 focus:outline-none">
             </div>
-<!-- CONSENSO INFORMATIVA PRIVACY GDPR -->
+
+            <!-- CONSENSO INFORMATIVA PRIVACY GDPR -->
             <div class="flex items-start gap-2.5 bg-slate-50 p-3 border border-slate-200 rounded">
               <input type="checkbox" id="regPrivacyAccetto" required class="mt-0.5 w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0">
               <label for="regPrivacyAccetto" class="text-xs text-slate-700 leading-snug cursor-pointer select-none">
@@ -514,7 +513,7 @@
             <h2 class="text-2xl font-black text-slate-900">Benvenuto, <span id="socioNomeLabel" class="text-orange-600">Socio</span> 👋</h2>
             <p class="text-xs text-slate-500 mt-0.5">Gestisci i tuoi giochi preferiti, controlla i tuoi noleggi e vota i sondaggi.</p>
           </div>
-          <button onclick="eseguiLogout()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs px-4 py-2 border border-rose-200 transition-all">
+          <button type="button" onclick="eseguiLogout()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs px-4 py-2 border border-rose-200 transition-all">
             Esci / Logout
           </button>
         </div>
@@ -522,14 +521,14 @@
         <!-- GESTIONE PASSWORD E SICUREZZA -->
         <div class="bg-amber-50/50 p-4 border border-amber-200 rounded space-y-3">
           <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-            <span>🔒</span> Dati Account & Password
+            <span>🔒</span> Dati Account &amp; Password
           </h3>
           <div class="text-xs space-y-1">
             <p><strong>Email:</strong> <span id="profiloEmail" class="text-slate-600"></span></p>
             <div class="flex items-center gap-2 pt-1">
               <strong>Password:</strong>
               <span id="profiloPassword" class="font-mono bg-white px-2 py-0.5 border border-amber-200">••••••••</span>
-              <button onclick="togglePasswordInChiaro()" id="btnMostraPass" class="text-xs text-orange-600 font-bold hover:underline ml-1">Mostra</button>
+              <button type="button" onclick="togglePasswordInChiaro()" id="btnMostraPass" class="text-xs text-orange-600 font-bold hover:underline ml-1">Mostra</button>
             </div>
           </div>
 
@@ -537,7 +536,7 @@
             <label class="block text-xs font-bold text-slate-700">Cambia Password</label>
             <div class="flex gap-2">
               <input type="password" id="nuovaPasswordInput" placeholder="Nuova password" class="w-full px-3 py-1.5 bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              <button onclick="cambiaPasswordSocio()" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-4 py-1.5 text-xs shrink-0 shadow-sm">Aggiorna</button>
+              <button type="button" onclick="cambiaPasswordSocio()" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-4 py-1.5 text-xs shrink-0 shadow-sm">Aggiorna</button>
             </div>
             <div id="cambioPassMessaggio" class="hidden text-xs font-bold p-2 text-center"></div>
           </div>
@@ -569,7 +568,7 @@
             <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
               <span>❤️</span> I tuoi Preferiti (<span id="countPrefArea">0</span>)
             </h3>
-            <button onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">Vedi tutti ➔</button>
+            <button type="button" onclick="cambiaSezione('preferiti')" class="text-xs font-bold text-orange-600 hover:underline">Vedi tutti ➔</button>
           </div>
           <div id="preferitiAreaGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </div>
@@ -604,13 +603,13 @@
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider bg-orange-600 text-white px-2 py-0.5 rounded">Amministrazione</span>
             <h2 class="text-xl md:text-2xl font-black mt-1">Console Operativa GIOCALTA</h2>
-            <p class="text-xs text-amber-100/80" id="staffStatsSummary">Noleggi, Soci, Sondaggi e Agenda & Catalogo</p>
+            <p class="text-xs text-amber-100/80" id="staffStatsSummary">Noleggi, Soci, Sondaggi e Agenda &amp; Catalogo</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="caricaStaffOverview()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded transition-colors">
+            <button type="button" onclick="caricaStaffOverview()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded transition-colors">
               ↻ Aggiorna
             </button>
-            <button onclick="eseguiLogoutStaff()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-3.5 py-2 rounded transition-colors">
+            <button type="button" onclick="eseguiLogoutStaff()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-3.5 py-2 rounded transition-colors">
               Esci Staff
             </button>
           </div>
@@ -618,7 +617,7 @@
 
         <div id="staffGlobalFeedback" class="hidden text-xs font-bold p-3 rounded border"></div>
 
-       <!-- 4 SCHEDE OPERATIVE -->
+        <!-- 4 SCHEDE OPERATIVE -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 border border-amber-200/80 shadow-sm">
           <button type="button" onclick="cambiaSchedaStaff('noleggi')" id="staffTab-noleggi" class="py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all">
             📦 Noleggi
@@ -627,7 +626,7 @@
             👥 Soci
           </button>
           <button type="button" onclick="cambiaSchedaStaff('sondaggi-agenda')" id="staffTab-sondaggi-agenda" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
-            📊📅 Sondaggi & Agenda
+            📊📅 Sondaggi &amp; Agenda
           </button>
           <button type="button" onclick="cambiaSchedaStaff('catalogo')" id="staffTab-catalogo" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
             🎲 Catalogo
@@ -795,11 +794,11 @@
           <div class="border-t border-slate-100 pt-5 space-y-3">
             <h4 class="text-sm font-black text-slate-900">Elenco Noleggi (Restituzione)</h4>
             <div class="flex items-center justify-between gap-2 mb-2">
-  <span class="text-[11px] text-slate-500 font-semibold" id="staffNoleggiContatore"></span>
-  <button type="button" id="btnFiltroSoloNoleggiati" onclick="toggleFiltroSoloNoleggiati()" class="px-3 py-1.5 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-[11px]">
-    Mostra: Tutti
-  </button>
-</div>
+              <span class="text-[11px] text-slate-500 font-semibold" id="staffNoleggiContatore"></span>
+              <button type="button" id="btnFiltroSoloNoleggiati" onclick="toggleFiltroSoloNoleggiati()" class="px-3 py-1.5 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-[11px]">
+                Mostra: Tutti
+              </button>
+            </div>
             <div id="staffNoleggiLista" class="space-y-2 text-xs">
               <p class="text-slate-400">Caricamento noleggi...</p>
             </div>
@@ -809,59 +808,59 @@
         <!-- SCHEDA 2: SOCI -->
         <div id="staffPanel-soci" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-black text-slate-900">Gestione Soci & Richieste</h3>
-            <span class="text-[11px] text-slate-500">Cerca per nome, email o telefono e filtra per stato</span>
+            <div>
+              <h3 class="text-base font-black text-slate-900">Gestione Soci &amp; Richieste</h3>
+              <span class="text-[11px] text-slate-500">Cerca per nome, email o telefono e filtra per stato</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="staffFiltroSociInput" oninput="renderStaffSoci()" placeholder="Cerca socio..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs w-full sm:w-52 focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              <select id="staffFiltroStatoSocio" onchange="renderStaffSoci()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <option value="">Tutti gli stati</option>
+                <option value="attivo">Attivi</option>
+                <option value="sospeso">Sospesi</option>
+                <option value="in attesa">In attesa</option>
+              </select>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input type="text" id="staffFiltroSociInput" oninput="renderStaffSoci()" placeholder="Cerca socio..." class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs w-full sm:w-52 focus:ring-1 focus:ring-orange-600 focus:outline-none">
-            <select id="staffFiltroStatoSocio" onchange="renderStaffSoci()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-bold focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              <option value="">Tutti gli stati</option>
-              <option value="attivo">Attivi</option>
-              <option value="sospeso">Sospesi</option>
-              <option value="in attesa">In attesa</option>
-            </select>
-          </div>
-        </div>
-        <div id="staffSociLista" class="space-y-2.5 text-xs max-h-96 overflow-y-auto pr-1">
+          <div id="staffSociLista" class="space-y-2.5 text-xs max-h-96 overflow-y-auto pr-1">
             <p class="text-slate-400">Caricamento soci...</p>
           </div>
         </div>
 
-        <!-- SCHEDA 3: SONDAGGI -->
+        <!-- SCHEDA 3B (LEGACY): SONDAGGI -->
         <div id="staffPanel-sondaggi" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-5">
           <h3 class="text-base font-black text-slate-900">Crea Nuovo Sondaggio</h3>
-          <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-4">
+          <form id="formCreaSondaggioLegacy" onsubmit="gestisciCreaSondaggio(event)" class="space-y-4">
             <div>
               <label class="block text-[11px] font-bold text-slate-700 mb-1">Domanda / Titolo Sondaggio *</label>
-              <input type="text" id="sondaggioTitolo" required placeholder="Es. Quale gioco intavoliamo venerdì sera?" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+              <input type="text" id="sondaggioTitoloLegacy" required placeholder="Es. Quale gioco intavoliamo venerdì sera?" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 1 *</label>
-                <input type="text" id="sondaggioOpz1" required placeholder="Opzione A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <input type="text" id="sondaggioOpz1Legacy" required placeholder="Opzione A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 2 *</label>
-                <input type="text" id="sondaggioOpz2" required placeholder="Opzione B" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <input type="text" id="sondaggioOpz2Legacy" required placeholder="Opzione B" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 3 (opzionale)</label>
-                <input type="text" id="sondaggioOpz3" placeholder="Opzione C" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <input type="text" id="sondaggioOpz3Legacy" placeholder="Opzione C" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 4 (opzionale)</label>
-                <input type="text" id="sondaggioOpz4" placeholder="Opzione D" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <input type="text" id="sondaggioOpz4Legacy" placeholder="Opzione D" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Sfondo Card (URL immagine o colore hex, opzionale)</label>
-                <input type="text" id="sondaggioSfondo" placeholder="https://... oppure #fef3c7" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <input type="text" id="sondaggioSfondoLegacy" placeholder="https://... oppure #fef3c7" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Trasparenza Overlay (0.1 - 1, opzionale)</label>
-                <input type="text" id="sondaggioTrasparenza" placeholder="0.8" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
+                <input type="text" id="sondaggioTrasparenzaLegacy" placeholder="0.8" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
               </div>
             </div>
             <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">
@@ -870,7 +869,7 @@
           </form>
         </div>
 
-      <!-- SCHEDA 4: CATALOGO -->
+        <!-- SCHEDA 4: CATALOGO -->
         <div id="staffPanel-catalogo" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-8">
 
           <!-- AGGIUNGI / MODIFICA GIOCO A CATALOGO -->
@@ -1021,7 +1020,7 @@
       </div>
     </div>
 
-  <!-- SEZIONE 2: INFO & REGOLAMENTO -->
+    <!-- SEZIONE 2: INFO & REGOLAMENTO -->
     <div id="viewInfo" class="hidden space-y-6 max-w-4xl mx-auto mb-12">
       <div class="bg-white p-6 md:p-8 border border-amber-200/60 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-amber-100 pb-4">
@@ -1029,10 +1028,10 @@
             <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 mb-2">
               Guida GIOCALTA
             </span>
-            <h2 class="text-2xl font-black text-slate-900">Info & Regolamento Noleggio</h2>
+            <h2 class="text-2xl font-black text-slate-900">Info &amp; Regolamento Noleggio</h2>
             <p class="text-xs md:text-sm text-slate-600 mt-1">Benvenuti in <strong>GIOCALTA</strong> a Caltagirone: ecco come scegliere il gioco adatto alla serata e come controllarlo per restituirlo completo e pulito.</p>
           </div>
-          <button onclick="apriCatalogoPuro()" class="bg-amber-50 hover:bg-amber-100 text-slate-900 border border-amber-200 font-bold px-4 py-2.5 text-xs transition-all shrink-0">
+          <button type="button" onclick="apriCatalogoPuro()" class="bg-amber-50 hover:bg-amber-100 text-slate-900 border border-amber-200 font-bold px-4 py-2.5 text-xs transition-all shrink-0">
             Sfoglia il Catalogo ➔
           </button>
         </div>
@@ -1076,7 +1075,7 @@
           <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 mb-2">
             Sede GIOCALTA
           </span>
-          <h2 class="text-2xl font-black text-slate-900 mb-2">Contatti & Dove Siamo</h2>
+          <h2 class="text-2xl font-black text-slate-900 mb-2">Contatti &amp; Dove Siamo</h2>
           <p class="text-xs md:text-sm text-slate-600">Hai dubbi su un titolo, vuoi consigli per una serata o vuoi prenotare un noleggio a Caltagirone?</p>
         </div>
 
@@ -1097,10 +1096,10 @@
 
           <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="font-extrabold text-slate-800 text-base mb-1">Orari & Disponibilità</h3>
+              <h3 class="font-extrabold text-slate-800 text-base mb-1">Orari &amp; Disponibilità</h3>
               <p class="text-slate-600 text-xs leading-relaxed">Ritiri, consegne e sessioni di gioco in Via San Domenico Savio si concordano direttamente al +39 333 345 5179 in base alla disponibilità del momento.</p>
             </div>
-            <button onclick="apriCatalogoPuro()" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-4 text-xs transition-all">
+            <button type="button" onclick="apriCatalogoPuro()" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-4 text-xs transition-all">
               Torna al Catalogo ➔
             </button>
           </div>
@@ -1117,10 +1116,9 @@
         </div>
       </div>
     </div>
-    
     <!-- SEZIONE 4: SCHEDA DETTAGLIO GIOCO -->
     <div id="viewGioco" class="hidden max-w-4xl mx-auto">
-      <button onclick="tornaAlCatalogo(true)" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">
+      <button type="button" onclick="tornaAlCatalogo(true)" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">
         ⬅️ Torna indietro
       </button>
       <div id="dettaglioGiocoContainer" class="bg-white shadow-md border border-amber-200/60 overflow-hidden mb-12"></div>
@@ -1128,7 +1126,7 @@
 
     <!-- SEZIONE 5: SCHEDA DETTAGLIO EVENTO -->
     <div id="viewEvento" class="hidden max-w-4xl mx-auto">
-      <button onclick="tornaIndietroEvento()" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">
+      <button type="button" onclick="tornaIndietroEvento()" class="mb-4 inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 hover:text-orange-600 bg-white px-4 py-2 shadow-sm border border-amber-200/80 transition-colors">
         ⬅️ Torna indietro
       </button>
       <div id="dettaglioEventoContainer" class="bg-white shadow-md border border-amber-200/60 overflow-hidden mb-12 p-6 md:p-8 space-y-6"></div>
@@ -1149,7 +1147,8 @@
     const NUMERO_WHATSAPP = '393292242750';
 
     let giochiData = [];
-let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]');
+    let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]');
+    let newsData = [];
     let newsAutoScrollTimer = null;
     let preferitiIds = JSON.parse(localStorage.getItem('giocalta_preferiti') || '[]');
     let preferitiGlobaliMap = {};
@@ -1196,6 +1195,11 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function escapeJsSingleQuote(str) {
+      if (!str) return '';
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
     function formattaDataItaliana(dataStr) {
@@ -1288,7 +1292,7 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
     }
 
     function caricaSondaggi() {
-     fetch(APPS_SCRIPT_URL + '?action=getSondaggi')
+      fetch(APPS_SCRIPT_URL + '?action=getSondaggi')
         .then(res => res.json())
         .then(data => {
           if (Array.isArray(data)) {
@@ -1389,7 +1393,7 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
         s.opzioni.forEach((opz, idx) => {
           let isSelected = (haGiaVotato && opzioneScelta === idx);
           opzioniHtml += `
-            <button type="button" onclick="votaSondaggioSocio('${escapeHtml(s.id)}', ${idx})"
+            <button type="button" onclick="votaSondaggioSocio('${escapeJsSingleQuote(s.id)}', ${idx})"
                     class="w-full text-left p-2.5 border rounded mb-2 text-xs font-bold flex items-center justify-between transition-all ${isSelected ? 'bg-orange-600 text-white border-orange-600 shadow' : 'bg-white text-slate-800 border-amber-200 hover:bg-amber-50'}">
               <span>${escapeHtml(opz.testo)}</span>
               ${isSelected ? '<span class="text-[10px] bg-white/20 px-2 py-0.5 rounded font-black">✓ Votato</span>' : '<span class="text-[10px] text-orange-600 font-bold">Vota</span>'}
@@ -1573,12 +1577,7 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
       const grid = document.getElementById('newsGrid');
       if (!grid) return;
 
-      const feeds = [
-        'https://www.goblins.net/feed',
-        'https://www.io-gioco.it/feed/'
-      ];
-
-fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1eDMtIft51K5Ur49-WCKUC7SYu_WkBEYOhq4Q/exec?action=news')
+      fetch(APPS_SCRIPT_URL + '?action=news')
         .then(r => r.json())
         .then(data => {
           const lista = Array.isArray(data) ? data : (data.news || []);
@@ -1594,25 +1593,25 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
             };
           });
 
-        if (articoli.length === 0) {
-          articoli = [
-            {
-              titolo: 'Novità editoriali e nuove uscite sul catalogo GIOCALTA',
-              link: '#catalogo',
-              data: 'Aggiornato oggi',
-              fonte: 'GIOCALTA',
-              estratto: 'Scopri gli ultimi giochi da tavolo disponibili per il noleggio e le prossime serate ludiche a Caltagirone.',
-              foto: 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'
-            }
-          ];
-        }
+          if (articoli.length === 0) {
+            articoli = [
+              {
+                titolo: 'Novità editoriali e nuove uscite sul catalogo GIOCALTA',
+                link: '#catalogo',
+                data: 'Aggiornato oggi',
+                fonte: 'GIOCALTA',
+                estratto: 'Scopri gli ultimi giochi da tavolo disponibili per il noleggio e le prossime serate ludiche a Caltagirone.',
+                foto: 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'
+              }
+            ];
+          }
 
-        newsData = articoli.slice(0, 10);
-        renderNewsLudiche();
-        avviaAutoScrollNews();
-      }).catch(() => {
-        grid.innerHTML = '<p class="text-slate-400 text-xs py-4 px-2">Notizie temporaneamente non disponibili.</p>';
-      });
+          newsData = articoli.slice(0, 10);
+          renderNewsLudiche();
+          avviaAutoScrollNews();
+        }).catch(() => {
+          grid.innerHTML = '<p class="text-slate-400 text-xs py-4 px-2">Notizie temporaneamente non disponibili.</p>';
+        });
     }
 
     function renderNewsLudiche() {
@@ -1669,7 +1668,7 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
       }
     }
 
-   function popolaDropdownGeneriSpecifici() {
+    function popolaDropdownGeneriSpecifici() {
       const selectSpec = document.getElementById('specificCategoryFilter');
       if (!selectSpec) return;
       const valoreAttuale = selectSpec.value;
@@ -1714,7 +1713,8 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
       if (filterModal) filterModal.classList.add('hidden');
 
       ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewGioco', 'viewEvento'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
       });
 
       const stickyContainer = document.getElementById('stickySearchContainer');
@@ -1727,10 +1727,16 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
         }
       });
 
+      const viewTarget = document.getElementById('view' + nomeSezione.charAt(0).toUpperCase() + nomeSezione.slice(1));
+      if (viewTarget) viewTarget.classList.remove('hidden');
+
+      const navTarget = document.getElementById('nav-' + nomeSezione);
+      if (navTarget) {
+        navTarget.classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
+        navTarget.classList.remove('text-amber-100', 'font-semibold');
+      }
+
       if (nomeSezione === 'home') {
-        document.getElementById('viewHome').classList.remove('hidden');
-        document.getElementById('nav-home').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-home').classList.remove('text-amber-100', 'font-semibold');
         if (stickyContainer) stickyContainer.classList.add('hidden');
         renderHomeContenuti();
         caricaSondaggi();
@@ -1738,50 +1744,26 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
         avviaAutoScrollNews();
         window.scrollTo(0, 0);
       } else if (nomeSezione === 'catalogo') {
-        document.getElementById('viewCatalogo').classList.remove('hidden');
-        document.getElementById('nav-catalogo').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-catalogo').classList.remove('text-amber-100', 'font-semibold');
         if (stickyContainer) stickyContainer.classList.remove('hidden');
-        applicaFiltri();
+        if (typeof applicaFiltri === 'function') applicaFiltri();
       } else if (nomeSezione === 'galleria') {
-        document.getElementById('viewGalleria').classList.remove('hidden');
-        document.getElementById('nav-galleria').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-galleria').classList.remove('text-amber-100', 'font-semibold');
         if (stickyContainer) stickyContainer.classList.add('hidden');
         renderPaginaGalleria();
         window.scrollTo(0, 0);
       } else if (nomeSezione === 'preferiti') {
-        document.getElementById('viewPreferiti').classList.remove('hidden');
-        document.getElementById('nav-preferiti').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-preferiti').classList.remove('text-amber-100', 'font-semibold');
         if (stickyContainer) stickyContainer.classList.add('hidden');
-        renderPreferiti();
+        if (typeof renderPreferiti === 'function') renderPreferiti();
         window.scrollTo(0, 0);
       } else if (nomeSezione === 'registrazione') {
-        document.getElementById('viewRegistrazione').classList.remove('hidden');
-        document.getElementById('nav-registrazione').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-registrazione').classList.remove('text-amber-100', 'font-semibold');
         if (stickyContainer) stickyContainer.classList.add('hidden');
         caricaSondaggi();
-        verificaStatoSessioneSocio();
+        if (typeof verificaStatoSessioneSocio === 'function') verificaStatoSessioneSocio();
         window.scrollTo(0, 0);
       } else if (nomeSezione === 'staff') {
-        document.getElementById('viewStaff').classList.remove('hidden');
-        document.getElementById('nav-staff').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-staff').classList.remove('text-amber-100', 'font-semibold');
         if (stickyContainer) stickyContainer.classList.add('hidden');
-        aggiornaVistaStaff();
+        if (typeof aggiornaVistaStaff === 'function') aggiornaVistaStaff();
         window.scrollTo(0, 0);
-      } else if (nomeSezione === 'info') {
-        document.getElementById('viewInfo').classList.remove('hidden');
-        document.getElementById('nav-info').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-info').classList.remove('text-amber-100', 'font-semibold');
-        if (stickyContainer) stickyContainer.classList.add('hidden');
-        window.scrollTo(0, 0);
-      } else if (nomeSezione === 'contatti') {
-        document.getElementById('viewContatti').classList.remove('hidden');
-        document.getElementById('nav-contatti').classList.add('bg-white', 'text-orange-600', 'shadow-sm', 'font-bold');
-        document.getElementById('nav-contatti').classList.remove('text-amber-100', 'font-semibold');
+      } else if (nomeSezione === 'info' || nomeSezione === 'contatti') {
         if (stickyContainer) stickyContainer.classList.add('hidden');
         window.scrollTo(0, 0);
       }
@@ -1793,12 +1775,13 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
 
     window.addEventListener('popstate', function(e) {
       if (e.state && e.state.vista === 'dettaglio') {
-        mostraDettaglioGioco(e.state.giocoId, false);
+        if (typeof mostraDettaglioGioco === 'function') mostraDettaglioGioco(e.state.giocoId, false);
       } else if (e.state && e.state.vista === 'evento') {
         mostraDettaglioEvento(e.state.eventoId, false);
       } else {
         ['viewGioco', 'viewEvento', 'viewInfo', 'viewContatti', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewHome', 'viewCatalogo'].forEach(id => {
-          document.getElementById(id).classList.add('hidden');
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
         });
         const stickyContainer = document.getElementById('stickySearchContainer');
 
@@ -1848,7 +1831,7 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
 
     function applicaFiltriModal() {
       toggleFiltriModale();
-      applicaFiltri();
+      if (typeof applicaFiltri === 'function') applicaFiltri();
     }
 
     function azzeraFiltriModal() {
@@ -1864,8 +1847,10 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
 
     function azzeraFiltri() {
       document.getElementById('searchInput').value = '';
+      const boxVisibile = document.getElementById('searchBoxVisibile');
+      if (boxVisibile) boxVisibile.textContent = '';
       azzeraFiltriModal();
-      applicaFiltri();
+      if (typeof applicaFiltri === 'function') applicaFiltri();
     }
 
     function generaSlug(testo) {
@@ -2025,18 +2010,18 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
           });
         });
 
-        loadingEl.classList.add('hidden');
+        if (loadingEl) loadingEl.classList.add('hidden');
         popolaDropdownGeneriSpecifici();
-        aggiornaDatalistStaff();
-        renderStaffGiochiLista();
+        if (typeof aggiornaDatalistStaff === 'function') aggiornaDatalistStaff();
+        if (typeof renderStaffGiochiLista === 'function') renderStaffGiochiLista();
         aggiornaContatorePreferiti();
-        applicaFiltri();
+        if (typeof applicaFiltri === 'function') applicaFiltri();
         renderHomeContenuti();
         caricaPreferitiGlobali();
       } catch (err) {
         console.error(err);
-        loadingEl.classList.add('hidden');
-        errorEl.classList.remove('hidden');
+        if (loadingEl) loadingEl.classList.add('hidden');
+        if (errorEl) errorEl.classList.remove('hidden');
       }
     }
 
@@ -2115,9 +2100,9 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
         };
 
         let urlFotoEvento = ev.fotoHome || ev.fotoGalleria;
-let bannerFoto = urlFotoEvento
-  ? '<div class="h-48 md:h-56 bg-slate-100 overflow-hidden relative"><img src="' + escapeHtml(urlFotoEvento) + '" alt="' + escapeHtml(ev.titolo) + '" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src=\'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80\';"></div>'
-  : '';
+        let bannerFoto = urlFotoEvento
+          ? '<div class="h-48 md:h-56 bg-slate-100 overflow-hidden relative"><img src="' + escapeHtml(urlFotoEvento) + '" alt="' + escapeHtml(ev.titolo) + '" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src=\'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80\';"></div>'
+          : '';
 
         item.innerHTML = bannerFoto + `
           <div class="p-4 flex items-start justify-between gap-3">
@@ -2189,7 +2174,8 @@ let bannerFoto = urlFotoEvento
       if (!evento) return;
 
       ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewGioco'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
       });
       document.getElementById('viewEvento').classList.remove('hidden');
 
@@ -2216,7 +2202,7 @@ let bannerFoto = urlFotoEvento
         }
       }
 
-     const fotoAlbumEvento = [];
+      const fotoAlbumEvento = [];
       if (evento.fotoGalleria) fotoAlbumEvento.push(evento.fotoGalleria);
       if (Array.isArray(evento.altreFoto)) {
         evento.altreFoto.forEach(u => {
@@ -2252,6 +2238,7 @@ let bannerFoto = urlFotoEvento
       } else {
         galleriaHtml = `<div class="border-t border-slate-100 pt-6 text-center text-slate-400 text-xs py-8 bg-white/80"><p>Altre foto della serata in arrivo...</p></div>`;
       }
+
       let bannerCopertina = evento.fotoGalleria
         ? `<div class="h-64 md:h-96 bg-slate-100 overflow-hidden shadow-inner relative"><img src="${escapeHtml(evento.fotoGalleria)}" alt="${escapeHtml(evento.titolo)}" class="w-full h-full object-cover object-center"><div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30"><img src="logo-bianco.png" alt="Watermark" class="w-28 md:w-40 h-auto object-contain"></div></div>`
         : '';
@@ -2282,7 +2269,8 @@ let bannerFoto = urlFotoEvento
 
       if (scrollInCima) { window.scrollTo(0, 0); }
     }
-let __giocaltaIndiceFotoCorrente = 0;
+
+    let __giocaltaIndiceFotoCorrente = 0;
 
     function assicuraModalAlbumEvento_() {
       if (document.getElementById('giocaltaAlbumModal')) return;
@@ -2349,7 +2337,7 @@ let __giocaltaIndiceFotoCorrente = 0;
       aggiornaVistaAlbumEvento_();
     }
 
-   let __giocaltaZoomAttivo = false;
+    let __giocaltaZoomAttivo = false;
 
     function toggleZoomAlbumEvento() {
       const img = document.getElementById('giocaltaAlbumImgCorrente');
@@ -2443,7 +2431,7 @@ let __giocaltaIndiceFotoCorrente = 0;
         `).join('');
       }
     }
-    
+
     function renderHomeContenuti() {
       renderAgenda();
 
@@ -2458,7 +2446,7 @@ let __giocaltaIndiceFotoCorrente = 0;
             savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
             ultimaSezioneVisitata = 'home';
             window.history.pushState({ vista: 'dettaglio', giocoId: g.id }, '', '');
-            mostraDettaglioGioco(g.id, true);
+            if (typeof mostraDettaglioGioco === 'function') mostraDettaglioGioco(g.id, true);
           };
 
           let votoHtml = g.voto
@@ -2505,12 +2493,12 @@ let __giocaltaIndiceFotoCorrente = 0;
             savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
             ultimaSezioneVisitata = 'home';
             window.history.pushState({ vista: 'dettaglio', giocoId: g.id }, '', '');
-            mostraDettaglioGioco(g.id, true);
+            if (typeof mostraDettaglioGioco === 'function') mostraDettaglioGioco(g.id, true);
           };
           card.innerHTML = `
             <div class="h-44 md:h-52 bg-slate-100 overflow-hidden relative shadow-inner">
               <img src="${escapeHtml(g.foto)}" alt="${escapeHtml(g.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80'">
-              <button onclick="togglePreferito('${escapeHtml(g.id)}', event)" class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm p-1.5 rounded-full shadow-md z-20 flex items-center justify-center"><span>${heartSvg}</span></button>
+              <button type="button" onclick="togglePreferito('${escapeJsSingleQuote(g.id)}', event)" class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm p-1.5 rounded-full shadow-md z-20 flex items-center justify-center"><span>${heartSvg}</span></button>
               <span class="absolute bottom-2 left-2 bg-rose-600 text-white text-[11px] px-2 py-0.5 font-black shadow flex items-center gap-1"><svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>${numVotiGlobali} voti</span>
             </div>
             <div class="p-3.5 flex items-start justify-between gap-3">
@@ -2528,9 +2516,9 @@ let __giocaltaIndiceFotoCorrente = 0;
         });
       }
     }
-
     function renderGrigliaGiochi(lista, containerId) {
       const gridEl = document.getElementById(containerId);
+      if (!gridEl) return;
       gridEl.innerHTML = '';
       if (lista.length === 0) {
         gridEl.innerHTML = '<p class="col-span-full text-center text-slate-400 py-12 text-xs font-medium">Nessun gioco trovato in questa sezione.</p>';
@@ -2565,7 +2553,7 @@ let __giocaltaIndiceFotoCorrente = 0;
           <div class="w-32 md:w-full h-full md:h-52 bg-slate-200 overflow-hidden relative shrink-0">
             <img src="${escapeHtml(g.foto)}" alt="${escapeHtml(g.titolo)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
             ${tutorialIcon}
-            <button onclick="togglePreferito('${escapeHtml(g.id)}', event)" class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm p-1.5 rounded-full shadow-md z-20 flex items-center justify-center"><span>${heartSvg}</span></button>
+            <button type="button" onclick="togglePreferito('${escapeJsSingleQuote(g.id)}', event)" class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm p-1.5 rounded-full shadow-md z-20 flex items-center justify-center"><span>${heartSvg}</span></button>
             <div class="absolute top-2 right-2 z-10">${statusBadge}</div>
           </div>
           <div class="flex-grow min-w-0 flex flex-col justify-between p-0 md:p-4 py-1.5 md:py-4 pr-2 md:pr-4">
@@ -2622,13 +2610,32 @@ let __giocaltaIndiceFotoCorrente = 0;
         grid.appendChild(div);
       });
     }
-function condividiGiocoGiocalta(idGioco, event) {
+
+    function condividiGiocoGiocalta(idGioco, event) {
       if (event) event.stopPropagation();
       const gioco = giochiData.find(g => g.id === idGioco);
       const titoloGioco = gioco ? gioco.titolo : 'GIOCALTA';
       const linkCondivisione = window.location.origin + window.location.pathname + '#gioco=' + encodeURIComponent(idGioco);
       const testo = `Scopri "${titoloGioco}" su GIOCALTA`;
 
+      if (navigator.share) {
+        navigator.share({
+          title: 'GIOCALTA - ' + titoloGioco,
+          text: testo,
+          url: linkCondivisione
+        }).catch(function(err) {
+          if (err && err.name !== 'AbortError') {
+            apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
+          }
+        });
+      } else {
+        apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
+      }
+    }
+
+    function condividiPaginaGioco(idGioco, titoloGioco) {
+      const linkCondivisione = window.location.origin + window.location.pathname + '#gioco=' + encodeURIComponent(idGioco);
+      const testo = `Scopri "${titoloGioco}" su GIOCALTA`;
       if (navigator.share) {
         navigator.share({
           title: 'GIOCALTA - ' + titoloGioco,
@@ -2700,12 +2707,13 @@ function condividiGiocoGiocalta(idGioco, event) {
         footerAzioni.appendChild(btnCondividi);
       };
     })();
+
     (function aggiungiInstagramETiktokCondividiGiocalta_() {
       function condividiSuAppSocial_(nomeSocial, urlSocial, testoCompleto, link) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(testoCompleto).catch(function() {});
         }
-     if (navigator.share) {
+        if (navigator.share) {
           navigator.share({
             title: nomeSocial + ' - GIOCALTA',
             text: testoCompleto,
@@ -2735,7 +2743,7 @@ function condividiGiocoGiocalta(idGioco, event) {
         pannelloPrecedente(titolo, testoCompleto, link);
         const box = document.getElementById('giocaltaSharePanel');
         if (!box) return;
-        const griglia = box.querySelector('.grid.grid-cols-2');
+        const griglia = box.querySelector('.flex.flex-col.gap-1.5');
         if (!griglia || griglia.querySelector('[data-social-extra="ig-tt"]')) return;
 
         const tEnc = encodeURIComponent(testoCompleto);
@@ -2746,13 +2754,14 @@ function condividiGiocoGiocalta(idGioco, event) {
         `);
       };
     })();
-    
+
     function mostraDettaglioGioco(idGioco, scrollInCima) {
       const gioco = giochiData.find(g => g.id === idGioco);
       if (!gioco) return;
 
       ['viewHome', 'viewCatalogo', 'viewGalleria', 'viewPreferiti', 'viewRegistrazione', 'viewStaff', 'viewInfo', 'viewContatti', 'viewEvento'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
       });
       document.getElementById('viewGioco').classList.remove('hidden');
 
@@ -2774,12 +2783,12 @@ function condividiGiocoGiocalta(idGioco, event) {
       const urlWA = 'https://wa.me/' + NUMERO_WHATSAPP + '?text=' + msgWA;
       const btnWA = gioco.disponibile
         ? '<a href="' + urlWA + '" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 flex items-center justify-center gap-2.5 transition-all shadow-md text-sm md:text-base">💬 Prenota su WhatsApp</a>'
-        : '<button disabled class="w-full bg-slate-200 text-slate-400 font-bold py-3.5 px-6 cursor-not-allowed flex items-center justify-center gap-2.5">🚫 Attualmente Noleggiato</button>';
+        : '<button type="button" disabled class="w-full bg-slate-200 text-slate-400 font-bold py-3.5 px-6 cursor-not-allowed flex items-center justify-center gap-2.5">🚫 Attualmente Noleggiato</button>';
       const tutorialBtn = gioco.tutorial
         ? '<a href="' + escapeHtml(gioco.tutorial) + '" target="_blank" rel="noopener noreferrer" class="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold py-3.5 px-4 flex items-center justify-center gap-2 text-sm transition-all">▶ Guarda Tutorial Su YouTube</a>'
         : '';
 
-     container.innerHTML = `
+      container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
         <div class="md:col-span-5 bg-amber-50/50 p-4 flex items-center justify-center relative min-h-[280px] md:min-h-[450px] border-b md:border-b-0 md:border-r border-amber-100">
           <img src="${escapeHtml(gioco.foto)}" alt="${escapeHtml(gioco.titolo)}" class="w-full max-h-[420px] object-contain object-center rounded drop-shadow-sm" onerror="this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';">
@@ -2789,11 +2798,11 @@ function condividiGiocoGiocalta(idGioco, event) {
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase text-orange-600 bg-orange-50 px-3 py-1.5 border border-orange-100">${escapeHtml(gioco.tipo)}</span>
               <div class="flex flex-wrap items-center gap-2">
-                <button onclick="condividiPaginaGioco('${escapeHtml(gioco.id)}', '${escapeHtml(gioco.titolo)}')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 flex items-center gap-1.5 shadow-xs transition-colors">
+                <button type="button" onclick="condividiPaginaGioco('${escapeJsSingleQuote(gioco.id)}', '${escapeJsSingleQuote(gioco.titolo)}')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 flex items-center gap-1.5 shadow-xs transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
                   Condividi
                 </button>
-                <button onclick="togglePreferito('${escapeHtml(gioco.id)}', event)" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-slate-800 text-xs font-bold px-3.5 py-2 flex items-center">${heartBtnSvg}</button>
+                <button type="button" onclick="togglePreferito('${escapeJsSingleQuote(gioco.id)}', event)" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-slate-800 text-xs font-bold px-3.5 py-2 flex items-center">${heartBtnSvg}</button>
                 ${statusBadge}
               </div>
             </div>
@@ -2845,7 +2854,8 @@ function condividiGiocoGiocalta(idGioco, event) {
     }
 
     function applicaFiltri() {
-      const textQuery = document.getElementById('searchInput').value.toLowerCase();
+      const searchEl = document.getElementById('searchInput');
+      const textQuery = searchEl ? searchEl.value.toLowerCase() : '';
       const playersQuery = document.getElementById('playersFilter').value;
       const mainCatQuery = document.getElementById('mainCategoryFilter').value;
       const specificCatQuery = document.getElementById('specificCategoryFilter').value.toLowerCase();
@@ -2857,7 +2867,9 @@ function condividiGiocoGiocalta(idGioco, event) {
 
       const hasActiveFilters = playersQuery !== '' || mainCatQuery !== '' || specificCatQuery !== '' || statusQuery !== '' || diffQuery !== '' || minRatingQuery !== '' || timeQuery !== '' || sortQuery !== 'recenti';
       const badge = document.getElementById('activeFiltersBadge');
-      if (hasActiveFilters) badge.classList.remove('hidden'); else badge.classList.add('hidden');
+      if (badge) {
+        if (hasActiveFilters) badge.classList.remove('hidden'); else badge.classList.add('hidden');
+      }
 
       let filtrati = giochiData.filter(function(g) {
         const matchTitle = g.titolo.toLowerCase().indexOf(textQuery) !== -1;
@@ -2922,7 +2934,10 @@ function condividiGiocoGiocalta(idGioco, event) {
       renderGiochi(filtrati);
     }
 
-    document.getElementById('searchInput').addEventListener('input', applicaFiltri);
+    const searchInputEl = document.getElementById('searchInput');
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', applicaFiltri);
+    }
 
     window.addEventListener('DOMContentLoaded', function() {
       const dataInput = document.getElementById('noleggioData');
@@ -2931,19 +2946,19 @@ function condividiGiocoGiocalta(idGioco, event) {
       caricaNewsLudiche();
 
       const hashIniziale = window.location.hash.replace('#', '');
-    if (hashIniziale.startsWith('gioco=')) {
-      const idDaAprire = hashIniziale.replace('gioco=', '').trim();
-      const attendiGioco = setInterval(() => {
-        if (giochiData.length > 0) {
-          clearInterval(attendiGioco);
-          mostraDettaglioGioco(idDaAprire, true);
-        }
-      }, 200);
-    } else if (hashIniziale && ['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'staff', 'info', 'contatti'].includes(hashIniziale)) {
-      cambiaSezione(hashIniziale);
-    } else {
-      cambiaSezione('home');
-    }
+      if (hashIniziale.startsWith('gioco=')) {
+        const idDaAprire = hashIniziale.replace('gioco=', '').trim();
+        const attendiGioco = setInterval(() => {
+          if (giochiData.length > 0) {
+            clearInterval(attendiGioco);
+            mostraDettaglioGioco(idDaAprire, true);
+          }
+        }, 200);
+      } else if (hashIniziale && ['home', 'catalogo', 'galleria', 'preferiti', 'registrazione', 'staff', 'info', 'contatti'].includes(hashIniziale)) {
+        cambiaSezione(hashIniziale);
+      } else {
+        cambiaSezione('home');
+      }
     });
 
     // ==========================================
@@ -2984,7 +2999,7 @@ function condividiGiocoGiocalta(idGioco, event) {
       }
     }
 
- function verificaStatoSessioneSocio() {
+    function verificaStatoSessioneSocio() {
       const socioLoggato = localStorage.getItem('giocalta_socio_corrente');
       const boxAuth = document.getElementById('boxAuthContenitore');
       const boxAreaPers = document.getElementById('boxAreaPersonale');
@@ -2996,13 +3011,13 @@ function condividiGiocoGiocalta(idGioco, event) {
         if (typeof window.aggiornaBoxStatoIscrizioneGiocalta === 'function') {
           window.aggiornaBoxStatoIscrizioneGiocalta();
         }
-        boxAuth.classList.add('hidden');
-        boxAreaPers.classList.remove('hidden');
+        if (boxAuth) boxAuth.classList.add('hidden');
+        if (boxAreaPers) boxAreaPers.classList.remove('hidden');
         document.getElementById('socioNomeLabel').textContent = socio.nome || 'Socio';
         document.getElementById('profiloEmail').textContent = socio.email || '';
         document.getElementById('profiloPassword').textContent = '••••••••';
         document.getElementById('btnMostraPass').textContent = 'Mostra';
-        navText.textContent = 'Area Personale';
+        if (navText) navText.textContent = 'Area Personale';
         renderPreferitiAreaPersonale();
         caricaNoleggiSocio();
         caricaSondaggiAreaPersonale();
@@ -3031,9 +3046,9 @@ function condividiGiocoGiocalta(idGioco, event) {
             .catch(() => {});
         }
       } else {
-        boxAuth.classList.remove('hidden');
-        boxAreaPers.classList.add('hidden');
-        navText.textContent = 'Area Soci';
+        if (boxAuth) boxAuth.classList.remove('hidden');
+        if (boxAreaPers) boxAreaPers.classList.add('hidden');
+        if (navText) navText.textContent = 'Area Soci';
         mostraTabAuth('login');
       }
     }
@@ -3188,7 +3203,7 @@ function condividiGiocoGiocalta(idGioco, event) {
         });
     }
     // ==========================================
-   // PANNELLO AMMINISTRATIVO (#staff)
+    // PANNELLO AMMINISTRATIVO (#staff)
     // ==========================================
     function mostraFeedbackStaff(messaggio, tipo = 'ok') {
       const box = document.getElementById('staffGlobalFeedback');
@@ -3275,7 +3290,8 @@ function condividiGiocoGiocalta(idGioco, event) {
     function eseguiLogoutStaff() {
       staffSessionPassword = '';
       staffAuthenticated = false;
-      document.getElementById('staffGlobalFeedback').classList.add('hidden');
+      const fb = document.getElementById('staffGlobalFeedback');
+      if (fb) fb.classList.add('hidden');
       aggiornaVistaStaff();
     }
 
@@ -3318,7 +3334,7 @@ function condividiGiocoGiocalta(idGioco, event) {
         }
       });
 
-     if (scheda === 'sondaggi-agenda') {
+      if (scheda === 'sondaggi-agenda') {
         if (typeof caricaSondaggi === 'function') caricaSondaggi();
         if (typeof renderStaffSondaggiLista === 'function') renderStaffSondaggiLista();
         if (typeof renderStaffAgendaLista === 'function') renderStaffAgendaLista();
@@ -3500,7 +3516,7 @@ function condividiGiocoGiocalta(idGioco, event) {
       document.getElementById('btnSalvaEventoStaff').textContent = 'Aggiungi in Agenda';
     }
 
-   function getListaEventiCompletaStaff_() {
+    function getListaEventiCompletaStaff_() {
       const dalFoglio = (typeof eventiData !== 'undefined' && Array.isArray(eventiData)) ? eventiData : [];
       const locali = leggiListaStaff_(STORAGE_AGENDA_STAFF);
       const cancellati = locali.filter(x => x && x._cancellato).map(x => String(x.id));
@@ -3564,7 +3580,7 @@ function condividiGiocoGiocalta(idGioco, event) {
       locali.push({ id: idDec, _cancellato: true });
       salvaListaStaff_(STORAGE_AGENDA_STAFF, locali);
 
-    if (typeof eventiData !== 'undefined' && Array.isArray(eventiData)) {
+      if (typeof eventiData !== 'undefined' && Array.isArray(eventiData)) {
         eventiData = eventiData.filter(ev => String(ev.id) !== idDec);
         if (typeof renderAgenda === 'function') renderAgenda();
       }
@@ -3674,26 +3690,27 @@ function condividiGiocoGiocalta(idGioco, event) {
     }
 
     function applicaOverviewStaff(data) {
-    staffSociList = data.soci || [];
-    staffNoleggiList = data.noleggi || [];
-    staffGiochiList = data.giochi || [];
+      staffSociList = data.soci || [];
+      staffNoleggiList = data.noleggi || [];
+      staffGiochiList = data.giochi || [];
 
-    const noleggiInCorso = staffNoleggiList.filter(n => {
-      const st = String(n.stato || '').trim().toLowerCase();
-      return !st.includes('rientrat') && !st.includes('restituit') && !st.includes('chius');
-    }).length;
+      const noleggiInCorso = staffNoleggiList.filter(n => {
+        const st = String(n.stato || '').trim().toLowerCase();
+        return !st.includes('rientrat') && !st.includes('restituit') && !st.includes('chius');
+      }).length;
 
-    const summary = document.getElementById('staffStatsSummary');
-    if (summary) {
-      summary.textContent = `Soci: ${staffSociList.length} • Noleggi in corso: ${noleggiInCorso} (Totali: ${staffNoleggiList.length}) • Sondaggi: ${data.sondaggiCount || 0} • Eventi: ${data.agendaCount || 0}`;
+      const summary = document.getElementById('staffStatsSummary');
+      if (summary) {
+        summary.textContent = `Soci: ${staffSociList.length} • Noleggi in corso: ${noleggiInCorso} (Totali: ${staffNoleggiList.length}) • Sondaggi: ${data.sondaggiCount || 0} • Eventi: ${data.agendaCount || 0}`;
+      }
+
+      aggiornaDatalistStaff();
+      renderStaffSoci();
+      renderStaffNoleggi();
+      renderStaffGiochiLista();
     }
 
-    aggiornaDatalistStaff();
-    renderStaffSoci();
-    renderStaffNoleggi();
-    renderStaffGiochiLista();
-  }
-function cambiaStatoSocioStaff(riga, nuovoStato) {
+    function cambiaStatoSocioStaff(riga, nuovoStato) {
       if (!riga || riga < 2) {
         mostraFeedbackStaff("Numero di riga socio non trovato.", 'err');
         return;
@@ -3804,8 +3821,7 @@ function cambiaStatoSocioStaff(riga, nuovoStato) {
         }
       });
     }
-    
-    
+
     function renderStaffSoci() {
       const container = document.getElementById('staffSociLista');
       if (!container) return;
@@ -3897,7 +3913,8 @@ function cambiaStatoSocioStaff(riga, nuovoStato) {
       })
       .catch(() => mostraFeedbackStaff("Errore di rete durante l'attivazione socio.", 'err'));
     }
-function creaLinkWhatsAppNoleggio(telefonoRaw, nomeSocio, titoloGioco, dataRientro) {
+
+    function creaLinkWhatsAppNoleggio(telefonoRaw, nomeSocio, titoloGioco, dataRientro) {
       let cifre = String(telefonoRaw || '').replace(/\D+/g, '');
       if (!cifre) return '';
       if (cifre.startsWith('00')) cifre = cifre.slice(2);
@@ -3908,9 +3925,11 @@ function creaLinkWhatsAppNoleggio(telefonoRaw, nomeSocio, titoloGioco, dataRient
       const nomePulito = String(nomeSocio || 'Socio').trim();
       const giocoPulito = String(titoloGioco || 'il gioco noleggiato').trim();
       const scadenzaTesto = dataRientro
-        ? ` previsto per il ${String(dataRientro).trim()}` : '';  const testo = `Ciao ${nomePulito}, ti inviamo un promemoria dallo staff di GIOCALTA per il rientro di "${giocoPulito}"${scadenzaTesto}. Grazie!`;
+        ? ` previsto per il ${String(dataRientro).trim()}` : '';
+      const testo = `Ciao ${nomePulito}, ti inviamo un promemoria dallo staff di GIOCALTA per il rientro di "${giocoPulito}"${scadenzaTesto}. Grazie!`;
       return `https://wa.me/${cifre}?text=${encodeURIComponent(testo)}`;
     }
+
     let mostraSoloNoleggiati = false;
 
     function toggleFiltroSoloNoleggiati() {
@@ -3924,11 +3943,12 @@ function creaLinkWhatsAppNoleggio(telefonoRaw, nomeSocio, titoloGioco, dataRient
       }
       renderStaffNoleggi();
     }
+
     function renderStaffNoleggi() {
       const container = document.getElementById('staffNoleggiLista');
       if (!container) return;
 
-     const listaFiltrata = mostraSoloNoleggiati
+      const listaFiltrata = mostraSoloNoleggiati
         ? staffNoleggiList.filter(item => String(item.stato || '').trim().toLowerCase() !== 'restituito')
         : staffNoleggiList;
 
@@ -3948,7 +3968,7 @@ function creaLinkWhatsAppNoleggio(telefonoRaw, nomeSocio, titoloGioco, dataRient
 
       container.innerHTML = listaFiltrata.map(n => {
         const isRestituito = String(n.stato || '').trim().toLowerCase() === 'restituito';
-let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp || '';
+        let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp || '';
         if (!telefonoSocio && typeof staffSociList !== 'undefined' && Array.isArray(staffSociList)) {
           const rifSocio = String(n.socio || '').trim().toLowerCase();
           const socioMatch = staffSociList.find(s =>
@@ -3971,9 +3991,9 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
               <div class="font-extrabold text-slate-900">🎲 ${escapeHtml(n.gioco)} <span class="text-[10px] px-2 py-0.5 rounded font-bold ${isRestituito ? 'bg-slate-200 text-slate-700' : 'bg-orange-100 text-orange-800'}">${escapeHtml(n.stato)}</span></div>
               <div class="text-[11px] text-slate-600">Socio: <strong>${escapeHtml(n.socio)}</strong> • Data: ${escapeHtml(formattaDataItaliana(n.data) || '-')}</div>
             </div>
-            <div class="shrink-0">
-            ${waBtnHtml}
-              ${!isRestituito ? `<button onclick="chiudiNoleggioStaff(${Number(n.riga)}, '${encodeURIComponent(n.gioco)}')" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-3 py-1.5 rounded text-[11px]">Chiudi / Restituito</button>` : ''}
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${waBtnHtml}
+              ${!isRestituito ? `<button type="button" onclick="chiudiNoleggioStaff(${Number(n.riga)}, '${encodeURIComponent(n.gioco)}')" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-3 py-1.5 rounded text-[11px]">Chiudi / Restituito</button>` : ''}
             </div>
           </div>
         `;
@@ -4027,72 +4047,6 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
         }
       })
       .catch(() => mostraFeedbackStaff("Errore di rete nella chiusura noleggio.", 'err'));
-    }
-
-    function gestisciCreaSondaggio(e) {
-      e.preventDefault();
-      const titolo = document.getElementById('sondaggioTitolo').value.trim();
-      const opzioni = [
-        document.getElementById('sondaggioOpz1').value.trim(),
-        document.getElementById('sondaggioOpz2').value.trim(),
-        document.getElementById('sondaggioOpz3').value.trim(),
-        document.getElementById('sondaggioOpz4').value.trim()
-      ].filter(Boolean);
-
-      const sfondo = document.getElementById('sondaggioSfondo').value.trim();
-      const trasparenza = document.getElementById('sondaggioTrasparenza').value.trim();
-
-      chiamaAppsScript({
-        action: 'creaSondaggio',
-        staffPassword: staffSessionPassword,
-        titolo: titolo,
-        opzioni: opzioni,
-        sfondo: sfondo,
-        trasparenza: trasparenza
-      })
-      .then(res => {
-        if (res && res.status === 'success') {
-          mostraFeedbackStaff("Sondaggio creato con successo.", 'ok');
-          document.getElementById('formCreaSondaggio').reset();
-          caricaSondaggi();
-          caricaStaffOverview();
-        } else {
-          mostraFeedbackStaff((res && res.message) || "Errore nella creazione del sondaggio.", 'err');
-        }
-      })
-      .catch(() => mostraFeedbackStaff("Errore di rete nella creazione del sondaggio.", 'err'));
-    }
-
-    function gestisciAggiungiEvento(e) {
-      e.preventDefault();
-      const payload = {
-        action: 'aggiungiEvento',
-        staffPassword: staffSessionPassword,
-        giorno: document.getElementById('eventoGiorno').value.trim(),
-        mese: document.getElementById('eventoMese').value.trim(),
-        anno: document.getElementById('eventoAnno').value.trim(),
-        titolo: document.getElementById('eventoTitolo').value.trim(),
-        tipo: document.getElementById('eventoTipo').value.trim() || 'Serata Ludica',
-        descrizione: document.getElementById('eventoDescrizione').value.trim(),
-        fotoHome: document.getElementById('eventoFoto').value.trim(),
-        altreFoto: document.getElementById('eventoAltreFoto').value.trim(),
-        mostraInGalleria: document.getElementById('eventoGalleria').checked ? 'SI' : 'NO'
-      };
-
-      chiamaAppsScript(payload)
-        .then(res => {
-          if (res && res.status === 'success') {
-            mostraFeedbackStaff("Evento aggiunto all'Agenda con successo.", 'ok');
-            document.getElementById('formAggiungiEvento').reset();
-            document.getElementById('eventoAnno').value = '2026';
-            document.getElementById('eventoGalleria').checked = true;
-            ricaricaAgendaSheet();
-            caricaStaffOverview();
-          } else {
-            mostraFeedbackStaff((res && res.message) || "Errore nell'aggiunta dell'evento.", 'err');
-          }
-        })
-        .catch(() => mostraFeedbackStaff("Errore di rete nell'aggiunta dell'evento.", 'err'));
     }
 
     function resetFormGiocoStaff() {
@@ -4282,781 +4236,713 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     const scriptAgenda = document.createElement('script');
     scriptAgenda.src = 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/gviz/tq?sheet=Agenda&tqx=responseHandler:processAgendaData';
     document.body.appendChild(scriptAgenda);
-
-    function condividiPaginaGioco(idGioco, titoloGioco) {
-      const baseUrl = window.location.href.split('#')[0];
-      const urlCondivisione = baseUrl + '#gioco=' + encodeURIComponent(idGioco);
-      const testo = 'Guarda "' + titoloGioco + '" su GIOCALTA (Noleggio Giochi da Tavolo Caltagirone):';
-
-      if (navigator.share) {
-        navigator.share({
-          title: titoloGioco + ' - GIOCALTA',
-          text: testo,
-          url: urlCondivisione
-        }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(testo + ' ' + urlCondivisione).then(() => {
-          alert('✅ Link del gioco copiato! Ora puoi incollarlo su WhatsApp o dove preferisci.');
-        });
-      } else {
-        prompt('Copia questo link per condividere il gioco:', urlCondivisione);
-      }
-    }
   </script>
+
   <!-- MODAL MODIFICA SOCIO STAFF -->
-<div id="modalModificaSocio" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-  <div class="bg-white rounded-xl border border-amber-200 shadow-2xl w-full max-w-md overflow-hidden">
-    <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
-      <h3 class="font-black text-slate-900 text-sm">Modifica dati socio</h3>
-      <button type="button" onclick="chiudiModificaSocioStaff()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">&times;</button>
+  <div id="modalModificaSocio" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-amber-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
+        <h3 class="font-black text-slate-900 text-sm">Modifica dati socio</h3>
+        <button type="button" onclick="chiudiModificaSocioStaff()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">&times;</button>
+      </div>
+
+      <form id="formModificaSocioStaff" onsubmit="salvaModificaSocioStaff(event)" class="p-5 space-y-3.5 text-xs">
+        <input type="hidden" id="editSocioRiga">
+
+        <div>
+          <label for="editSocioNome" class="block font-bold text-slate-700 mb-1">Nome e Cognome</label>
+          <input type="text" id="editSocioNome" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+        </div>
+
+        <div>
+          <label for="editSocioEmail" class="block font-bold text-slate-700 mb-1">Email</label>
+          <input type="email" id="editSocioEmail" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+        </div>
+
+        <div>
+          <label for="editSocioTelefono" class="block font-bold text-slate-700 mb-1">Telefono / WhatsApp</label>
+          <input type="text" id="editSocioTelefono" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+        </div>
+
+        <div>
+          <label for="editSocioStato" class="block font-bold text-slate-700 mb-1">Stato socio</label>
+          <select id="editSocioStato" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-orange-500">
+            <option value="Attivo">Attivo</option>
+            <option value="Registrato">Registrato</option>
+            <option value="Sospeso">Sospeso</option>
+            <option value="In attesa">In attesa</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="chiudiModificaSocioStaff()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">Annulla</button>
+          <button type="submit" id="btnSalvaModificaSocio" class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-black">Salva modifiche</button>
+        </div>
+      </form>
     </div>
-
-    <form id="formModificaSocioStaff" onsubmit="salvaModificaSocioStaff(event)" class="p-5 space-y-3.5 text-xs">
-      <input type="hidden" id="editSocioRiga">
-
-      <div>
-        <label for="editSocioNome" class="block font-bold text-slate-700 mb-1">Nome e Cognome</label>
-        <input type="text" id="editSocioNome" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
-      </div>
-
-      <div>
-        <label for="editSocioEmail" class="block font-bold text-slate-700 mb-1">Email</label>
-        <input type="email" id="editSocioEmail" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
-      </div>
-
-      <div>
-        <label for="editSocioTelefono" class="block font-bold text-slate-700 mb-1">Telefono / WhatsApp</label>
-        <input type="text" id="editSocioTelefono" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
-      </div>
-
-      <div>
-        <label for="editSocioStato" class="block font-bold text-slate-700 mb-1">Stato socio</label>
-        <select id="editSocioStato" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-orange-500">
-  <option value="Attivo">Attivo</option>
-  <option value="Registrato">Registrato</option>
-  <option value="Sospeso">Sospeso</option>
-  <option value="In attesa">In attesa</option>
-</select>
-      </div>
-
-      <div class="pt-2 flex justify-end gap-2">
-        <button type="button" onclick="chiudiModificaSocioStaff()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">Annulla</button>
-        <button type="submit" id="btnSalvaModificaSocio" class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-black">Salva modifiche</button>
-      </div>
-    </form>
   </div>
-</div>
-  <script>
-(function sistemaNewsEUrlGiocalta_() {
-  if (typeof window.newsData === 'undefined') {
-    window.newsData = [];
-  }
-
-  window.avviaAutoScrollNews = function() {
-    if (typeof window.fermaAutoScrollNews === 'function') {
-      window.fermaAutoScrollNews();
-    }
-    const grid = document.getElementById('newsGrid');
-    if (!grid || !Array.isArray(window.newsData) || window.newsData.length <= 1) return;
-    window.newsAutoScrollTimer = setInterval(function() {
-      const viewHome = document.getElementById('viewHome');
-      if (!viewHome || viewHome.classList.contains('hidden')) return;
-      const maxScroll = grid.scrollWidth - grid.clientWidth;
-      if (maxScroll <= 0) return;
-      if (grid.scrollLeft >= maxScroll - 10) {
-        grid.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        grid.scrollBy({ left: 320, behavior: 'smooth' });
-      }
-    }, 4500);
-  };
-
-  const base = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
-  window.GIOCALTA_BASE_URL = base.endsWith('/') ? base : base + '/';
-  window.getLinkSezioneGiocalta = function(sezione) {
-    const hash = sezione ? '#' + String(sezione).replace(/^#/, '') : '';
-    return window.GIOCALTA_BASE_URL + hash;
-  };
-})();
-</script>
 
   <script>
-(function tuttoCompletoGiocalta_() {
-  if (typeof window.newsData === 'undefined') {
-    window.newsData = [];
-  }
-
-  window.avviaAutoScrollNews = function() {
-    if (typeof window.fermaAutoScrollNews === 'function') {
-      window.fermaAutoScrollNews();
+  (function tuttoCompletoGiocalta_() {
+    if (typeof window.newsData === 'undefined') {
+      window.newsData = [];
     }
-    const grid = document.getElementById('newsGrid');
-    if (!grid || !Array.isArray(window.newsData) || window.newsData.length <= 1) return;
-    window.newsAutoScrollTimer = setInterval(function() {
-      const viewHome = document.getElementById('viewHome');
-      if (!viewHome || viewHome.classList.contains('hidden')) return;
-      const maxScroll = grid.scrollWidth - grid.clientWidth;
-      if (maxScroll <= 0) return;
-      if (grid.scrollLeft >= maxScroll - 10) {
-        grid.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        grid.scrollBy({ left: 320, behavior: 'smooth' });
+
+    window.avviaAutoScrollNews = function() {
+      if (typeof window.fermaAutoScrollNews === 'function') {
+        window.fermaAutoScrollNews();
       }
-    }, 4500);
-  };
-
-  const base = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
-  window.GIOCALTA_BASE_URL = base.endsWith('/') ? base : base + '/';
-  window.getLinkSezioneGiocalta = function(sezione) {
-    const hash = sezione ? '#' + String(sezione).replace(/^#/, '') : '';
-    return window.GIOCALTA_BASE_URL + hash;
-  };
-
-  function getGiocoCorrente_() {
-    const viewGioco = document.getElementById('viewGioco');
-    if (viewGioco && !viewGioco.classList.contains('hidden')) {
-      const h2 = viewGioco.querySelector('h2');
-      if (h2 && Array.isArray(window.giochiData)) {
-        const trovato = window.giochiData.find(g => g.titolo.trim() === h2.textContent.trim());
-        if (trovato) return trovato;
-      }
-    }
-    return { id: 'giocalta', titolo: 'GIOCALTA' };
-  }
-
-  window.copiaLinkGiocalta = function(linkCodificato) {
-    const url = decodeURIComponent(linkCodificato);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function() {
-        alert('Link copiato negli appunti!');
-      });
-    }
-  };
-
-  window.condividiAppSocialGiocalta = function(nomeSocial, urlSocial, testoEnc, linkEnc) {
-    const testoCompleto = decodeURIComponent(testoEnc);
-    const link = decodeURIComponent(linkEnc);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(testoCompleto).catch(function() {});
-    }
-    alert('Testo e link copiati! Aprirà ' + nomeSocial + ': incolla dove vuoi condividere.');
-    window.open(urlSocial, '_blank', 'noopener,noreferrer');
-  };
-
- window.apriPannelloSocialGiocalta = function(titolo, testoCompleto, link) {
-    const waUrl = 'https://wa.me/?text=' + encodeURIComponent(testoCompleto);
-    const fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
-    const tgUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(titolo);
-    const xUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(testoCompleto);
-    const liUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link);
-    const mailUrl = 'mailto:?subject=' + encodeURIComponent(titolo) + '&body=' + encodeURIComponent(testoCompleto);
-    const tEnc = encodeURIComponent(testoCompleto);
-    const lEnc = encodeURIComponent(link);
-
-    let box = document.getElementById('giocaltaSharePanel');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'giocaltaSharePanel';
-      box.className = 'fixed bottom-4 right-4 z-50 bg-white border border-amber-300 shadow-2xl rounded-xl p-3.5 text-xs space-y-2.5 w-64';
-      document.body.appendChild(box);
-    }
-
-    box.innerHTML = `
-      <div class="flex items-center justify-between font-black text-slate-900 border-b border-slate-100 pb-1.5">
-        <span>Condividi "${String(titolo || 'GIOCALTA').replace(/</g, '&lt;')}"</span>
-        <button type="button" onclick="document.getElementById('giocaltaSharePanel').remove()" class="text-slate-400 hover:text-slate-800 px-1 font-bold">✕</button>
-      </div>
-      <div class="grid grid-cols-2 gap-1.5">
-        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-2 rounded text-center">WhatsApp</a>
-        <a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-2 rounded text-center">Facebook</a>
-        <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-2.5 py-2 rounded text-center">Telegram</a>
-        <a href="${xUrl}" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-2.5 py-2 rounded text-center">X (Twitter)</a>
-        <a href="${liUrl}" target="_blank" rel="noopener noreferrer" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-2.5 py-2 rounded text-center">LinkedIn</a>
-        <a href="${mailUrl}" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2.5 py-2 rounded text-center">Email</a>
-        <button type="button" onclick="condividiAppSocialGiocalta('Instagram', 'https://www.instagram.com/', '${tEnc}', '${lEnc}')" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-2.5 py-2 rounded text-center">Instagram</button>
-        <button type="button" onclick="condividiAppSocialGiocalta('TikTok', 'https://www.tiktok.com/', '${tEnc}', '${lEnc}')" class="bg-neutral-950 hover:bg-neutral-800 text-white font-bold px-2.5 py-2 rounded text-center">TikTok</button>
-      </div>
-      <button type="button" onclick="copiaLinkGiocalta('${lEnc}')" class="w-full bg-slate-950 hover:bg-black text-white font-bold px-3 py-2 rounded text-center">Copia link</button>
-    `;
-  };
-
-window.condividiGiocoGiocalta = function(idGioco, event) {
-    if (event) event.stopPropagation();
-    const gioco = (Array.isArray(window.giochiData) && window.giochiData.find(g => g.id === idGioco)) || getGiocoCorrente_();
-    const idPulito = (gioco && gioco.id) ? gioco.id : idGioco;
-    const titoloGioco = (gioco && gioco.titolo) ? gioco.titolo : 'GIOCALTA';
-    const linkCondivisione = idPulito
-      ? window.getLinkSezioneGiocalta('gioco=' + encodeURIComponent(idPulito))
-      : window.getLinkSezioneGiocalta('catalogo');
-    const testo = 'Scopri "' + titoloGioco + '" su GIOCALTA';
-
-    window.apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
-  };
-
-
-  window.condividiPaginaGioco = function(idGioco, titoloGioco) {
-    window.condividiGiocoGiocalta(idGioco);
-  };
-
-  const origMostraDettaglio = window.mostraDettaglioGioco;
-  if (typeof origMostraDettaglio === 'function') {
-    window.mostraDettaglioGioco = function(idGioco, scrollInCima) {
-      origMostraDettaglio.apply(this, arguments);
-      if (idGioco) {
-        const nuovoHash = '#gioco=' + encodeURIComponent(idGioco);
-        if (window.location.hash !== nuovoHash) {
-          history.replaceState({ vista: 'dettaglio', giocoId: idGioco }, '', nuovoHash);
+      const grid = document.getElementById('newsGrid');
+      if (!grid || !Array.isArray(window.newsData) || window.newsData.length <= 1) return;
+      window.newsAutoScrollTimer = setInterval(function() {
+        const viewHome = document.getElementById('viewHome');
+        if (!viewHome || viewHome.classList.contains('hidden')) return;
+        const maxScroll = grid.scrollWidth - grid.clientWidth;
+        if (maxScroll <= 0) return;
+        if (grid.scrollLeft >= maxScroll - 10) {
+          grid.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          grid.scrollBy({ left: 320, behavior: 'smooth' });
         }
+      }, 4500);
+    };
+
+    const base = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
+    window.GIOCALTA_BASE_URL = base.endsWith('/') ? base : base + '/';
+    window.getLinkSezioneGiocalta = function(sezione) {
+      const hash = sezione ? '#' + String(sezione).replace(/^#/, '') : '';
+      return window.GIOCALTA_BASE_URL + hash;
+    };
+
+    function getGiocoCorrente_() {
+      const viewGioco = document.getElementById('viewGioco');
+      if (viewGioco && !viewGioco.classList.contains('hidden')) {
+        const h2 = viewGioco.querySelector('h2');
+        if (h2 && Array.isArray(window.giochiData)) {
+          const trovato = window.giochiData.find(g => g.titolo.trim() === h2.textContent.trim());
+          if (trovato) return trovato;
+        }
+      }
+      return { id: 'giocalta', titolo: 'GIOCALTA' };
+    }
+
+    window.copiaLinkGiocalta = function(linkCodificato) {
+      const url = decodeURIComponent(linkCodificato);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          alert('Link copiato negli appunti!');
+        });
       }
     };
-  }
 
-  function assicuraPulsanteCondividi_() {
-    const container = document.getElementById('dettaglioGiocoContainer');
-    if (!container) return;
-    const blocchi = container.querySelectorAll('.space-y-3.pt-5.border-t.border-slate-100');
-    const footerAzioni = blocchi[blocchi.length - 1];
-    if (!footerAzioni || footerAzioni.querySelector('[data-btn-condividi-giocalta="1"]')) return;
-
-    const gioco = getGiocoCorrente_();
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.setAttribute('data-btn-condividi-giocalta', '1');
-    btn.className = 'w-full bg-amber-50 hover:bg-amber-100 text-slate-800 border border-amber-200 font-bold py-3.5 px-4 flex items-center justify-center gap-2 text-sm transition-all';
-    btn.innerHTML = '📤 Condividi';
-    btn.onclick = function(ev) { window.condividiGiocoGiocalta(gioco.id, ev); };
-    footerAzioni.appendChild(btn);
-  }
-
-  const observer = new MutationObserver(assicuraPulsanteCondividi_);
-  document.addEventListener('DOMContentLoaded', function() {
-    assicuraPulsanteCondividi_();
-    const target = document.getElementById('dettaglioGiocoContainer') || document.body;
-    observer.observe(target, { childList: true, subtree: true });
-  });
-})();
-</script>
-  <script>
-(function adeguaLinguaggioAssociativoGiocalta_() {
-  document.title = 'GIOCALTA — Ludoteca e Prestito Giochi da Tavolo per i Soci | Caltagirone';
-
-  const sostituzioni = [
-    [/\bNoleggio Giochi da Tavolo\b/gi, 'Ludoteca e Prestito Giochi da Tavolo per i Soci'],
-    [/\bnoleggio giochi da tavolo\b/gi, 'prestito giochi da tavolo riservato ai soci'],
-    [/\bNoleggio\b/g, 'Prestito ludico'],
-    [/\bnoleggio\b/g, 'prestito ludico'],
-    [/\bClienti\b/g, 'Soci'],
-    [/\bclienti\b/g, 'soci'],
-    [/\bCliente\b/g, 'Socio'],
-    [/\bcliente\b/g, 'socio'],
-    [/\bArea Clienti\b/gi, 'Area Soci'],
-    [/\bNuovo Cliente\b/gi, 'Nuovo Socio']
-  ];
-
-  function aggiornaTestoNodo_(nodo) {
-    if (!nodo || nodo.nodeType !== Node.TEXT_NODE) return;
-    const padre = nodo.parentElement;
-    if (!padre) return;
-    const tag = padre.tagName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT') return;
-
-    let testo = nodo.nodeValue;
-    let modificato = false;
-    for (let i = 0; i < sostituzioni.length; i++) {
-      const nuovo = testo.replace(sostituzioni[i][0], sostituzioni[i][1]);
-      if (nuovo !== testo) {
-        testo = nuovo;
-        modificato = true;
+    window.condividiAppSocialGiocalta = function(nomeSocial, urlSocial, testoEnc, linkEnc) {
+      const testoCompleto = decodeURIComponent(testoEnc);
+      const link = decodeURIComponent(linkEnc);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(testoCompleto).catch(function() {});
       }
-    }
-    if (modificato) {
-      nodo.nodeValue = testo;
-    }
-  }
+      alert('Testo e link copiati! Aprirà ' + nomeSocial + ': incolla dove vuoi condividere.');
+      window.open(urlSocial, '_blank', 'noopener,noreferrer');
+    };
 
-  function scansionaAlbero_(radice) {
-    if (!radice) return;
-    const walker = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT, null);
-    let corrente;
-    while ((corrente = walker.nextNode())) {
-      aggiornaTestoNodo_(corrente);
-    }
-  }
+    window.apriPannelloSocialGiocalta = function(titolo, testoCompleto, link) {
+      const waUrl = 'https://wa.me/?text=' + encodeURIComponent(testoCompleto);
+      const fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
+      const tgUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(titolo);
+      const tEnc = encodeURIComponent(testoCompleto);
+      const lEnc = encodeURIComponent(link);
 
-  document.addEventListener('DOMContentLoaded', function() {
-    scansionaAlbero_(document.body);
-    const observer = new MutationObserver(function(mutazioni) {
-      mutazioni.forEach(function(m) {
-        m.addedNodes.forEach(function(n) {
-          if (n.nodeType === Node.TEXT_NODE) {
-            aggiornaTestoNodo_(n);
-          } else if (n.nodeType === Node.ELEMENT_NODE) {
-            scansionaAlbero_(n);
-          }
-        });
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-})();
-</script>
-<script>
-(function pulisciFiltroECollegaInformativeGiocalta_() {
-  const optExtra = document.querySelector('select option[value="1-2-ore-esatto"]');
-  if (optExtra) optExtra.remove();
+      let box = document.getElementById('giocaltaSharePanel');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'giocaltaSharePanel';
+        box.className = 'fixed bottom-4 right-4 z-50 bg-white border border-amber-300 shadow-2xl rounded-xl p-3.5 text-xs space-y-2.5 w-64';
+        document.body.appendChild(box);
+      }
 
-  window.apriInformativaGiocalta = function(tipo) {
-    const isCookie = tipo === 'cookie';
-    const titolo = isCookie ? 'Cookie Policy — GIOCALTA' : 'Privacy Policy — GIOCALTA';
-    const testo = isCookie
-      ? 'GIOCALTA utilizza esclusivamente tecnologie tecniche e locali necessarie al funzionamento del catalogo, delle preferenze di navigazione e dei sondaggi della community, senza profilazione pubblicitaria invasiva. I link esterni (come WhatsApp, social network o servizi collegati) aprono piattaforme terze soggette alle rispettive informative.'
-      : 'GIOCALTA tratta i dati forniti dagli utenti e dai soci (es. richieste di prestito ludico, iscrizione, preferenze o partecipazione a sondaggi) unicamente per gestire le attività ludiche e associative a Caltagirone nel rispetto del Regolamento UE 2016/679 (GDPR). Non vengono ceduti dati a terzi per finalità commerciali.';
-
-    let modal = document.getElementById('giocaltaLegalModal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'giocaltaLegalModal';
-      modal.className = 'fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4';
-      document.body.appendChild(modal);
-    }
-
-    modal.innerHTML = `
-      <div class="bg-white border border-amber-200 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 text-slate-800">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-          <h3 class="font-black text-base text-slate-900">${titolo}</h3>
-          <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="text-slate-400 hover:text-slate-800 font-bold px-2 py-1">✕</button>
+      box.innerHTML = `
+        <div class="flex items-center justify-between font-black text-slate-900 border-b border-slate-100 pb-1.5">
+          <span>Condividi "${String(titolo || 'GIOCALTA').replace(/</g, '&lt;')}"</span>
+          <button type="button" onclick="document.getElementById('giocaltaSharePanel').remove()" class="text-slate-400 hover:text-slate-800 px-1 font-bold">✕</button>
         </div>
-        <p class="text-sm leading-relaxed text-slate-600">${testo}</p>
-        <div class="pt-2 flex justify-end">
-          <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="bg-slate-900 hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-lg">Chiudi</button>
+        <div class="flex flex-col gap-1.5">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded text-center">WhatsApp</a>
+          <a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded text-center">Facebook</a>
+          <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-3 py-2 rounded text-center">Telegram</a>
+          <button type="button" onclick="condividiAppSocialGiocalta('Instagram', 'https://www.instagram.com/', '${tEnc}', '${lEnc}')" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-3 py-2 rounded text-center">Instagram</button>
+          <button type="button" onclick="condividiAppSocialGiocalta('TikTok', 'https://www.tiktok.com/', '${tEnc}', '${lEnc}')" class="bg-neutral-950 hover:bg-neutral-800 text-white font-bold px-3 py-2 rounded text-center">TikTok</button>
+          <button type="button" onclick="copiaLinkGiocalta('${lEnc}')" class="bg-slate-900 hover:bg-slate-950 text-white font-bold px-3 py-2 rounded text-center">Copia link</button>
         </div>
-      </div>
-    `;
-    modal.classList.remove('hidden');
-  };
+      `;
+    };
 
-  function agganciaLinkFooter_() {
-    const footers = document.querySelectorAll('footer');
-    const target = footers[footers.length - 1];
-    if (!target || target.querySelector('[data-giocalta-legal-links="1"]')) return;
+    window.condividiGiocoGiocalta = function(idGioco, event) {
+      if (event) event.stopPropagation();
+      const gioco = (Array.isArray(window.giochiData) && window.giochiData.find(g => g.id === idGioco)) || getGiocoCorrente_();
+      const idPulito = (gioco && gioco.id) ? gioco.id : idGioco;
+      const titoloGioco = (gioco && gioco.titolo) ? gioco.titolo : 'GIOCALTA';
+      const linkCondivisione = idPulito
+        ? window.getLinkSezioneGiocalta('gioco=' + encodeURIComponent(idPulito))
+        : window.getLinkSezioneGiocalta('catalogo');
+      const testo = 'Scopri "' + titoloGioco + '" su GIOCALTA';
 
-    const barra = document.createElement('div');
-    barra.setAttribute('data-giocalta-legal-links', '1');
-    barra.className = 'py-3 px-4 text-center text-xs flex flex-wrap items-center justify-center gap-4 border-t border-slate-800/40';
-    barra.innerHTML = `
-      <span>GIOCALTA — Caltagirone (CT)</span>
-      <button type="button" onclick="apriInformativaGiocalta('privacy')" class="underline hover:opacity-80">Privacy Policy</button>
-      <button type="button" onclick="apriInformativaGiocalta('cookie')" class="underline hover:opacity-80">Cookie Policy</button>
-    `;
-    target.appendChild(barra);
-  }
+      window.apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
+    };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', agganciaLinkFooter_);
-  } else {
-    agganciaLinkFooter_();
-  }
-})();
-</script>
-<script>
-(function collegaBarraRicercaSenzaAutofill_() {
-  function initSearchBox_() {
-    const box = document.getElementById('searchBoxVisibile');
-    const hiddenInput = document.getElementById('searchInput');
-    if (!box || !hiddenInput || box.dataset.collegato === '1') return;
-    box.dataset.collegato = '1';
+    window.condividiPaginaGioco = function(idGioco, titoloGioco) {
+      window.condividiGiocoGiocalta(idGioco);
+    };
 
-    box.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        box.blur();
-      }
-    });
-
-    box.addEventListener('input', function() {
-      const testo = (box.textContent || '').replace(/\n/g, ' ');
-      if (box.textContent !== testo) {
-        box.textContent = testo;
-      }
-      hiddenInput.value = testo;
-      hiddenInput.dispatchEvent(new Event('input', { bubbles: true }));
-      if (typeof filtraGiochi === 'function') filtraGiochi();
-      else if (typeof applicaFiltri === 'function') applicaFiltri();
-      else if (typeof renderCatalogo === 'function') renderCatalogo();
-    });
-
-    const origAzzera = window.azzeraFiltri;
-    if (typeof origAzzera === 'function') {
-      window.azzeraFiltri = function() {
-        box.textContent = '';
-        hiddenInput.value = '';
-        return origAzzera.apply(this, arguments);
-      };
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSearchBox_);
-  } else {
-    initSearchBox_();
-  }
-})();
-</script>
- <script>
-(function giocaltaPacchettoCompletoSociEPrivacy_() {
-  const EMAIL_ASSOCIAZIONE = 'info@giocalta.it'; // <-- Sostituisci con l'email ufficiale di GIOCALTA
-
-  // =========================================================================
-  // 1. AGGIUNGE AUTOMATICAMENTE "REGISTRATO" NEL FILTRO DEL PANNELLO STAFF
-  // =========================================================================
-  function aggiornaSelectStaff_() {
-    const sel = document.getElementById('staffFiltroStatoSocio');
-    if (!sel) return;
-    if (!sel.querySelector('option[value="registrato"]')) {
-      const optReg = document.createElement('option');
-      optReg.value = 'registrato';
-      optReg.textContent = 'Registrati (Soci)';
-      const optTutti = sel.querySelector('option[value=""]');
-      if (optTutti && optTutti.nextSibling) {
-        sel.insertBefore(optReg, optTutti.nextSibling);
-      } else {
-        sel.appendChild(optReg);
-      }
-    }
-  }
-
-  // =========================================================================
-  // 2. RILEVA LO STATO DEL SOCIO LOGGATO ("registrato" vs "attivo" / "in attesa")
-  // =========================================================================
-  function rilevaStatoSocioAttuale_() {
-    if (window.socioCorrenteGiocalta && typeof window.socioCorrenteGiocalta === 'object') {
-      const stDiretto = String(window.socioCorrenteGiocalta.stato || window.socioCorrenteGiocalta.status || '').trim().toLowerCase();
-      if (stDiretto) return stDiretto;
-    }
-    const candidatiGlobali = [
-      window.socioLoggato,
-      window.currentUser,
-      window.utenteLoggato,
-      window.datiSocio
-    ];
-    for (const obj of candidatiGlobali) {
-      if (obj && typeof obj === 'object') {
-        const st = String(obj.stato || obj.status || obj.ruolo || '').trim().toLowerCase();
-        if (st) return st;
-      }
-    }
-
-    const storages = [window.localStorage, window.sessionStorage];
-    for (const store of storages) {
-      try {
-        for (let i = 0; i < store.length; i++) {
-          const k = store.key(i) || '';
-          const val = store.getItem(k) || '';
-          if (!val) continue;
-          if (val.startsWith('{')) {
-            const parsed = JSON.parse(val);
-            if (parsed && typeof parsed === 'object') {
-              const st = String(parsed.stato || parsed.status || '').trim().toLowerCase();
-              if (st && (parsed.email || parsed.nome || /socio|user|auth|giocalta/i.test(k))) {
-                return st;
-              }
-            }
-          } else if (/stato.*socio|socio.*stato/i.test(k)) {
-            return val.trim().toLowerCase();
+    const origMostraDettaglio = window.mostraDettaglioGioco;
+    if (typeof origMostraDettaglio === 'function') {
+      window.mostraDettaglioGioco = function(idGioco, scrollInCima) {
+        origMostraDettaglio.apply(this, arguments);
+        if (idGioco) {
+          const nuovoHash = '#gioco=' + encodeURIComponent(idGioco);
+          if (window.location.hash !== nuovoHash) {
+            history.replaceState({ vista: 'dettaglio', giocoId: idGioco }, '', nuovoHash);
           }
         }
-      } catch (_) {}
+      };
     }
-    return '';
-  }
 
-  // =========================================================================
-  // 3. AGGIUNGE LA CASELLA OBBLIGATORIA PRIVACY NEL MODULO "REGISTRATI"
-  // =========================================================================
-  function inserisciPrivacyInRegistrazione_() {
-    const btnInviaReg = document.getElementById('btnInviaReg');
-    const formReg = document.getElementById('formRegistrazione');
-    if (!btnInviaReg || !formReg) return;
-    if (document.getElementById('regPrivacyAccetto')) return;
+    function assicuraPulsanteCondividi_() {
+      const container = document.getElementById('dettaglioGiocoContainer');
+      if (!container) return;
+      const blocchi = container.querySelectorAll('.space-y-3.pt-5.border-t.border-slate-100');
+      const footerAzioni = blocchi[blocchi.length - 1];
+      if (!footerAzioni || footerAzioni.querySelector('[data-btn-condividi-giocalta="1"]')) return;
 
-    const boxPrivacy = document.createElement('div');
-    boxPrivacy.className = 'flex items-start gap-2.5 bg-slate-50 p-3 border border-slate-200 rounded';
-    boxPrivacy.innerHTML = `
-      <input type="checkbox" id="regPrivacyAccetto" required class="mt-0.5 w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0">
-      <label for="regPrivacyAccetto" class="text-xs text-slate-700 leading-snug cursor-pointer select-none">
-        Ho letto l'<button type="button" onclick="if(window.apriInformativaGiocalta) apriInformativaGiocalta('privacy')" class="underline font-bold text-orange-700 hover:text-orange-900">Informativa Privacy</button> e acconsento al trattamento dei miei dati personali per la gestione della richiesta di iscrizione a GIOCALTA. *
-      </label>
-    `;
+      const gioco = getGiocoCorrente_();
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-btn-condividi-giocalta', '1');
+      btn.className = 'w-full bg-amber-50 hover:bg-amber-100 text-slate-800 border border-amber-200 font-bold py-3.5 px-4 flex items-center justify-center gap-2 text-sm transition-all';
+      btn.innerHTML = '📤 Condividi';
+      btn.onclick = function(ev) { window.condividiGiocoGiocalta(gioco.id, ev); };
+      footerAzioni.appendChild(btn);
+    }
 
-    btnInviaReg.parentNode.insertBefore(boxPrivacy, btnInviaReg);
+    const observer = new MutationObserver(assicuraPulsanteCondividi_);
+    document.addEventListener('DOMContentLoaded', function() {
+      assicuraPulsanteCondividi_();
+      const target = document.getElementById('dettaglioGiocoContainer') || document.body;
+      observer.observe(target, { childList: true, subtree: true });
+    });
+  })();
+  </script>
 
-    btnInviaReg.addEventListener('click', function(e) {
-      const chk = document.getElementById('regPrivacyAccetto');
-      if (chk && !chk.checked) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        boxPrivacy.classList.add('ring-2', 'ring-rose-500', 'bg-rose-50');
-        chk.focus();
-        alert('Per inviare la richiesta di iscrizione è necessario accettare l’Informativa Privacy.');
-      } else {
-        boxPrivacy.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-50');
+  <script>
+  (function adeguaLinguaggioAssociativoGiocalta_() {
+    document.title = 'GIOCALTA — Ludoteca e Prestito Giochi da Tavolo per i Soci | Caltagirone';
+
+    const sostituzioni = [
+      [/\bNoleggio Giochi da Tavolo\b/gi, 'Ludoteca e Prestito Giochi da Tavolo per i Soci'],
+      [/\bnoleggio giochi da tavolo\b/gi, 'prestito giochi da tavolo riservato ai soci'],
+      [/\bNoleggio\b/g, 'Prestito ludico'],
+      [/\bnoleggio\b/g, 'prestito ludico'],
+      [/\bClienti\b/g, 'Soci'],
+      [/\bclienti\b/g, 'soci'],
+      [/\bCliente\b/g, 'Socio'],
+      [/\bcliente\b/g, 'socio'],
+      [/\bArea Clienti\b/gi, 'Area Soci'],
+      [/\bNuovo Cliente\b/gi, 'Nuovo Socio']
+    ];
+
+    function aggiornaTestoNodo_(nodo) {
+      if (!nodo || nodo.nodeType !== Node.TEXT_NODE) return;
+      const padre = nodo.parentElement;
+      if (!padre) return;
+      const tag = padre.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT') return;
+
+      let testo = nodo.nodeValue;
+      let modificato = false;
+      for (let i = 0; i < sostituzioni.length; i++) {
+        const nuovo = testo.replace(sostituzioni[i][0], sostituzioni[i][1]);
+        if (nuovo !== testo) {
+          testo = nuovo;
+          modificato = true;
+        }
       }
-    }, true);
-  }
-
-  // =========================================================================
-  // 4. AGGIUNGE / AGGIORNA STATO ISCRIZIONE E MODULO NELL'AREA PERSONALE
-  // =========================================================================
-  function aggiornaBoxStatoIscrizione_() {
-    const areaPersonale = document.getElementById('boxAreaPersonale');
-    const noleggiCont = document.getElementById('mieiNoleggiContainer');
-    if (!areaPersonale || !noleggiCont) return;
-
-    let bloccoTasto = document.getElementById('boxDomandaLibroSoci');
-    if (!bloccoTasto) {
-      bloccoTasto = document.createElement('div');
-      bloccoTasto.id = 'boxDomandaLibroSoci';
-      const sezioneNoleggi = noleggiCont.parentElement;
-      sezioneNoleggi.parentNode.insertBefore(bloccoTasto, sezioneNoleggi);
+      if (modificato) {
+        nodo.nodeValue = testo;
+      }
     }
 
-    const stato = rilevaStatoSocioAttuale_();
-    const isSocioRegistrato = stato === 'registrato' || stato === 'socio' || stato === 'tesserato';
+    function scansionaAlbero_(radice) {
+      if (!radice) return;
+      const walker = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT, null);
+      let corrente;
+      while ((corrente = walker.nextNode())) {
+        aggiornaTestoNodo_(corrente);
+      }
+    }
 
-    if (isSocioRegistrato) {
-      bloccoTasto.className = 'bg-emerald-50 p-4 border border-emerald-300 rounded flex items-center justify-between gap-3';
-      bloccoTasto.innerHTML = `
-        <div class="flex items-center gap-2.5">
-          <span class="text-lg leading-none">✅</span>
-          <div>
-            <p class="text-xs md:text-sm font-black text-emerald-700">Sei socio dell'associazione GIOCALTA</p>
-            <p class="text-[11px] text-emerald-700/80 mt-0.5">Iscrizione registrata nel Libro Soci: puoi prenotare i giochi dal catalogo e votare i sondaggi.</p>
+    document.addEventListener('DOMContentLoaded', function() {
+      scansionaAlbero_(document.body);
+      const observer = new MutationObserver(function(mutazioni) {
+        mutazioni.forEach(function(m) {
+          m.addedNodes.forEach(function(n) {
+            if (n.nodeType === Node.TEXT_NODE) {
+              aggiornaTestoNodo_(n);
+            } else if (n.nodeType === Node.ELEMENT_NODE) {
+              scansionaAlbero_(n);
+            }
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  })();
+  </script>
+
+  <script>
+  (function pulisciFiltroECollegaInformativeGiocalta_() {
+    const optExtra = document.querySelector('select option[value="1-2-ore-esatto"]');
+    if (optExtra) optExtra.remove();
+
+    window.apriInformativaGiocalta = function(tipo) {
+      const isCookie = tipo === 'cookie';
+      const titolo = isCookie ? 'Cookie Policy — GIOCALTA' : 'Privacy Policy — GIOCALTA';
+      const testo = isCookie
+        ? 'GIOCALTA utilizza esclusivamente tecnologie tecniche e locali necessarie al funzionamento del catalogo, delle preferenze di navigazione e dei sondaggi della community, senza profilazione pubblicitaria invasiva. I link esterni (come WhatsApp, social network o servizi collegati) aprono piattaforme terze soggette alle rispettive informative.'
+        : 'GIOCALTA tratta i dati forniti dagli utenti e dai soci (es. richieste di prestito ludico, iscrizione, preferenze o partecipazione a sondaggi) unicamente per gestire le attività ludiche e associative a Caltagirone nel rispetto del Regolamento UE 2016/679 (GDPR). Non vengono ceduti dati a terzi per finalità commerciali.';
+
+      let modal = document.getElementById('giocaltaLegalModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'giocaltaLegalModal';
+        modal.className = 'fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4';
+        document.body.appendChild(modal);
+      }
+
+      modal.innerHTML = `
+        <div class="bg-white border border-amber-200 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 text-slate-800">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <h3 class="font-black text-base text-slate-900">${titolo}</h3>
+            <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="text-slate-400 hover:text-slate-800 font-bold px-2 py-1">✕</button>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-600">${testo}</p>
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="bg-slate-900 hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-lg">Chiudi</button>
           </div>
         </div>
       `;
+      modal.classList.remove('hidden');
+    };
+
+    function agganciaLinkFooter_() {
+      const footers = document.querySelectorAll('footer');
+      const target = footers[footers.length - 1];
+      if (!target || target.querySelector('[data-giocalta-legal-links="1"]')) return;
+
+      const barra = document.createElement('div');
+      barra.setAttribute('data-giocalta-legal-links', '1');
+      barra.className = 'py-3 px-4 text-center text-xs flex flex-wrap items-center justify-center gap-4 border-t border-slate-800/40';
+      barra.innerHTML = `
+        <span>GIOCALTA — Caltagirone (CT)</span>
+        <button type="button" onclick="apriInformativaGiocalta('privacy')" class="underline hover:opacity-80">Privacy Policy</button>
+        <button type="button" onclick="apriInformativaGiocalta('cookie')" class="underline hover:opacity-80">Cookie Policy</button>
+      `;
+      target.appendChild(barra);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', agganciaLinkFooter_);
     } else {
-      bloccoTasto.className = 'bg-gradient-to-r from-orange-50 to-amber-50 p-4 border border-orange-200 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-      bloccoTasto.innerHTML = `
-        <div>
-          <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded">
-            ⏳ In attesa di iscrizione all'associazione
-          </span>
-          <h3 class="text-xs font-extrabold text-slate-900 mt-1.5">Domanda Ufficiale Libro Soci GIOCALTA</h3>
-          <p class="text-xs text-slate-600 mt-0.5">Compila i tuoi dati anagrafici e invia la domanda sottoscritta via email per completare l'adesione.</p>
+      agganciaLinkFooter_();
+    }
+  })();
+  </script>
+
+  <script>
+  (function collegaBarraRicercaSenzaAutofill_() {
+    function initSearchBox_() {
+      const box = document.getElementById('searchBoxVisibile');
+      const hiddenInput = document.getElementById('searchInput');
+      if (!box || !hiddenInput || box.dataset.collegato === '1') return;
+      box.dataset.collegato = '1';
+
+      box.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          box.blur();
+        }
+      });
+
+      box.addEventListener('input', function() {
+        const testo = (box.textContent || '').replace(/\n/g, ' ');
+        if (box.textContent !== testo) {
+          box.textContent = testo;
+        }
+        hiddenInput.value = testo;
+        hiddenInput.dispatchEvent(new Event('input', { bubbles: true }));
+        if (typeof filtraGiochi === 'function') filtraGiochi();
+        else if (typeof applicaFiltri === 'function') applicaFiltri();
+        else if (typeof renderCatalogo === 'function') renderCatalogo();
+      });
+
+      const origAzzera = window.azzeraFiltri;
+      if (typeof origAzzera === 'function') {
+        window.azzeraFiltri = function() {
+          box.textContent = '';
+          hiddenInput.value = '';
+          return origAzzera.apply(this, arguments);
+        };
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSearchBox_);
+    } else {
+      initSearchBox_();
+    }
+  })();
+  </script>
+
+  <script>
+  (function giocaltaPacchettoCompletoSociEPrivacy_() {
+    const EMAIL_ASSOCIAZIONE = 'info@giocalta.it'; // <-- Sostituisci con l'email ufficiale di GIOCALTA
+
+    function aggiornaSelectStaff_() {
+      const sel = document.getElementById('staffFiltroStatoSocio');
+      if (!sel) return;
+      if (!sel.querySelector('option[value="registrato"]')) {
+        const optReg = document.createElement('option');
+        optReg.value = 'registrato';
+        optReg.textContent = 'Registrati (Soci)';
+        const optTutti = sel.querySelector('option[value=""]');
+        if (optTutti && optTutti.nextSibling) {
+          sel.insertBefore(optReg, optTutti.nextSibling);
+        } else {
+          sel.appendChild(optReg);
+        }
+      }
+    }
+
+    function rilevaStatoSocioAttuale_() {
+      if (window.socioCorrenteGiocalta && typeof window.socioCorrenteGiocalta === 'object') {
+        const stDiretto = String(window.socioCorrenteGiocalta.stato || window.socioCorrenteGiocalta.status || '').trim().toLowerCase();
+        if (stDiretto) return stDiretto;
+      }
+      const candidatiGlobali = [
+        window.socioLoggato,
+        window.currentUser,
+        window.utenteLoggato,
+        window.datiSocio
+      ];
+      for (const obj of candidatiGlobali) {
+        if (obj && typeof obj === 'object') {
+          const st = String(obj.stato || obj.status || obj.ruolo || '').trim().toLowerCase();
+          if (st) return st;
+        }
+      }
+
+      const storages = [window.localStorage, window.sessionStorage];
+      for (const store of storages) {
+        try {
+          for (let i = 0; i < store.length; i++) {
+            const k = store.key(i) || '';
+            const val = store.getItem(k) || '';
+            if (!val) continue;
+            if (val.startsWith('{')) {
+              const parsed = JSON.parse(val);
+              if (parsed && typeof parsed === 'object') {
+                const st = String(parsed.stato || parsed.status || '').trim().toLowerCase();
+                if (st && (parsed.email || parsed.nome || /socio|user|auth|giocalta/i.test(k))) {
+                  return st;
+                }
+              }
+            } else if (/stato.*socio|socio.*stato/i.test(k)) {
+              return val.trim().toLowerCase();
+            }
+          }
+        } catch (_) {}
+      }
+      return '';
+    }
+
+    function inserisciPrivacyInRegistrazione_() {
+      const btnInviaReg = document.getElementById('btnInviaReg');
+      const formReg = document.getElementById('formRegistrazione');
+      if (!btnInviaReg || !formReg) return;
+      if (document.getElementById('regPrivacyAccetto')) return;
+
+      const boxPrivacy = document.createElement('div');
+      boxPrivacy.className = 'flex items-start gap-2.5 bg-slate-50 p-3 border border-slate-200 rounded';
+      boxPrivacy.innerHTML = `
+        <input type="checkbox" id="regPrivacyAccetto" required class="mt-0.5 w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0">
+        <label for="regPrivacyAccetto" class="text-xs text-slate-700 leading-snug cursor-pointer select-none">
+          Ho letto l'<button type="button" onclick="if(window.apriInformativaGiocalta) apriInformativaGiocalta('privacy')" class="underline font-bold text-orange-700 hover:text-orange-900">Informativa Privacy</button> e acconsento al trattamento dei miei dati personali per la gestione della richiesta di iscrizione a GIOCALTA. *
+        </label>
+      `;
+
+      btnInviaReg.parentNode.insertBefore(boxPrivacy, btnInviaReg);
+
+      btnInviaReg.addEventListener('click', function(e) {
+        const chk = document.getElementById('regPrivacyAccetto');
+        if (chk && !chk.checked) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          boxPrivacy.classList.add('ring-2', 'ring-rose-500', 'bg-rose-50');
+          chk.focus();
+          alert('Per inviare la richiesta di iscrizione è necessario accettare l’Informativa Privacy.');
+        } else {
+          boxPrivacy.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-50');
+        }
+      }, true);
+    }
+
+    function aggiornaBoxStatoIscrizione_() {
+      const areaPersonale = document.getElementById('boxAreaPersonale');
+      const noleggiCont = document.getElementById('mieiNoleggiContainer');
+      if (!areaPersonale || !noleggiCont) return;
+
+      let bloccoTasto = document.getElementById('boxDomandaLibroSoci');
+      if (!bloccoTasto) {
+        bloccoTasto = document.createElement('div');
+        bloccoTasto.id = 'boxDomandaLibroSoci';
+        const sezioneNoleggi = noleggiCont.parentElement;
+        sezioneNoleggi.parentNode.insertBefore(bloccoTasto, sezioneNoleggi);
+      }
+
+      const stato = rilevaStatoSocioAttuale_();
+      const isSocioRegistrato = stato === 'registrato' || stato === 'socio' || stato === 'tesserato';
+
+      if (isSocioRegistrato) {
+        bloccoTasto.className = 'bg-emerald-50 p-4 border border-emerald-300 rounded flex items-center justify-between gap-3';
+        bloccoTasto.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg leading-none">✅</span>
+            <div>
+              <p class="text-xs md:text-sm font-black text-emerald-700">Sei socio dell'associazione GIOCALTA</p>
+              <p class="text-[11px] text-emerald-700/80 mt-0.5">Iscrizione registrata nel Libro Soci: puoi prenotare i giochi dal catalogo e votare i sondaggi.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        bloccoTasto.className = 'bg-gradient-to-r from-orange-50 to-amber-50 p-4 border border-orange-200 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        bloccoTasto.innerHTML = `
+          <div>
+            <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded">
+              ⏳ In attesa di iscrizione all'associazione
+            </span>
+            <h3 class="text-xs font-extrabold text-slate-900 mt-1.5">Domanda Ufficiale Libro Soci GIOCALTA</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Compila i tuoi dati anagrafici e invia la domanda sottoscritta via email per completare l'adesione.</p>
+          </div>
+          <button type="button" onclick="apriModuloCompletaIscrizione()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-4 py-2.5 rounded shadow-sm shrink-0 transition-all">
+            Completa Iscrizione
+          </button>
+        `;
+      }
+
+      if (!document.getElementById('modalCompletaIscrizione')) {
+        const modale = document.createElement('div');
+        modale.id = 'modalCompletaIscrizione';
+        modale.className = 'hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto';
+        modale.innerHTML = `
+          <div class="bg-white border border-amber-200 shadow-xl max-w-lg w-full p-6 space-y-4 my-8">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-orange-700 bg-orange-100 px-2 py-0.5 rounded">Modulo Ammissione Socio</span>
+                <h3 class="text-lg font-black text-slate-900 mt-1">Completa Iscrizione a GIOCALTA</h3>
+                <p class="text-[11px] text-slate-500">I dati verranno inviati dal tuo indirizzo email con valore di sottoscrizione elettronica.</p>
+              </div>
+              <button type="button" onclick="chiudiModuloCompletaIscrizione()" class="text-slate-400 hover:text-slate-700 font-black text-lg leading-none px-2">✕</button>
+            </div>
+
+            <form id="formCompletaIscrizione" onsubmit="inviaDomandaSocioEmail(event)" class="space-y-3 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Nome e Cognome *</label>
+                  <input type="text" id="iscrNome" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Codice Fiscale *</label>
+                  <input type="text" id="iscrCf" required maxlength="16" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" placeholder="16 caratteri" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 font-mono uppercase focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Data di nascita *</label>
+                  <input type="date" id="iscrDataNascita" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Comune di nascita *</label>
+                  <input type="text" id="iscrLuogoNascita" required placeholder="Es. Caltagirone (CT)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block font-bold text-slate-700 mb-1">Indirizzo di residenza *</label>
+                  <input type="text" id="iscrIndirizzo" required placeholder="Via/Piazza e numero civico" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Comune residenza *</label>
+                  <input type="text" id="iscrCitta" required placeholder="Es. Caltagirone" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Email *</label>
+                  <input type="email" id="iscrEmail" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Telefono / WhatsApp *</label>
+                  <input type="tel" id="iscrTelefono" required placeholder="Es. 333 1234567" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="space-y-2 bg-slate-50 p-3 border border-slate-200 rounded text-slate-700">
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input type="checkbox" id="iscrStatuto" required class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0">
+                  <span>Chiedo di essere ammesso come socio di <strong>GIOCALTA</strong> e dichiaro di conoscere e accettare lo Statuto e il Regolamento interno (incluse le norme sul prestito e la custodia dei giochi). *</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input type="checkbox" id="iscrPrivacy" required class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0">
+                  <span>Ho letto l'<button type="button" onclick="if(window.apriInformativaGiocalta) apriInformativaGiocalta('privacy')" class="underline font-bold text-orange-700">Informativa Privacy</button> e acconsento al trattamento dei dati personali per l'iscrizione nel Libro Soci (GDPR). *</span>
+                </label>
+              </div>
+
+              <div id="iscrFeedback" class="hidden p-2.5 rounded text-center font-bold"></div>
+
+              <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="chiudiModuloCompletaIscrizione()" class="px-4 py-2 border border-slate-200 text-slate-600 font-bold hover:bg-slate-50">Annulla</button>
+                <button type="submit" id="btnInviaDomandaSocio" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-5 py-2 shadow">Invia Domanda via Email</button>
+              </div>
+            </form>
+          </div>
+        `;
+        document.body.appendChild(modale);
+      }
+    }
+
+    window.apriModuloCompletaIscrizione = function() {
+      aggiornaBoxStatoIscrizione_();
+      const modal = document.getElementById('modalCompletaIscrizione');
+      if (!modal) return;
+
+      const nomeEl = document.getElementById('iscrNome');
+      const emailEl = document.getElementById('iscrEmail');
+      const nomeSocio = (document.getElementById('socioNomeLabel')?.textContent || '').trim();
+      const emailSocio = (document.getElementById('profiloEmail')?.textContent || '').trim();
+
+      if (nomeEl && !nomeEl.value && nomeSocio && nomeSocio !== 'Socio') nomeEl.value = nomeSocio;
+      if (emailEl && !emailEl.value && emailSocio) emailEl.value = emailSocio;
+
+      modal.classList.remove('hidden');
+    };
+
+    window.chiudiModuloCompletaIscrizione = function() {
+      const modal = document.getElementById('modalCompletaIscrizione');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    window.inviaDomandaSocioEmail = function(e) {
+      e.preventDefault();
+      const cf = document.getElementById('iscrCf').value.trim().toUpperCase();
+      const fb = document.getElementById('iscrFeedback');
+
+      if (cf.length !== 16) {
+        fb.textContent = 'Inserisci un Codice Fiscale valido di 16 caratteri.';
+        fb.className = 'p-2.5 rounded text-center font-bold bg-rose-50 text-rose-700 border border-rose-200';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const dati = {
+        nome: document.getElementById('iscrNome').value.trim(),
+        cf: cf,
+        dataNascita: document.getElementById('iscrDataNascita').value,
+        luogoNascita: document.getElementById('iscrLuogoNascita').value.trim(),
+        indirizzo: document.getElementById('iscrIndirizzo').value.trim(),
+        citta: document.getElementById('iscrCitta').value.trim(),
+        email: document.getElementById('iscrEmail').value.trim(),
+        telefono: document.getElementById('iscrTelefono').value.trim(),
+        dataInvio: new Date().toLocaleString('it-IT')
+      };
+
+      const emailAccount = (document.getElementById('profiloEmail')?.textContent || dati.email).trim();
+      const oggetto = 'DOMANDA DI AMMISSIONE A SOCIO GIOCALTA - ' + dati.nome.toUpperCase();
+      const corpo = [
+        'ASSOCIAZIONE DI PROMOZIONE SOCIALE "GIOCALTA"',
+        'Sede: Via San Domenico Savio - 95041 Caltagirone (CT)',
+        '==================================================',
+        'DOMANDA DI AMMISSIONE A SOCIO E SOTTOSCRIZIONE ELETTRONICA',
+        'Data e ora invio: ' + dati.dataInvio,
+        'Account Area Soci verificato: ' + emailAccount,
+        '==================================================',
+        '',
+        'DATI ANAGRAFICI DEL RICHIEDENTE:',
+        '- Nome e Cognome: ' + dati.nome,
+        '- Codice Fiscale: ' + dati.cf,
+        '- Data di nascita: ' + dati.dataNascita,
+        '- Comune di nascita: ' + dati.luogoNascita,
+        '- Residenza: ' + dati.indirizzo + ' - ' + dati.citta,
+        '- Email di contatto: ' + dati.email,
+        '- Telefono / WhatsApp: ' + dati.telefono,
+        '',
+        'DICHIARAZIONI E SOTTOSCRIZIONE:',
+        'Il/La sottoscritto/a chiede di essere ammesso/a in qualità di Socio/a dell\'associazione GIOCALTA e dichiara:',
+        '[X] Di aver preso visione dello Statuto e del Regolamento interno (incluse le norme sul prestito e la custodia dei giochi) e di accettarli integralmente.',
+        '[X] Di aver letto l\'Informativa Privacy e di acconsentire al trattamento dei propri dati personali ai sensi del Reg. UE 2016/679 (GDPR) per l\'iscrizione nel Libro Soci e le attività istituzionali.',
+        '[X] Che l\'invio della presente domanda dal proprio indirizzo email personale vale come sottoscrizione elettronica della richiesta di adesione.'
+      ].join('\n');
+
+      window.location.href = 'mailto:' + encodeURIComponent(EMAIL_ASSOCIAZIONE) +
+        '?subject=' + encodeURIComponent(oggetto) +
+        '&body=' + encodeURIComponent(corpo);
+
+      fb.className = 'p-3 rounded text-left bg-emerald-50 text-slate-800 border border-emerald-300 space-y-2';
+      fb.innerHTML = `
+        <p class="font-bold text-emerald-800">✅ Modulo pronto! Se sei su PC e usi la Webmail (es. Virgilio, Libero, Gmail):</p>
+        <div class="bg-white p-2.5 border border-emerald-200 rounded text-[11px] space-y-1">
+          <p><strong>1. Invia a:</strong> <span class="font-mono select-all text-orange-700 font-bold">${EMAIL_ASSOCIAZIONE}</span></p>
+          <p><strong>2. Oggetto:</strong> <span class="select-all">${oggetto}</span></p>
         </div>
-        <button type="button" onclick="apriModuloCompletaIscrizione()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-4 py-2.5 rounded shadow-sm shrink-0 transition-all">
-          Completa Iscrizione
+        <button type="button" id="btnCopiaTestoDomanda" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2 px-3 rounded text-xs transition-colors">
+          📋 Copia tutto il testo della domanda (poi incollalo nella tua email)
         </button>
       `;
-    }
-
-    // Crea la finestra modale con il foglio completo da compilare
-    if (!document.getElementById('modalCompletaIscrizione')) {
-      const modale = document.createElement('div');
-      modale.id = 'modalCompletaIscrizione';
-      modale.className = 'hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto';
-      modale.innerHTML = `
-        <div class="bg-white border border-amber-200 shadow-xl max-w-lg w-full p-6 space-y-4 my-8">
-          <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-[10px] font-black uppercase tracking-wider text-orange-700 bg-orange-100 px-2 py-0.5 rounded">Modulo Ammissione Socio</span>
-              <h3 class="text-lg font-black text-slate-900 mt-1">Completa Iscrizione a GIOCALTA</h3>
-              <p class="text-[11px] text-slate-500">I dati verranno inviati dal tuo indirizzo email con valore di sottoscrizione elettronica.</p>
-            </div>
-            <button type="button" onclick="chiudiModuloCompletaIscrizione()" class="text-slate-400 hover:text-slate-700 font-black text-lg leading-none px-2">✕</button>
-          </div>
-
-          <form id="formCompletaIscrizione" onsubmit="inviaDomandaSocioEmail(event)" class="space-y-3 text-xs">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Nome e Cognome *</label>
-                <input type="text" id="iscrNome" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Codice Fiscale *</label>
-                <input type="text" id="iscrCf" required maxlength="16" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" placeholder="16 caratteri" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 font-mono uppercase focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Data di nascita *</label>
-                <input type="date" id="iscrDataNascita" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Comune di nascita *</label>
-                <input type="text" id="iscrLuogoNascita" required placeholder="Es. Caltagirone (CT)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-2">
-                <label class="block font-bold text-slate-700 mb-1">Indirizzo di residenza *</label>
-                <input type="text" id="iscrIndirizzo" required placeholder="Via/Piazza e numero civico" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Comune residenza *</label>
-                <input type="text" id="iscrCitta" required placeholder="Es. Caltagirone" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Email *</label>
-                <input type="email" id="iscrEmail" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Telefono / WhatsApp *</label>
-                <input type="tel" id="iscrTelefono" required placeholder="Es. 333 1234567" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-orange-600 focus:outline-none">
-              </div>
-            </div>
-
-            <div class="space-y-2 bg-slate-50 p-3 border border-slate-200 rounded text-slate-700">
-              <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="iscrStatuto" required class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0">
-                <span>Chiedo di essere ammesso come socio di <strong>GIOCALTA</strong> e dichiaro di conoscere e accettare lo Statuto e il Regolamento interno (incluse le norme sul prestito e la custodia dei giochi). *</span>
-              </label>
-              <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="iscrPrivacy" required class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0">
-                <span>Ho letto l'<button type="button" onclick="if(window.apriInformativaGiocalta) apriInformativaGiocalta('privacy')" class="underline font-bold text-orange-700">Informativa Privacy</button> e acconsento al trattamento dei dati personali per l'iscrizione nel Libro Soci (GDPR). *</span>
-              </label>
-            </div>
-
-            <div id="iscrFeedback" class="hidden p-2.5 rounded text-center font-bold"></div>
-
-            <div class="flex items-center justify-end gap-2 pt-2">
-              <button type="button" onclick="chiudiModuloCompletaIscrizione()" class="px-4 py-2 border border-slate-200 text-slate-600 font-bold hover:bg-slate-50">Annulla</button>
-              <button type="submit" id="btnInviaDomandaSocio" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-5 py-2 shadow">Invia Domanda via Email</button>
-            </div>
-          </form>
-        </div>
-      `;
-      document.body.appendChild(modale);
-    }
-  }
-
-  window.apriModuloCompletaIscrizione = function() {
-    aggiornaBoxStatoIscrizione_();
-    const modal = document.getElementById('modalCompletaIscrizione');
-    if (!modal) return;
-
-    const nomeEl = document.getElementById('iscrNome');
-    const emailEl = document.getElementById('iscrEmail');
-    const nomeSocio = (document.getElementById('socioNomeLabel')?.textContent || '').trim();
-    const emailSocio = (document.getElementById('profiloEmail')?.textContent || '').trim();
-
-    if (nomeEl && !nomeEl.value && nomeSocio && nomeSocio !== 'Socio') nomeEl.value = nomeSocio;
-    if (emailEl && !emailEl.value && emailSocio) emailEl.value = emailSocio;
-
-    modal.classList.remove('hidden');
-  };
-
-  window.chiudiModuloCompletaIscrizione = function() {
-    const modal = document.getElementById('modalCompletaIscrizione');
-    if (modal) modal.classList.add('hidden');
-  };
-
-  window.inviaDomandaSocioEmail = function(e) {
-    e.preventDefault();
-    const cf = document.getElementById('iscrCf').value.trim().toUpperCase();
-    const fb = document.getElementById('iscrFeedback');
-
-    if (cf.length !== 16) {
-      fb.textContent = 'Inserisci un Codice Fiscale valido di 16 caratteri.';
-      fb.className = 'p-2.5 rounded text-center font-bold bg-rose-50 text-rose-700 border border-rose-200';
       fb.classList.remove('hidden');
-      return;
-    }
 
-    const dati = {
-      nome: document.getElementById('iscrNome').value.trim(),
-      cf: cf,
-      dataNascita: document.getElementById('iscrDataNascita').value,
-      luogoNascita: document.getElementById('iscrLuogoNascita').value.trim(),
-      indirizzo: document.getElementById('iscrIndirizzo').value.trim(),
-      citta: document.getElementById('iscrCitta').value.trim(),
-      email: document.getElementById('iscrEmail').value.trim(),
-      telefono: document.getElementById('iscrTelefono').value.trim(),
-      dataInvio: new Date().toLocaleString('it-IT')
+      const btnCopia = document.getElementById('btnCopiaTestoDomanda');
+      if (btnCopia) {
+        btnCopia.onclick = function() {
+          const testoCompleto = 'A: ' + EMAIL_ASSOCIAZIONE + '\nOggetto: ' + oggetto + '\n\n' + corpo;
+          navigator.clipboard.writeText(testoCompleto).then(() => {
+            btnCopia.textContent = '✓ Copiato! Ora vai nella tua Webmail e fai Incolla';
+            btnCopia.className = 'w-full bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs';
+          }).catch(() => {
+            prompt('Copia manualmente il testo qui sotto (Ctrl+C):', corpo);
+          });
+        };
+      }
     };
 
-    const emailAccount = (document.getElementById('profiloEmail')?.textContent || dati.email).trim();
-    const oggetto = 'DOMANDA DI AMMISSIONE A SOCIO GIOCALTA - ' + dati.nome.toUpperCase();
-    const corpo = [
-      'ASSOCIAZIONE DI PROMOZIONE SOCIALE "GIOCALTA"',
-      'Sede: Via San Domenico Savio - 95041 Caltagirone (CT)',
-      '==================================================',
-      'DOMANDA DI AMMISSIONE A SOCIO E SOTTOSCRIZIONE ELETTRONICA',
-      'Data e ora invio: ' + dati.dataInvio,
-      'Account Area Soci verificato: ' + emailAccount,
-      '==================================================',
-      '',
-      'DATI ANAGRAFICI DEL RICHIEDENTE:',
-      '- Nome e Cognome: ' + dati.nome,
-      '- Codice Fiscale: ' + dati.cf,
-      '- Data di nascita: ' + dati.dataNascita,
-      '- Comune di nascita: ' + dati.luogoNascita,
-      '- Residenza: ' + dati.indirizzo + ' - ' + dati.citta,
-      '- Email di contatto: ' + dati.email,
-      '- Telefono / WhatsApp: ' + dati.telefono,
-      '',
-      'DICHIARAZIONI E SOTTOSCRIZIONE:',
-      'Il/La sottoscritto/a chiede di essere ammesso/a in qualità di Socio/a dell\'associazione GIOCALTA e dichiara:',
-      '[X] Di aver preso visione dello Statuto e del Regolamento interno (incluse le norme sul prestito e la custodia dei giochi) e di accettarli integralmente.',
-      '[X] Di aver letto l\'Informativa Privacy e di acconsentire al trattamento dei propri dati personali ai sensi del Reg. UE 2016/679 (GDPR) per l\'iscrizione nel Libro Soci e le attività istituzionali.',
-      '[X] Che l\'invio della presente domanda dal proprio indirizzo email personale vale come sottoscrizione elettronica della richiesta di adesione.'
-    ].join('\n');
-
-    window.location.href = 'mailto:' + encodeURIComponent(EMAIL_ASSOCIAZIONE) +
-      '?subject=' + encodeURIComponent(oggetto) +
-      '&body=' + encodeURIComponent(corpo);
-
-    fb.className = 'p-3 rounded text-left bg-emerald-50 text-slate-800 border border-emerald-300 space-y-2';
-    fb.innerHTML = `
-      <p class="font-bold text-emerald-800">✅ Modulo pronto! Se sei su PC e usi la Webmail (es. Virgilio, Libero, Gmail):</p>
-      <div class="bg-white p-2.5 border border-emerald-200 rounded text-[11px] space-y-1">
-        <p><strong>1. Invia a:</strong> <span class="font-mono select-all text-orange-700 font-bold">${EMAIL_ASSOCIAZIONE}</span></p>
-        <p><strong>2. Oggetto:</strong> <span class="select-all">${oggetto}</span></p>
-      </div>
-      <button type="button" id="btnCopiaTestoDomanda" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2 px-3 rounded text-xs transition-colors">
-        📋 Copia tutto il testo della domanda (poi incollalo nella tua email)
-      </button>
-    `;
-    fb.classList.remove('hidden');
-
-    const btnCopia = document.getElementById('btnCopiaTestoDomanda');
-    if (btnCopia) {
-      btnCopia.onclick = function() {
-        const testoCompleto = 'A: ' + EMAIL_ASSOCIAZIONE + '\nOggetto: ' + oggetto + '\n\n' + corpo;
-        navigator.clipboard.writeText(testoCompleto).then(() => {
-          btnCopia.textContent = '✓ Copiato! Ora vai nella tua Webmail e fai Incolla';
-          btnCopia.className = 'w-full bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs';
-        }).catch(() => {
-          prompt('Copia manualmente il testo qui sotto (Ctrl+C):', corpo);
-        });
-      };
+    function inizializzaTutto_() {
+      window.aggiornaBoxStatoIscrizioneGiocalta = aggiornaBoxStatoIscrizione_;
+      aggiornaSelectStaff_();
+      inserisciPrivacyInRegistrazione_();
+      aggiornaBoxStatoIscrizione_();
     }
-  };
 
-  function inizializzaTutto_() {
-    window.aggiornaBoxStatoIscrizioneGiocalta = aggiornaBoxStatoIscrizione_;
-    aggiornaSelectStaff_();
-    inserisciPrivacyInRegistrazione_();
-    aggiornaBoxStatoIscrizione_();
-  }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', inizializzaTutto_);
+    } else {
+      inizializzaTutto_();
+    }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inizializzaTutto_);
-  } else {
-    inizializzaTutto_();
-  }
-
-  const areaPersonale = document.getElementById('boxAreaPersonale');
-  if (areaPersonale) {
-    const obsArea = new MutationObserver(aggiornaBoxStatoIscrizione_);
-    obsArea.observe(areaPersonale, { attributes: true, attributeFilter: ['class'] });
-  }
-})();
-</script>
+    const areaPersonale = document.getElementById('boxAreaPersonale');
+    if (areaPersonale) {
+      const obsArea = new MutationObserver(aggiornaBoxStatoIscrizione_);
+      obsArea.observe(areaPersonale, { attributes: true, attributeFilter: ['class'] });
+    }
+  })();
+  </script>
 </body>
 </html>
