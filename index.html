@@ -870,60 +870,8 @@
           </form>
         </div>
 
-        <!-- SCHEDA 4: AGENDA & CATALOGO -->
-        <div id="staffPanel-agenda-catalogo" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-8">
-          <div class="space-y-4">
-            <h3 class="text-base font-black text-slate-900">Aggiungi Evento in Agenda</h3>
-            <form id="formAggiungiEvento" onsubmit="gestisciAggiungiEvento(event)" class="space-y-3">
-              <div class="grid grid-cols-3 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Giorno *</label>
-                  <input type="text" id="eventoGiorno" required placeholder="24" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Mese *</label>
-                  <input type="text" id="eventoMese" required placeholder="Nov" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Anno *</label>
-                  <input type="text" id="eventoAnno" required value="2026" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Titolo Evento *</label>
-                  <input type="text" id="eventoTitolo" required placeholder="Serata Giochi di Strategia" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Tipologia</label>
-                  <input type="text" id="eventoTipo" placeholder="Serata Ludica" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrizione *</label>
-                <textarea id="eventoDescrizione" rows="2" required placeholder="Dettagli sull'incontro, orari e giochi previsti..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none"></textarea>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Foto Copertina (URL)</label>
-                  <input type="text" id="eventoFoto" placeholder="https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Altre Foto (URL separati da virgola)</label>
-                  <input type="text" id="eventoAltreFoto" placeholder="https://..., https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-                </div>
-                <div class="flex items-end pb-1">
-                  <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                    <input type="checkbox" id="eventoGalleria" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
-                    <span>Mostra anche in Galleria</span>
-                  </label>
-                </div>
-              </div>
-              <button type="submit" class="bg-slate-900 hover:bg-slate-950 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">
-                Aggiungi in Agenda
-              </button>
-            </form>
-          </div>
+      <!-- SCHEDA 4: CATALOGO -->
+        <div id="staffPanel-catalogo" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-8">
 
           <!-- AGGIUNGI / MODIFICA GIOCO A CATALOGO -->
           <div class="border-t border-slate-100 pt-6 space-y-4">
