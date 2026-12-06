@@ -1288,10 +1288,18 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
     }
 
     function caricaSondaggi() {
-      fetch(APPS_SCRIPT_URL + '?action=getSondaggi')
+     fetch(APPS_SCRIPT_URL + '?action=getSondaggi')
         .then(res => res.json())
-       .then(data => {
-          sondaggiData = Array.isArray(data) ? data : [];
+        .then(data => {
+          if (Array.isArray(data)) {
+            sondaggiData = data;
+          } else if (data && Array.isArray(data.sondaggi)) {
+            sondaggiData = data.sondaggi;
+          } else if (data && Array.isArray(data.data)) {
+            sondaggiData = data.data;
+          } else {
+            sondaggiData = [];
+          }
           renderSondaggiHome();
           if (typeof renderStaffSondaggiLista === 'function') { renderStaffSondaggiLista(); }
           if (!document.getElementById('viewRegistrazione').classList.contains('hidden')) {
@@ -3231,9 +3239,10 @@ function condividiGiocoGiocalta(idGioco, event) {
         }
       });
 
-      if (scheda === 'sondaggi-agenda') {
-        renderStaffSondaggiLista();
-        renderStaffAgendaLista();
+     if (scheda === 'sondaggi-agenda') {
+        if (typeof caricaSondaggi === 'function') caricaSondaggi();
+        if (typeof renderStaffSondaggiLista === 'function') renderStaffSondaggiLista();
+        if (typeof renderStaffAgendaLista === 'function') renderStaffAgendaLista();
       }
       if (scheda === 'catalogo' && typeof renderStaffGiochiLista === 'function') {
         renderStaffGiochiLista();
