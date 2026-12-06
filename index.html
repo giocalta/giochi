@@ -2301,15 +2301,18 @@ let __giocaltaIndiceFotoCorrente = 0;
           <button type="button" onclick="chiudiAlbumEventoGiocalta()" class="bg-white/10 hover:bg-white/20 text-white font-black px-3 py-1.5 rounded-lg text-sm">✕ Chiudi</button>
         </div>
 
-        <div class="relative flex-1 flex items-center justify-center my-3 min-h-0">
+        <div class="relative flex-1 flex items-center justify-center my-2 min-h-0">
           <button type="button" onclick="spostaFotoAlbumEvento(-1)" aria-label="Foto precedente" class="z-10 bg-slate-900/80 hover:bg-orange-600 text-white font-black text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border border-white/20 shrink-0 mr-2">‹</button>
-          <div class="relative max-h-full max-w-4xl flex items-center justify-center overflow-hidden rounded-xl bg-black/40 border border-white/10 p-1">
-            <img id="giocaltaAlbumImgCorrente" src="" alt="Foto album" class="max-h-[70vh] w-auto max-w-full object-contain rounded-lg">
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
-              <img src="logo-bianco.png" alt="Watermark GIOCALTA" class="w-28 sm:w-40 h-auto object-contain">
+          <div id="giocaltaAlbumCornice" class="relative max-h-full max-w-6xl w-full flex items-center justify-center overflow-auto rounded-xl bg-black/50 border border-white/15 p-2">
+            <img id="giocaltaAlbumImgCorrente" src="" alt="Foto album" class="max-h-[80vh] w-auto max-w-full object-contain rounded-lg transition-transform duration-200 cursor-zoom-in" onclick="toggleZoomAlbumEvento()">
+            <div id="giocaltaAlbumOverlayLogo" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
+              <img src="logo-bianco.png" alt="Watermark GIOCALTA" class="w-32 sm:w-48 h-auto object-contain">
             </div>
           </div>
           <button type="button" onclick="spostaFotoAlbumEvento(1)" aria-label="Foto successiva" class="z-10 bg-slate-900/80 hover:bg-orange-600 text-white font-black text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border border-white/20 shrink-0 ml-2">›</button>
+        </div>
+        <div class="flex items-center justify-center gap-2 text-white/80 text-xs">
+          <button type="button" id="btnZoomAlbumEvento" onclick="toggleZoomAlbumEvento()" class="bg-white/10 hover:bg-white/20 text-white font-bold px-3 py-1 rounded-lg">🔍 Ingrandisci foto</button>
         </div>
 
         <div id="giocaltaAlbumMiniature" class="flex items-center justify-center gap-2 overflow-x-auto py-1"></div>
@@ -2346,16 +2349,89 @@ let __giocaltaIndiceFotoCorrente = 0;
       aggiornaVistaAlbumEvento_();
     }
 
+   let __giocaltaZoomAttivo = false;
+
+    function toggleZoomAlbumEvento() {
+      const img = document.getElementById('giocaltaAlbumImgCorrente');
+      const btn = document.getElementById('btnZoomAlbumEvento');
+      if (!img) return;
+      __giocaltaZoomAttivo = !__giocaltaZoomAttivo;
+      if (__giocaltaZoomAttivo) {
+        img.classList.remove('max-h-[80vh]', 'cursor-zoom-in');
+        img.classList.add('max-w-none', 'w-[140%]', 'sm:w-[115%]', 'cursor-zoom-out');
+        if (btn) btn.textContent = '🔎 Riduci foto';
+      } else {
+        img.classList.remove('max-w-none', 'w-[140%]', 'sm:w-[115%]', 'cursor-zoom-out');
+        img.classList.add('max-h-[80vh]', 'cursor-zoom-in');
+        if (btn) btn.textContent = '🔍 Ingrandisci foto';
+      }
+    }
+
+    function generaFotoConLogoCanvas_(urlFoto, urlLogo, callback) {
+      const fotoImg = new Image();
+      fotoImg.crossOrigin = 'anonymous';
+      fotoImg.onload = function() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = fotoImg.naturalWidth || fotoImg.width;
+          canvas.height = fotoImg.naturalHeight || fotoImg.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(fotoImg, 0, 0, canvas.width, canvas.height);
+
+          const logoImg = new Image();
+          logoImg.crossOrigin = 'anonymous';
+          logoImg.onload = function() {
+            try {
+              const targetW = canvas.width * 0.28;
+              const ratio = logoImg.naturalHeight / (logoImg.naturalWidth || 1);
+              const targetH = targetW * ratio;
+              const x = (canvas.width - targetW) / 2;
+              const y = (canvas.height - targetH) / 2;
+              ctx.save();
+              ctx.globalAlpha = 0.35;
+              ctx.drawImage(logoImg, x, y, targetW, targetH);
+              ctx.restore();
+              callback(canvas.toDataURL('image/jpeg', 0.92), true);
+            } catch (e) {
+              callback(urlFoto, false);
+            }
+          };
+          logoImg.onerror = function() { callback(urlFoto, false); };
+          logoImg.src = urlLogo;
+        } catch (e) {
+          callback(urlFoto, false);
+        }
+      };
+      fotoImg.onerror = function() { callback(urlFoto, false); };
+      fotoImg.src = urlFoto;
+    }
+
     function aggiornaVistaAlbumEvento_() {
       const foto = Array.isArray(window.__giocaltaAlbumEvento) ? window.__giocaltaAlbumEvento : [];
       if (!foto.length) return;
       const url = foto[__giocaltaIndiceFotoCorrente];
       const img = document.getElementById('giocaltaAlbumImgCorrente');
+      const overlayLogo = document.getElementById('giocaltaAlbumOverlayLogo');
       const titolo = document.getElementById('giocaltaAlbumTitoloLbl');
       const cont = document.getElementById('giocaltaAlbumContatore');
       const miniBox = document.getElementById('giocaltaAlbumMiniature');
+      const btnZoom = document.getElementById('btnZoomAlbumEvento');
 
-      if (img) img.src = url;
+      __giocaltaZoomAttivo = false;
+      if (img) {
+        img.classList.remove('max-w-none', 'w-[140%]', 'sm:w-[115%]', 'cursor-zoom-out');
+        img.classList.add('max-h-[80vh]', 'cursor-zoom-in');
+        img.src = url;
+      }
+      if (btnZoom) btnZoom.textContent = '🔍 Ingrandisci foto';
+      if (overlayLogo) overlayLogo.classList.remove('hidden');
+
+      generaFotoConLogoCanvas_(url, 'logo-bianco.png', function(srcFinale, stampatoSuCanvas) {
+        if (foto[__giocaltaIndiceFotoCorrente] !== url) return;
+        if (img && srcFinale) img.src = srcFinale;
+        if (overlayLogo) overlayLogo.classList.toggle('hidden', !!stampatoSuCanvas);
+      });
+
       if (titolo) titolo.textContent = window.__giocaltaAlbumTitolo || 'Album Evento';
       if (cont) cont.textContent = (__giocaltaIndiceFotoCorrente + 1) + ' / ' + foto.length;
 
