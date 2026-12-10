@@ -2973,8 +2973,7 @@ function condividiGiocoGiocalta(idGioco, event) {
         boxAreaPers.classList.remove('hidden');
         document.getElementById('socioNomeLabel').textContent = socio.nome || 'Socio';
         document.getElementById('profiloEmail').textContent = socio.email || '';
-        document.getElementById('profiloPassword').textContent = '••••••••';
-        document.getElementById('btnMostraPass').textContent = 'Mostra';
+      document.getElementById('profiloPassword').textContent = '••••••••';
         navText.textContent = 'Area Personale';
         renderPreferitiAreaPersonale();
         caricaNoleggiSocio();
@@ -3033,11 +3032,10 @@ function condividiGiocoGiocalta(idGioco, event) {
               let rowPass = String(data[i][4] || '').trim();
               if (rowEmail.toLowerCase() === email.toLowerCase() && rowPass === pass) {
                 statoSocio = String(data[i][6] || '').trim();
-                trovato = {
+              trovato = {
                   id: data[i][0],
                   nome: data[i][1],
                   email: rowEmail,
-                  password: rowPass,
                   stato: statoSocio
                 };
                 break;
