@@ -346,7 +346,14 @@
       </div>
 
     </div>
-
+<!-- BACHECA TAVOLI APERTI -->
+<section id="sezioneTavoliGioco" class="my-6">
+  <div class="flex items-center justify-between mb-3">
+    <h3 class="text-lg font-extrabold text-white">🎲 Tavoli Aperte & Prenotazioni</h3>
+    <span class="text-xs text-slate-400">I primi che aderiscono bloccano il posto</span>
+  </div>
+  <div id="listaTavoliPubblici" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+</section>
     <!-- SEZIONE 1: CATALOGO -->
     <div id="viewCatalogo" class="hidden">
       <div id="loading" class="text-center py-16">
@@ -759,7 +766,20 @@
           </div>
 
         </div>
-
+<!-- CREAZIONE TAVOLI DA GIOCO (STAFF) -->
+<div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 mt-4">
+  <h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider mb-3">🎲 Apri Nuovo Tavolo di Gioco</h4>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <input id="tavoloGioco" type="text" placeholder="Nome del gioco (es. Root, Ticket to Ride...)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+    <input id="tavoloDataOra" type="text" placeholder="Giorno e ora (es. Ven 18 Dic - ore 21:00)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+    <input id="tavoloMaxPosti" type="number" min="2" max="20" value="5" placeholder="Max partecipanti" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+    <input id="tavoloNote" type="text" placeholder="Note opzionali (es. Tavolo 1 - Principianti)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+  </div>
+  <button type="button" onclick="creaTavoloGioco()" class="mt-3 w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">
+    + Pubblica Tavolo
+  </button>
+  <div id="staffTavoliLista" class="mt-4 space-y-2"></div>
+</div>
         <!-- SCHEDA 1: NOLEGGI -->
         <div id="staffPanel-noleggi" class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-6">
           <div>
