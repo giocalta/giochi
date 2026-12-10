@@ -1467,9 +1467,10 @@ function setBtnLoading(btn, isLoading, loadingText) {
       msgBox.className = "text-xs font-bold p-2 text-center bg-blue-50 text-blue-700 border border-blue-200";
       msgBox.classList.remove('hidden');
 
-      chiamaAppsScript({
+     chiamaAppsScript({
         action: 'cambiaPassword',
         email: socioLoggato.email,
+        sessionToken: socioLoggato.sessionToken || '',
         nuovaPassword: nuovaPass
       })
       .then(response => {
@@ -3020,61 +3021,29 @@ function condividiGiocoGiocalta(idGioco, event) {
       msgBox.className = "text-center text-xs font-bold p-3 bg-blue-50 text-blue-700 border border-blue-200";
       msgBox.classList.remove('hidden');
 
-      fetch(APPS_SCRIPT_URL + '?action=getSoci')
-        .then(res => res.json())
-        .then(data => {
-          let trovato = null;
-          let statoSocio = '';
-
-          if (Array.isArray(data) && data.length > 1) {
-            for (let i = 1; i < data.length; i++) {
-              let rowEmail = String(data[i][2] || '').trim();
-              let rowPass = String(data[i][4] || '').trim();
-              if (rowEmail.toLowerCase() === email.toLowerCase() && rowPass === pass) {
-                statoSocio = String(data[i][6] || '').trim();
-              trovato = {
-                  id: data[i][0],
-                  nome: data[i][1],
-                  email: rowEmail,
-                  stato: statoSocio
-                };
-                break;
-              }
-            }
-          }
-
-          if (trovato) {
-            const statoLower = statoSocio.toLowerCase();
-            const accessoConsentito =
-              statoLower === 'attivo' ||
-              statoLower === 'registrato' ||
-              statoLower === 'socio' ||
-              statoLower === 'tesserato';
-
-            if (!accessoConsentito) {
-              msgBox.textContent = "⏳ Il tuo account è ancora in attesa di approvazione da parte dello staff di GIOCALTA.";
-              msgBox.className = "text-center text-xs font-bold p-3 bg-amber-50 text-amber-800 border border-amber-300";
-              return;
-            }
-
-            localStorage.setItem('giocalta_socio_corrente', JSON.stringify(trovato));
-            window.socioCorrenteGiocalta = trovato;
-            msgBox.textContent = "Login effettuato con successo!";
-            msgBox.className = "text-center text-xs font-bold p-3 bg-emerald-50 text-emerald-700 border border-emerald-200";
-            setTimeout(() => { verificaStatoSessioneSocio(); }, 800);
-          } else {
-            msgBox.textContent = "Email o password errati. Riprova.";
-            msgBox.className = "text-center text-xs font-bold p-3 bg-red-50 text-red-700 border border-red-200";
-          }
-        })
-        .catch(() => {
-          msgBox.textContent = "Errore di connessione al server.";
-          msgBox.className = "text-center text-xs font-bold p-3 bg-red-50 text-red-700 border border-red-200";
-        });
+      gestisciLogin(e)
     }
 
     function eseguiLogout() {
-      localStorage.removeItem('giocalta_socio_corrente');
+     let socioAttuale = null;
+try {
+  socioAttuale = JSON.parse(localStorage.getItem('giocalta_socio_corrente') || 'null');
+} catch (e) {
+  socioAttuale = null;
+}
+
+if (socioAttuale && socioAttuale.sessionToken) {
+  chiamaAppsScript({
+    action: 'logoutSocio',
+    sessionToken: socioAttuale.sessionToken
+  }).catch(() => {});
+}
+
+localStorage.removeItem('giocalta_socio_corrente');
+window.socioCorrenteGiocalta = null;
+if (typeof verificaStatoSessioneSocio === 'function') {
+  verificaStatoSessioneSocio();
+}
       verificaStatoSessioneSocio();
       cambiaSezione('home');
     }
