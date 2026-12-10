@@ -3011,7 +3011,7 @@ function condividiGiocoGiocalta(idGioco, event) {
       }
     }
 
-    function gestisciLogin(e) {
+   
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim();
       const pass = document.getElementById('loginPassword').value.trim();
@@ -3021,7 +3021,51 @@ function condividiGiocoGiocalta(idGioco, event) {
       msgBox.className = "text-center text-xs font-bold p-3 bg-blue-50 text-blue-700 border border-blue-200";
       msgBox.classList.remove('hidden');
 
-      gestisciLogin(e)
+      chiamaAppsScript({
+        action: 'loginSocio',
+        email: email,
+        password: pass
+      })
+      .then(res => {
+        if (res && res.status === 'success' && res.socio) {
+          const socioPulito = {
+            id: res.socio.id,
+            nome: res.socio.nome,
+            email: res.socio.email,
+            telefono: res.socio.telefono || '',
+            dataIscrizione: res.socio.dataIscrizione || '',
+            stato: res.socio.stato || 'Registrato',
+            sessionToken: res.sessionToken || ''
+          };
+
+          const statoLower = String(socioPulito.stato).toLowerCase();
+          const accessoConsentito =
+            statoLower === 'attivo' ||
+            statoLower === 'registrato' ||
+            statoLower === 'socio' ||
+            statoLower === 'tesserato';
+
+          if (!accessoConsentito) {
+            msgBox.textContent = "⏳ Il tuo account è ancora in attesa di approvazione da parte dello staff di GIOCALTA.";
+            msgBox.className = "text-center text-xs font-bold p-3 bg-amber-50 text-amber-800 border border-amber-300";
+            return;
+          }
+
+          localStorage.setItem('giocalta_socio_corrente', JSON.stringify(socioPulito));
+          window.socioCorrenteGiocalta = socioPulito;
+          document.getElementById('loginPassword').value = '';
+          msgBox.textContent = "Login effettuato con successo!";
+          msgBox.className = "text-center text-xs font-bold p-3 bg-emerald-50 text-emerald-700 border border-emerald-200";
+          setTimeout(() => { verificaStatoSessioneSocio(); }, 800);
+        } else {
+          msgBox.textContent = (res && res.message) || "Email o password errati. Riprova.";
+          msgBox.className = "text-center text-xs font-bold p-3 bg-red-50 text-red-700 border border-red-200";
+        }
+      })
+      .catch(() => {
+        msgBox.textContent = "Errore di connessione al server.";
+        msgBox.className = "text-center text-xs font-bold p-3 bg-red-50 text-red-700 border border-red-200";
+      });
     }
 
     function eseguiLogout() {
