@@ -1836,11 +1836,35 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
       document.getElementById('sortOrder').value = 'recenti';
     }
 
-    function azzeraFiltri() {
-      document.getElementById('searchInput').value = '';
-      azzeraFiltriModal();
-      applicaFiltri();
+   function sincronizzaRicercaDaVisibile() {
+  const visibile = document.getElementById('searchBoxVisibile');
+  const hiddenInput = document.getElementById('searchInput');
+  if (!visibile || !hiddenInput) return;
+
+  const testoPulito = (visibile.innerText || '').replace(/[\r\n]+/g, ' ').trimStart();
+  hiddenInput.value = testoPulito;
+  applicaFiltri();
+}
+
+const searchBoxVisibile = document.getElementById('searchBoxVisibile');
+if (searchBoxVisibile) {
+  searchBoxVisibile.addEventListener('input', sincronizzaRicercaDaVisibile);
+  searchBoxVisibile.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      sincronizzaRicercaDaVisibile();
     }
+  });
+}
+
+function azzeraFiltri() {
+  const visibile = document.getElementById('searchBoxVisibile');
+  const hiddenInput = document.getElementById('searchInput');
+  if (visibile) visibile.textContent = '';
+  if (hiddenInput) hiddenInput.value = '';
+  azzeraFiltriModal();
+  applicaFiltri();
+}
 
     function generaSlug(testo) {
       return testo.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
