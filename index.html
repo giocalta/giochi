@@ -1109,6 +1109,7 @@
 
     let giochiData = [];
 let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]');
+let newsData = [];
     let newsAutoScrollTimer = null;
     let preferitiIds = JSON.parse(localStorage.getItem('giocalta_preferiti') || '[]');
     let preferitiGlobaliMap = {};
@@ -1618,10 +1619,10 @@ fetch('https://script.google.com/macros/s/AKfycbx6iDH72KzUjakzw115F3kUnlGBfwF2A1
       });
     }
 
-    function avviaAutoScrollNews() {
+  function avviaAutoScrollNews() {
       fermaAutoScrollNews();
       const grid = document.getElementById('newsGrid');
-      if (!grid || newsData.length <= 1) return;
+      if (!grid || !Array.isArray(newsData) || newsData.length <= 1) return;
       newsAutoScrollTimer = setInterval(() => {
         if (document.getElementById('viewHome').classList.contains('hidden')) return;
         const maxScroll = grid.scrollWidth - grid.clientWidth;
