@@ -526,10 +526,9 @@
           </h3>
           <div class="text-xs space-y-1">
             <p><strong>Email:</strong> <span id="profiloEmail" class="text-slate-600"></span></p>
-            <div class="flex items-center gap-2 pt-1">
+           <div class="flex items-center gap-2 pt-1">
               <strong>Password:</strong>
-              <span id="profiloPassword" class="font-mono bg-white px-2 py-0.5 border border-amber-200">••••••••</span>
-              <button onclick="togglePasswordInChiaro()" id="btnMostraPass" class="text-xs text-orange-600 font-bold hover:underline ml-1">Mostra</button>
+              <span id="profiloPassword" class="font-mono bg-white px-2 py-0.5 border border-amber-200 text-slate-500">Protetta (non salvata nel browser)</span>
             </div>
           </div>
 
@@ -828,47 +827,7 @@
           </div>
         </div>
 
-        <!-- SCHEDA 3: SONDAGGI -->
-        <div id="staffPanel-sondaggi" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-5">
-          <h3 class="text-base font-black text-slate-900">Crea Nuovo Sondaggio</h3>
-          <form id="formCreaSondaggio" onsubmit="gestisciCreaSondaggio(event)" class="space-y-4">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Domanda / Titolo Sondaggio *</label>
-              <input type="text" id="sondaggioTitolo" required placeholder="Es. Quale gioco intavoliamo venerdì sera?" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 1 *</label>
-                <input type="text" id="sondaggioOpz1" required placeholder="Opzione A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 2 *</label>
-                <input type="text" id="sondaggioOpz2" required placeholder="Opzione B" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 3 (opzionale)</label>
-                <input type="text" id="sondaggioOpz3" placeholder="Opzione C" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Opzione 4 (opzionale)</label>
-                <input type="text" id="sondaggioOpz4" placeholder="Opzione D" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Sfondo Card (URL immagine o colore hex, opzionale)</label>
-                <input type="text" id="sondaggioSfondo" placeholder="https://... oppure #fef3c7" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Trasparenza Overlay (0.1 - 1, opzionale)</label>
-                <input type="text" id="sondaggioTrasparenza" placeholder="0.8" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs focus:ring-1 focus:ring-orange-600 focus:outline-none">
-              </div>
-            </div>
-            <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-5 text-xs shadow transition-colors">
-              Pubblica Sondaggio
-            </button>
-          </form>
-        </div>
+        
 
       <!-- SCHEDA 4: CATALOGO -->
         <div id="staffPanel-catalogo" class="hidden bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-8">
@@ -1192,7 +1151,38 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
       })
       .then(res => res.json());
     }
+function setBtnLoading(btn, isLoading, loadingText) {
+      if (!btn) return;
+      if (isLoading) {
+        if (!btn.dataset.origText) btn.dataset.origText = btn.innerHTML;
+        btn.disabled = true;
+        btn.classList.add('opacity-60', 'cursor-not-allowed');
+        if (loadingText) btn.innerHTML = loadingText;
+      } else {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+        if (btn.dataset.origText) {
+          btn.innerHTML = btn.dataset.origText;
+          delete btn.dataset.origText;
+        }
+      }
+    }
 
+    function urlSicura(url, fallback) {
+      const fb = fallback || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=500&q=80';
+      if (!url) return fb;
+      const u = String(url).trim();
+      if (/^https?:\/\//i.test(u) || u.startsWith('/') || u.startsWith('./') || u.startsWith('../') || /^[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp|gif)$/i.test(u)) {
+        return u;
+      }
+      return fb;
+    }
+
+    function numeroSicuro(val, min, max, defVal) {
+      const n = parseFloat(String(val ?? '').replace(',', '.'));
+      if (isNaN(n)) return defVal;
+      return Math.min(max, Math.max(min, n));
+    }
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
@@ -1460,21 +1450,7 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
       });
     }
 
-    function togglePasswordInChiaro() {
-      const spanPass = document.getElementById('profiloPassword');
-      const btnPass = document.getElementById('btnMostraPass');
-      const socioLoggato = JSON.parse(localStorage.getItem('giocalta_socio_corrente') || '{}');
-
-      if (spanPass.innerText === "••••••••") {
-        spanPass.innerText = socioLoggato.password || 'Non disponibile';
-        btnPass.innerText = "Nascondi";
-      } else {
-        spanPass.innerText = "••••••••";
-        btnPass.innerText = "Mostra";
-      }
-    }
-
-    function cambiaPasswordSocio() {
+   function cambiaPasswordSocio() {
       const nuovaPass = document.getElementById('nuovaPasswordInput').value.trim();
       const msgBox = document.getElementById('cambioPassMessaggio');
       const socioLoggato = JSON.parse(localStorage.getItem('giocalta_socio_corrente') || '{}');
@@ -1499,10 +1475,7 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
         if (response && response.status === 'success') {
           msgBox.textContent = "Password aggiornata con successo!";
           msgBox.className = "text-xs font-bold p-2 text-center bg-emerald-50 text-emerald-700 border border-emerald-200";
-          socioLoggato.password = nuovaPass;
-          localStorage.setItem('giocalta_socio_corrente', JSON.stringify(socioLoggato));
           document.getElementById('nuovaPasswordInput').value = '';
-          document.getElementById('profiloPassword').innerText = nuovaPass;
         } else {
           msgBox.textContent = "Errore: " + ((response && response.message) || "Impossibile aggiornare.");
           msgBox.className = "text-xs font-bold p-2 text-center bg-red-50 text-red-700 border border-red-200";
@@ -1513,7 +1486,6 @@ let eventiData = JSON.parse(localStorage.getItem('giocalta_cache_agenda') || '[]
         msgBox.className = "text-xs font-bold p-2 text-center bg-red-50 text-red-700 border border-red-200";
       });
     }
-
     function caricaNoleggiSocio() {
       const socioLoggato = localStorage.getItem('giocalta_socio_corrente');
       if (!socioLoggato) return;
@@ -4346,271 +4318,26 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     </form>
   </div>
 </div>
-  <script>
-(function sistemaNewsEUrlGiocalta_() {
-  if (typeof window.newsData === 'undefined') {
-    window.newsData = [];
+ <script>
+(function giocaltaPacchettoCompletoSociEPrivacy_() {
+  const EMAIL_ASSOCIAZIONE = 'info@giocalta.it'; // <-- Sostituisci con l'email ufficiale di GIOCALTA
+
+  function esc_(val) {
+    if (typeof window.escapeHtml === 'function') return window.escapeHtml(val);
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
-
-  window.avviaAutoScrollNews = function() {
-    if (typeof window.fermaAutoScrollNews === 'function') {
-      window.fermaAutoScrollNews();
-    }
-    const grid = document.getElementById('newsGrid');
-    if (!grid || !Array.isArray(window.newsData) || window.newsData.length <= 1) return;
-    window.newsAutoScrollTimer = setInterval(function() {
-      const viewHome = document.getElementById('viewHome');
-      if (!viewHome || viewHome.classList.contains('hidden')) return;
-      const maxScroll = grid.scrollWidth - grid.clientWidth;
-      if (maxScroll <= 0) return;
-      if (grid.scrollLeft >= maxScroll - 10) {
-        grid.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        grid.scrollBy({ left: 320, behavior: 'smooth' });
-      }
-    }, 4500);
-  };
-
-  const base = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
-  window.GIOCALTA_BASE_URL = base.endsWith('/') ? base : base + '/';
-  window.getLinkSezioneGiocalta = function(sezione) {
-    const hash = sezione ? '#' + String(sezione).replace(/^#/, '') : '';
-    return window.GIOCALTA_BASE_URL + hash;
-  };
-})();
-</script>
-
-  <script>
-(function tuttoCompletoGiocalta_() {
-  if (typeof window.newsData === 'undefined') {
-    window.newsData = [];
-  }
-
-  window.avviaAutoScrollNews = function() {
-    if (typeof window.fermaAutoScrollNews === 'function') {
-      window.fermaAutoScrollNews();
-    }
-    const grid = document.getElementById('newsGrid');
-    if (!grid || !Array.isArray(window.newsData) || window.newsData.length <= 1) return;
-    window.newsAutoScrollTimer = setInterval(function() {
-      const viewHome = document.getElementById('viewHome');
-      if (!viewHome || viewHome.classList.contains('hidden')) return;
-      const maxScroll = grid.scrollWidth - grid.clientWidth;
-      if (maxScroll <= 0) return;
-      if (grid.scrollLeft >= maxScroll - 10) {
-        grid.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        grid.scrollBy({ left: 320, behavior: 'smooth' });
-      }
-    }, 4500);
-  };
-
-  const base = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
-  window.GIOCALTA_BASE_URL = base.endsWith('/') ? base : base + '/';
-  window.getLinkSezioneGiocalta = function(sezione) {
-    const hash = sezione ? '#' + String(sezione).replace(/^#/, '') : '';
-    return window.GIOCALTA_BASE_URL + hash;
-  };
-
-  function getGiocoCorrente_() {
-    const viewGioco = document.getElementById('viewGioco');
-    if (viewGioco && !viewGioco.classList.contains('hidden')) {
-      const h2 = viewGioco.querySelector('h2');
-      if (h2 && Array.isArray(window.giochiData)) {
-        const trovato = window.giochiData.find(g => g.titolo.trim() === h2.textContent.trim());
-        if (trovato) return trovato;
-      }
-    }
-    return { id: 'giocalta', titolo: 'GIOCALTA' };
-  }
-
-  window.copiaLinkGiocalta = function(linkCodificato) {
-    const url = decodeURIComponent(linkCodificato);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function() {
-        alert('Link copiato negli appunti!');
-      });
-    }
-  };
-
-  window.condividiAppSocialGiocalta = function(nomeSocial, urlSocial, testoEnc, linkEnc) {
-    const testoCompleto = decodeURIComponent(testoEnc);
-    const link = decodeURIComponent(linkEnc);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(testoCompleto).catch(function() {});
-    }
-    alert('Testo e link copiati! Aprirà ' + nomeSocial + ': incolla dove vuoi condividere.');
-    window.open(urlSocial, '_blank', 'noopener,noreferrer');
-  };
-
- window.apriPannelloSocialGiocalta = function(titolo, testoCompleto, link) {
-    const waUrl = 'https://wa.me/?text=' + encodeURIComponent(testoCompleto);
-    const fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
-    const tgUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(titolo);
-    const xUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(testoCompleto);
-    const liUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link);
-    const mailUrl = 'mailto:?subject=' + encodeURIComponent(titolo) + '&body=' + encodeURIComponent(testoCompleto);
-    const tEnc = encodeURIComponent(testoCompleto);
-    const lEnc = encodeURIComponent(link);
-
-    let box = document.getElementById('giocaltaSharePanel');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'giocaltaSharePanel';
-      box.className = 'fixed bottom-4 right-4 z-50 bg-white border border-amber-300 shadow-2xl rounded-xl p-3.5 text-xs space-y-2.5 w-64';
-      document.body.appendChild(box);
-    }
-
-    box.innerHTML = `
-      <div class="flex items-center justify-between font-black text-slate-900 border-b border-slate-100 pb-1.5">
-        <span>Condividi "${String(titolo || 'GIOCALTA').replace(/</g, '&lt;')}"</span>
-        <button type="button" onclick="document.getElementById('giocaltaSharePanel').remove()" class="text-slate-400 hover:text-slate-800 px-1 font-bold">✕</button>
-      </div>
-      <div class="grid grid-cols-2 gap-1.5">
-        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-2 rounded text-center">WhatsApp</a>
-        <a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-2 rounded text-center">Facebook</a>
-        <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-2.5 py-2 rounded text-center">Telegram</a>
-        <a href="${xUrl}" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-2.5 py-2 rounded text-center">X (Twitter)</a>
-        <a href="${liUrl}" target="_blank" rel="noopener noreferrer" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-2.5 py-2 rounded text-center">LinkedIn</a>
-        <a href="${mailUrl}" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2.5 py-2 rounded text-center">Email</a>
-        <button type="button" onclick="condividiAppSocialGiocalta('Instagram', 'https://www.instagram.com/', '${tEnc}', '${lEnc}')" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-2.5 py-2 rounded text-center">Instagram</button>
-        <button type="button" onclick="condividiAppSocialGiocalta('TikTok', 'https://www.tiktok.com/', '${tEnc}', '${lEnc}')" class="bg-neutral-950 hover:bg-neutral-800 text-white font-bold px-2.5 py-2 rounded text-center">TikTok</button>
-      </div>
-      <button type="button" onclick="copiaLinkGiocalta('${lEnc}')" class="w-full bg-slate-950 hover:bg-black text-white font-bold px-3 py-2 rounded text-center">Copia link</button>
-    `;
-  };
-
-window.condividiGiocoGiocalta = function(idGioco, event) {
-    if (event) event.stopPropagation();
-    const gioco = (Array.isArray(window.giochiData) && window.giochiData.find(g => g.id === idGioco)) || getGiocoCorrente_();
-    const idPulito = (gioco && gioco.id) ? gioco.id : idGioco;
-    const titoloGioco = (gioco && gioco.titolo) ? gioco.titolo : 'GIOCALTA';
-    const linkCondivisione = idPulito
-      ? window.getLinkSezioneGiocalta('gioco=' + encodeURIComponent(idPulito))
-      : window.getLinkSezioneGiocalta('catalogo');
-    const testo = 'Scopri "' + titoloGioco + '" su GIOCALTA';
-
-    window.apriPannelloSocialGiocalta(titoloGioco, testo + ' ' + linkCondivisione, linkCondivisione);
-  };
-
-
-  window.condividiPaginaGioco = function(idGioco, titoloGioco) {
-    window.condividiGiocoGiocalta(idGioco);
-  };
-
-  const origMostraDettaglio = window.mostraDettaglioGioco;
-  if (typeof origMostraDettaglio === 'function') {
-    window.mostraDettaglioGioco = function(idGioco, scrollInCima) {
-      origMostraDettaglio.apply(this, arguments);
-      if (idGioco) {
-        const nuovoHash = '#gioco=' + encodeURIComponent(idGioco);
-        if (window.location.hash !== nuovoHash) {
-          history.replaceState({ vista: 'dettaglio', giocoId: idGioco }, '', nuovoHash);
-        }
-      }
-    };
-  }
-
-  function assicuraPulsanteCondividi_() {
-    const container = document.getElementById('dettaglioGiocoContainer');
-    if (!container) return;
-    const blocchi = container.querySelectorAll('.space-y-3.pt-5.border-t.border-slate-100');
-    const footerAzioni = blocchi[blocchi.length - 1];
-    if (!footerAzioni || footerAzioni.querySelector('[data-btn-condividi-giocalta="1"]')) return;
-
-    const gioco = getGiocoCorrente_();
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.setAttribute('data-btn-condividi-giocalta', '1');
-    btn.className = 'w-full bg-amber-50 hover:bg-amber-100 text-slate-800 border border-amber-200 font-bold py-3.5 px-4 flex items-center justify-center gap-2 text-sm transition-all';
-    btn.innerHTML = '📤 Condividi';
-    btn.onclick = function(ev) { window.condividiGiocoGiocalta(gioco.id, ev); };
-    footerAzioni.appendChild(btn);
-  }
-
-  const observer = new MutationObserver(assicuraPulsanteCondividi_);
-  document.addEventListener('DOMContentLoaded', function() {
-    assicuraPulsanteCondividi_();
-    const target = document.getElementById('dettaglioGiocoContainer') || document.body;
-    observer.observe(target, { childList: true, subtree: true });
-  });
-})();
-</script>
-  <script>
-(function adeguaLinguaggioAssociativoGiocalta_() {
-  document.title = 'GIOCALTA — Ludoteca e Prestito Giochi da Tavolo per i Soci | Caltagirone';
-
-  const sostituzioni = [
-    [/\bNoleggio Giochi da Tavolo\b/gi, 'Ludoteca e Prestito Giochi da Tavolo per i Soci'],
-    [/\bnoleggio giochi da tavolo\b/gi, 'prestito giochi da tavolo riservato ai soci'],
-    [/\bNoleggio\b/g, 'Prestito ludico'],
-    [/\bnoleggio\b/g, 'prestito ludico'],
-    [/\bClienti\b/g, 'Soci'],
-    [/\bclienti\b/g, 'soci'],
-    [/\bCliente\b/g, 'Socio'],
-    [/\bcliente\b/g, 'socio'],
-    [/\bArea Clienti\b/gi, 'Area Soci'],
-    [/\bNuovo Cliente\b/gi, 'Nuovo Socio']
-  ];
-
-  function aggiornaTestoNodo_(nodo) {
-    if (!nodo || nodo.nodeType !== Node.TEXT_NODE) return;
-    const padre = nodo.parentElement;
-    if (!padre) return;
-    const tag = padre.tagName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT') return;
-
-    let testo = nodo.nodeValue;
-    let modificato = false;
-    for (let i = 0; i < sostituzioni.length; i++) {
-      const nuovo = testo.replace(sostituzioni[i][0], sostituzioni[i][1]);
-      if (nuovo !== testo) {
-        testo = nuovo;
-        modificato = true;
-      }
-    }
-    if (modificato) {
-      nodo.nodeValue = testo;
-    }
-  }
-
-  function scansionaAlbero_(radice) {
-    if (!radice) return;
-    const walker = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT, null);
-    let corrente;
-    while ((corrente = walker.nextNode())) {
-      aggiornaTestoNodo_(corrente);
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    scansionaAlbero_(document.body);
-    const observer = new MutationObserver(function(mutazioni) {
-      mutazioni.forEach(function(m) {
-        m.addedNodes.forEach(function(n) {
-          if (n.nodeType === Node.TEXT_NODE) {
-            aggiornaTestoNodo_(n);
-          } else if (n.nodeType === Node.ELEMENT_NODE) {
-            scansionaAlbero_(n);
-          }
-        });
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-})();
-</script>
-<script>
-(function pulisciFiltroECollegaInformativeGiocalta_() {
-  const optExtra = document.querySelector('select option[value="1-2-ore-esatto"]');
-  if (optExtra) optExtra.remove();
 
   window.apriInformativaGiocalta = function(tipo) {
     const isCookie = tipo === 'cookie';
-    const titolo = isCookie ? 'Cookie Policy — GIOCALTA' : 'Privacy Policy — GIOCALTA';
+    const titolo = isCookie ? 'Cookie Policy — GIOCALTA' : 'Informativa Privacy (GDPR) — GIOCALTA';
     const testo = isCookie
-      ? 'GIOCALTA utilizza esclusivamente tecnologie tecniche e locali necessarie al funzionamento del catalogo, delle preferenze di navigazione e dei sondaggi della community, senza profilazione pubblicitaria invasiva. I link esterni (come WhatsApp, social network o servizi collegati) aprono piattaforme terze soggette alle rispettive informative.'
-      : 'GIOCALTA tratta i dati forniti dagli utenti e dai soci (es. richieste di prestito ludico, iscrizione, preferenze o partecipazione a sondaggi) unicamente per gestire le attività ludiche e associative a Caltagirone nel rispetto del Regolamento UE 2016/679 (GDPR). Non vengono ceduti dati a terzi per finalità commerciali.';
+      ? 'GIOCALTA utilizza esclusivamente archiviazione locale e strumenti tecnici necessari al funzionamento del catalogo, delle preferenze, della sessione e dei sondaggi della community, senza cookie di profilazione pubblicitaria. I link esterni (WhatsApp, social, mappe o tutorial) aprono piattaforme terze soggette alle relative informative.'
+      : `Titolare del trattamento: Associazione di Promozione Sociale GIOCALTA, Via San Domenico Savio, 95041 Caltagirone (CT) — Contatto: ${EMAIL_ASSOCIAZIONE}. Finalità e base giuridica: gestione delle richieste di iscrizione all'area soci e all'associazione, prestito ludico riservato ai soci, preferenze, sondaggi e comunicazioni operative (esecuzione di misure precontrattuali/associative e legittimo interesse, art. 6 GDPR). Conservazione: i dati vengono conservati per il tempo necessario alla gestione del rapporto associativo e del servizio richiesto, salvo obblighi di legge. Diritti dell'interessato: accesso, rettifica, cancellazione, limitazione, opposizione e reclamo al Garante Privacy scrivendo a ${EMAIL_ASSOCIAZIONE}.`;
 
     let modal = document.getElementById('giocaltaLegalModal');
     if (!modal) {
@@ -4623,10 +4350,10 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
     modal.innerHTML = `
       <div class="bg-white border border-amber-200 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 text-slate-800">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-          <h3 class="font-black text-base text-slate-900">${titolo}</h3>
+          <h3 class="font-black text-base text-slate-900">${esc_(titolo)}</h3>
           <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="text-slate-400 hover:text-slate-800 font-bold px-2 py-1">✕</button>
         </div>
-        <p class="text-sm leading-relaxed text-slate-600">${testo}</p>
+        <p class="text-sm leading-relaxed text-slate-600">${esc_(testo)}</p>
         <div class="pt-2 flex justify-end">
           <button type="button" onclick="document.getElementById('giocaltaLegalModal').remove()" class="bg-slate-900 hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-lg">Chiudi</button>
         </div>
@@ -4636,8 +4363,7 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
   };
 
   function agganciaLinkFooter_() {
-    const footers = document.querySelectorAll('footer');
-    const target = footers[footers.length - 1];
+    const target = document.querySelector('footer');
     if (!target || target.querySelector('[data-giocalta-legal-links="1"]')) return;
 
     const barra = document.createElement('div');
@@ -4651,64 +4377,6 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
     target.appendChild(barra);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', agganciaLinkFooter_);
-  } else {
-    agganciaLinkFooter_();
-  }
-})();
-</script>
-<script>
-(function collegaBarraRicercaSenzaAutofill_() {
-  function initSearchBox_() {
-    const box = document.getElementById('searchBoxVisibile');
-    const hiddenInput = document.getElementById('searchInput');
-    if (!box || !hiddenInput || box.dataset.collegato === '1') return;
-    box.dataset.collegato = '1';
-
-    box.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        box.blur();
-      }
-    });
-
-    box.addEventListener('input', function() {
-      const testo = (box.textContent || '').replace(/\n/g, ' ');
-      if (box.textContent !== testo) {
-        box.textContent = testo;
-      }
-      hiddenInput.value = testo;
-      hiddenInput.dispatchEvent(new Event('input', { bubbles: true }));
-      if (typeof filtraGiochi === 'function') filtraGiochi();
-      else if (typeof applicaFiltri === 'function') applicaFiltri();
-      else if (typeof renderCatalogo === 'function') renderCatalogo();
-    });
-
-    const origAzzera = window.azzeraFiltri;
-    if (typeof origAzzera === 'function') {
-      window.azzeraFiltri = function() {
-        box.textContent = '';
-        hiddenInput.value = '';
-        return origAzzera.apply(this, arguments);
-      };
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSearchBox_);
-  } else {
-    initSearchBox_();
-  }
-})();
-</script>
- <script>
-(function giocaltaPacchettoCompletoSociEPrivacy_() {
-  const EMAIL_ASSOCIAZIONE = 'info@giocalta.it'; // <-- Sostituisci con l'email ufficiale di GIOCALTA
-
-  // =========================================================================
-  // 1. AGGIUNGE AUTOMATICAMENTE "REGISTRATO" NEL FILTRO DEL PANNELLO STAFF
-  // =========================================================================
   function aggiornaSelectStaff_() {
     const sel = document.getElementById('staffFiltroStatoSocio');
     if (!sel) return;
@@ -4725,9 +4393,6 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
     }
   }
 
-  // =========================================================================
-  // 2. RILEVA LO STATO DEL SOCIO LOGGATO ("registrato" vs "attivo" / "in attesa")
-  // =========================================================================
   function rilevaStatoSocioAttuale_() {
     if (window.socioCorrenteGiocalta && typeof window.socioCorrenteGiocalta === 'object') {
       const stDiretto = String(window.socioCorrenteGiocalta.stato || window.socioCorrenteGiocalta.status || '').trim().toLowerCase();
@@ -4770,9 +4435,6 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
     return '';
   }
 
-  // =========================================================================
-  // 3. AGGIUNGE LA CASELLA OBBLIGATORIA PRIVACY NEL MODULO "REGISTRATI"
-  // =========================================================================
   function inserisciPrivacyInRegistrazione_() {
     const btnInviaReg = document.getElementById('btnInviaReg');
     const formReg = document.getElementById('formRegistrazione');
@@ -4804,9 +4466,6 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
     }, true);
   }
 
-  // =========================================================================
-  // 4. AGGIUNGE / AGGIORNA STATO ISCRIZIONE E MODULO NELL'AREA PERSONALE
-  // =========================================================================
   function aggiornaBoxStatoIscrizione_() {
     const areaPersonale = document.getElementById('boxAreaPersonale');
     const noleggiCont = document.getElementById('mieiNoleggiContainer');
@@ -4850,7 +4509,6 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
       `;
     }
 
-    // Crea la finestra modale con il foglio completo da compilare
     if (!document.getElementById('modalCompletaIscrizione')) {
       const modale = document.createElement('div');
       modale.id = 'modalCompletaIscrizione';
@@ -5015,8 +4673,8 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
     fb.innerHTML = `
       <p class="font-bold text-emerald-800">✅ Modulo pronto! Se sei su PC e usi la Webmail (es. Virgilio, Libero, Gmail):</p>
       <div class="bg-white p-2.5 border border-emerald-200 rounded text-[11px] space-y-1">
-        <p><strong>1. Invia a:</strong> <span class="font-mono select-all text-orange-700 font-bold">${EMAIL_ASSOCIAZIONE}</span></p>
-        <p><strong>2. Oggetto:</strong> <span class="select-all">${oggetto}</span></p>
+        <p><strong>1. Invia a:</strong> <span class="font-mono select-all text-orange-700 font-bold">${esc_(EMAIL_ASSOCIAZIONE)}</span></p>
+        <p><strong>2. Oggetto:</strong> <span class="select-all">${esc_(oggetto)}</span></p>
       </div>
       <button type="button" id="btnCopiaTestoDomanda" class="w-full bg-slate-900 hover:bg-slate-950 text-white font-bold py-2 px-3 rounded text-xs transition-colors">
         📋 Copia tutto il testo della domanda (poi incollalo nella tua email)
@@ -5040,6 +4698,7 @@ window.condividiGiocoGiocalta = function(idGioco, event) {
 
   function inizializzaTutto_() {
     window.aggiornaBoxStatoIscrizioneGiocalta = aggiornaBoxStatoIscrizione_;
+    agganciaLinkFooter_();
     aggiornaSelectStaff_();
     inserisciPrivacyInRegistrazione_();
     aggiornaBoxStatoIscrizione_();
