@@ -348,6 +348,18 @@
           <div id="listaTavoliPubblici" class="grid grid-cols-1 md:grid-cols-2 gap-4 px-2 md:px-0"></div>
         </div>
       </div>
+      <!-- 4.5 BACHECA TAVOLI APERTI & PRENOTAZIONI -->
+      <div id="sezioneTavoliGioco" class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2 md:px-0">
+          <div>
+            <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+              <span>🎲</span> Tavoli da Gioco & Prenotazioni
+            </h2>
+            <p class="text-xs text-slate-600 mt-0.5">Riservato ai soci registrati • I primi che aderiscono bloccano il posto</p>
+          </div>
+        </div>
+        <div id="listaTavoliPubblici" class="grid grid-cols-1 md:grid-cols-2 gap-4 px-2 md:px-0"></div>
+      </div>
       <!-- 5. SONDAGGI DELLA COMMUNITY (SOLO RISULTATI IN HOME) -->
   
       <div id="sondaggiContainerHome" class="bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
@@ -361,14 +373,21 @@
       </div>
 
     </div>
-<!-- BACHECA TAVOLI APERTI -->
-<section id="sezioneTavoliGioco" class="my-6">
-  <div class="flex items-center justify-between mb-3">
-    <h3 class="text-lg font-extrabold text-white">🎲 Tavoli Aperte & Prenotazioni</h3>
-    <span class="text-xs text-slate-400">I primi che aderiscono bloccano il posto</span>
-  </div>
-  <div id="listaTavoliPubblici" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-</section>
+<!-- 4.5 BACHECA TAVOLI APERTI & PRENOTAZIONI -->
+      <div id="sezioneTavoliGioco" class="relative overflow-hidden bg-white py-5 px-3 md:p-6 border-y md:border border-amber-200/60 shadow-sm space-y-4">
+        <div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="relative z-10 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-2 md:px-0">
+            <div>
+              <h2 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+                <span>🎲</span> Tavoli da Gioco & Prenotazioni
+              </h2>
+              <p class="text-xs text-slate-600 mt-0.5">Riservato ai soci registrati • I primi che aderiscono bloccano il posto</p>
+            </div>
+          </div>
+          <div id="listaTavoliPubblici" class="grid grid-cols-1 md:grid-cols-2 gap-4 px-2 md:px-0"></div>
+        </div>
+      </div>
     <!-- SEZIONE 1: CATALOGO -->
     <div id="viewCatalogo" class="hidden">
       <div id="loading" class="text-center py-16">
@@ -796,6 +815,7 @@
       <input id="tavoloDataOra" type="text" placeholder="Giorno e ora (es. Ven 18 Dic - ore 21:00)" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-orange-500">
       <input id="tavoloMaxPosti" type="number" min="2" max="20" value="5" placeholder="Max partecipanti" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-orange-500">
       <input id="tavoloNote" type="text" placeholder="Note opzionali (es. Tavolo 1 - Principianti)" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-orange-500">
+      <input id="tavoloSfondo" type="text" placeholder="URL Foto Sfondo card in Home (opzionale, es. https://...)" class="md:col-span-2 bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-orange-500">
     </div>
     <button type="button" onclick="creaTavoloGioco()" class="mt-3.5 w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition">
       + Pubblica Tavolo
@@ -4972,49 +4992,65 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTavoliPubblici();
   renderStaffTavoliLista();
 }); 
-   <script>
-  const STORAGE_TAVOLI_GIOCALTA = 'giocalta_tavoli_v1';
+  <script>
+  let TAVOLI_CACHE = [];
 
   function caricaTavoli() {
+    return TAVOLI_CACHE;
+  }
+
+  async function sincronizzaTavoliDaSheet() {
+    if (typeof APPS_SCRIPT_URL === 'undefined' || !APPS_SCRIPT_URL) return;
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_TAVOLI_GIOCALTA) || '[]');
+      const res = await fetch(APPS_SCRIPT_URL + '?action=getTavoli');
+      const json = await res.json();
+      if (json && Array.isArray(json.tavoli)) {
+        TAVOLI_CACHE = json.tavoli;
+        renderTavoliPubblici();
+        renderStaffTavoliLista();
+      }
     } catch (e) {
-      return [];
+      console.error('Errore caricamento tavoli:', e);
     }
   }
 
-  function salvaTavoli(lista) {
-    localStorage.setItem(STORAGE_TAVOLI_GIOCALTA, JSON.stringify(lista));
-    renderTavoliPubblici();
-    renderStaffTavoliLista();
-  }
-
-  function creaTavoloGioco() {
+  async function creaTavoloGioco() {
     const gioco = document.getElementById('tavoloGioco')?.value.trim();
     const dataOra = document.getElementById('tavoloDataOra')?.value.trim();
     const maxPosti = parseInt(document.getElementById('tavoloMaxPosti')?.value, 10) || 5;
     const note = document.getElementById('tavoloNote')?.value.trim() || '';
+    const sfondo = document.getElementById('tavoloSfondo')?.value.trim() || '';
 
     if (!gioco || !dataOra) {
       alert('Inserisci almeno il nome del gioco e il giorno/ora.');
       return;
     }
 
-    const tavoli = caricaTavoli();
-    tavoli.unshift({
-      id: 'tav_' + Date.now(),
-      gioco,
-      dataOra,
-      maxPosti: Math.max(2, maxPosti),
-      note,
-      iscritti: []
-    });
-
-    salvaTavoli(tavoli);
-
-    document.getElementById('tavoloGioco').value = '';
-    document.getElementById('tavoloDataOra').value = '';
-    document.getElementById('tavoloNote').value = '';
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'creaTavolo',
+          gioco,
+          dataOra,
+          maxPosti: Math.max(2, maxPosti),
+          note,
+          sfondo
+        })
+      });
+      const json = await res.json();
+      if (json && Array.isArray(json.tavoli)) {
+        TAVOLI_CACHE = json.tavoli;
+        renderTavoliPubblici();
+        renderStaffTavoliLista();
+      }
+      document.getElementById('tavoloGioco').value = '';
+      document.getElementById('tavoloDataOra').value = '';
+      document.getElementById('tavoloNote').value = '';
+      if (document.getElementById('tavoloSfondo')) document.getElementById('tavoloSfondo').value = '';
+    } catch (e) {
+      alert('Errore durante la creazione del tavolo.');
+    }
   }
 
   function getSocioLoggatoTavoli() {
@@ -5036,7 +5072,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return nomeCompleto || socio.email || 'Socio';
   }
 
-  function togglePrenotazioneTavolo(tavoloId) {
+  async function togglePrenotazioneTavolo(tavoloId) {
     const socio = getSocioLoggatoTavoli();
     if (!socio) {
       alert("⚠️ Solo i soci iscritti e loggati possono prenotarsi al tavolo. Accedi prima dall'Area Soci!");
@@ -5047,32 +5083,50 @@ document.addEventListener('DOMContentLoaded', () => {
     const nomeSocio = getIdentificativoSocio(socio);
     const emailSocio = (socio.email || '').trim().toLowerCase();
 
-    const tavoli = caricaTavoli();
-    const tavolo = tavoli.find(t => t.id === tavoloId);
-    if (!tavolo) return;
-
-    const idx = tavolo.iscritti.findIndex(item => {
-      if (typeof item === 'string') return item.toLowerCase() === nomeSocio.toLowerCase();
-      return (emailSocio && item.email === emailSocio) || item.nome.toLowerCase() === nomeSocio.toLowerCase();
-    });
-
-    if (idx !== -1) {
-      tavolo.iscritti.splice(idx, 1);
-    } else {
-      if (tavolo.iscritti.length >= tavolo.maxPosti) {
-        alert('Tavolo al completo! Controlla se ci sono altri tavoli disponibili.');
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'togglePrenotazioneTavolo',
+          tavoloId,
+          nome: nomeSocio,
+          email: emailSocio
+        })
+      });
+      const json = await res.json();
+      if (json && json.status === 'error') {
+        alert(json.message || 'Impossibile aggiornare la prenotazione.');
         return;
       }
-      tavolo.iscritti.push({ nome: nomeSocio, email: emailSocio });
+      if (json && Array.isArray(json.tavoli)) {
+        TAVOLI_CACHE = json.tavoli;
+        renderTavoliPubblici();
+        renderStaffTavoliLista();
+      }
+    } catch (e) {
+      alert('Errore di connessione durante la prenotazione.');
     }
-
-    salvaTavoli(tavoli);
   }
 
-  function eliminaTavoloStaff(tavoloId) {
+  async function eliminaTavoloStaff(tavoloId) {
     if (!confirm('Vuoi chiudere ed eliminare questo tavolo?')) return;
-    const tavoli = caricaTavoli().filter(t => t.id !== tavoloId);
-    salvaTavoli(tavoli);
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'eliminaTavolo',
+          tavoloId
+        })
+      });
+      const json = await res.json();
+      if (json && Array.isArray(json.tavoli)) {
+        TAVOLI_CACHE = json.tavoli;
+        renderTavoliPubblici();
+        renderStaffTavoliLista();
+      }
+    } catch (e) {
+      alert('Errore durante eliminazione tavolo.');
+    }
   }
 
   function renderTavoliPubblici() {
@@ -5106,9 +5160,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const elencoIscritti = occupati
         ? t.iscritti.map((item, i) => {
             const label = typeof item === 'string' ? item : item.nome;
-            return `<span class="inline-flex items-center bg-orange-50 border border-orange-200 text-slate-800 px-2.5 py-0.5 rounded text-xs font-semibold">${i + 1}. ${escapeHtml(label)}</span>`;
+            return `<span class="inline-flex items-center bg-orange-50/95 border border-orange-200 text-slate-800 px-2.5 py-0.5 rounded text-xs font-semibold">${i + 1}. ${escapeHtml(label)}</span>`;
           }).join(' ')
-        : '<span class="text-xs text-slate-400 italic">Nessun socio iscritto ancora — sii il primo!</span>';
+        : '<span class="text-xs text-slate-500 italic">Nessun socio iscritto ancora — sii il primo!</span>';
 
       let btnHtml = '';
       if (!socio) {
@@ -5121,9 +5175,15 @@ document.addEventListener('DOMContentLoaded', () => {
         btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${t.id}')" class="w-full py-2.5 rounded text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-sm transition">🙋 Prenota il mio posto</button>`;
       }
 
+      const sfondoUrl = t.sfondo ? (typeof pulisciUrlFoto === 'function' ? pulisciUrlFoto(t.sfondo) : t.sfondo) : '';
+      const bgLayer = sfondoUrl
+        ? `<div class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none" style="background-image: url('${escapeHtml(sfondoUrl)}');"></div>`
+        : '';
+
       return `
-        <div class="bg-white/95 border ${pieno ? 'border-slate-200' : 'border-amber-200'} rounded-lg p-4 flex flex-col justify-between gap-3 shadow-xs">
-          <div>
+        <div class="relative overflow-hidden bg-white border ${pieno ? 'border-slate-200' : 'border-amber-200'} rounded-lg p-4 flex flex-col justify-between gap-3 shadow-xs">
+          ${bgLayer}
+          <div class="relative z-10">
             <div class="flex items-start justify-between gap-2">
               <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(t.gioco)}</h4>
               ${badgeStato}
@@ -5131,11 +5191,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="text-xs text-orange-700 font-bold mt-1">📅 ${escapeHtml(t.dataOra)}</p>
             ${t.note ? `<p class="text-xs text-slate-600 mt-1">${escapeHtml(t.note)}</p>` : ''}
             <div class="mt-3">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Giocatori al tavolo (${occupati}/${t.maxPosti}):</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Giocatori al tavolo (${occupati}/${t.maxPosti}):</div>
               <div class="flex flex-wrap gap-1.5">${elencoIscritti}</div>
             </div>
           </div>
-          <div class="pt-2.5 border-t border-slate-100">${btnHtml}</div>
+          <div class="relative z-10 pt-2.5 border-t border-slate-200/80">${btnHtml}</div>
         </div>
       `;
     }).join('');
@@ -5157,7 +5217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : 'Nessun iscritto';
 
       return `
-        <div class="flex items-start justify-between gap-3 bg-amber-50/50 border border-amber-200 rounded-lg px-3.5 py-2.5 text-xs">
+        <div class="flex items-start justify-between gap-3 bg-amber-50/70 border border-amber-200 rounded-lg px-3.5 py-2.5 text-xs">
           <div>
             <div>
               <strong class="text-slate-900 text-sm">${escapeHtml(t.gioco)}</strong>
@@ -5174,8 +5234,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    renderTavoliPubblici();
-    renderStaffTavoliLista();
+    sincronizzaTavoliDaSheet();
   });
 </script>
 </script>
