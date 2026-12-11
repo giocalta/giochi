@@ -5188,21 +5188,6 @@ let TAVOLI_CACHE = [];
   document.addEventListener('DOMContentLoaded', () => {
     sincronizzaTavoliDaSheet();
   });
-      const json = await res.json();
-      if (json && Array.isArray(json.tavoli)) {
-        TAVOLI_CACHE = json.tavoli;
-        renderTavoliPubblici();
-        renderStaffTavoliLista();
-      }
-      document.getElementById('tavoloGioco').value = '';
-      document.getElementById('tavoloDataOra').value = '';
-      document.getElementById('tavoloNote').value = '';
-      if (document.getElementById('tavoloSfondo')) document.getElementById('tavoloSfondo').value = '';
-    } catch (e) {
-      alert('Errore durante la creazione del tavolo.');
-    }
-  }
-
   function getSocioLoggatoTavoli() {
     try {
       if (window.socioCorrenteGiocalta && (window.socioCorrenteGiocalta.email || window.socioCorrenteGiocalta.nome)) {
