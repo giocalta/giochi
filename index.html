@@ -5336,7 +5336,7 @@ let TAVOLI_CACHE = [];
     }).join('');
   }
 
-  function renderStaffTavoliLista() {
+ function renderStaffTavoliLista() {
     const box = document.getElementById('staffTavoliLista');
     if (!box) return;
     const tavoli = caricaTavoli();
@@ -5372,13 +5372,6 @@ let TAVOLI_CACHE = [];
     sincronizzaTavoliDaSheet();
   });
 </script>
-</script>
-  <script>
-  let TAVOLI_CACHE = [];
-
-  function caricaTavoli() {
-    return TAVOLI_CACHE;
-  }
 
   function convertiLinkDriveSfondo_(url) {
     const pulito = String(url || '').trim();
