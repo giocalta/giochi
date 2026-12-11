@@ -4772,6 +4772,183 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     obsArea.observe(areaPersonale, { attributes: true, attributeFilter: ['class'] });
   }
 })();
+  const STORAGE_TAVOLI_GIOCALTA = 'giocalta_tavoli_v1';
+
+function caricaTavoli() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_TAVOLI_GIOCALTA) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function salvaTavoli(lista) {
+  localStorage.setItem(STORAGE_TAVOLI_GIOCALTA, JSON.stringify(lista));
+  renderTavoliPubblici();
+  renderStaffTavoliLista();
+}
+
+function creaTavoloGioco() {
+  const gioco = document.getElementById('tavoloGioco')?.value.trim();
+  const dataOra = document.getElementById('tavoloDataOra')?.value.trim();
+  const maxPosti = parseInt(document.getElementById('tavoloMaxPosti')?.value, 10) || 5;
+  const note = document.getElementById('tavoloNote')?.value.trim() || '';
+
+  if (!gioco || !dataOra) {
+    alert('Inserisci almeno il nome del gioco e il giorno/ora.');
+    return;
+  }
+
+  const tavoli = caricaTavoli();
+  tavoli.unshift({
+    id: 'tav_' + Date.now(),
+    gioco,
+    dataOra,
+    maxPosti: Math.max(2, maxPosti),
+    note,
+    iscritti: []
+  });
+
+  salvaTavoli(tavoli);
+
+  document.getElementById('tavoloGioco').value = '';
+  document.getElementById('tavoloDataOra').value = '';
+  document.getElementById('tavoloNote').value = '';
+}
+
+function ottieniNomeGiocatore() {
+  if (typeof socioCorrente !== 'undefined' && socioCorrente && socioCorrente.nome) {
+    return (socioCorrente.nome + (socioCorrente.cognome ? ' ' + socioCorrente.cognome : '')).trim();
+  }
+  const salvato = localStorage.getItem('giocalta_nome_ospite') || '';
+  const inserito = prompt('Inserisci il tuo Nome e Cognome per prenotare il posto:', salvato);
+  if (!inserito || !inserito.trim()) return null;
+  localStorage.setItem('giocalta_nome_ospite', inserito.trim());
+  return inserito.trim();
+}
+
+function togglePrenotazioneTavolo(tavoloId) {
+  const nome = ottieniNomeGiocatore();
+  if (!nome) return;
+
+  const tavoli = caricaTavoli();
+  const tavolo = tavoli.find(t => t.id === tavoloId);
+  if (!tavolo) return;
+
+  const idx = tavolo.iscritti.findIndex(n => n.toLowerCase() === nome.toLowerCase());
+
+  if (idx !== -1) {
+    tavolo.iscritti.splice(idx, 1);
+  } else {
+    if (tavolo.iscritti.length >= tavolo.maxPosti) {
+      alert('Tavolo al completo! Controlla se ci sono altri tavoli aperti.');
+      return;
+    }
+    tavolo.iscritti.push(nome);
+  }
+
+  salvaTavoli(tavoli);
+}
+
+function eliminaTavoloStaff(tavoloId) {
+  if (!confirm('Vuoi chiudere ed eliminare questo tavolo?')) return;
+  const tavoli = caricaTavoli().filter(t => t.id !== tavoloId);
+  salvaTavoli(tavoli);
+}
+
+function renderTavoliPubblici() {
+  const box = document.getElementById('listaTavoliPubblici');
+  if (!box) return;
+  const tavoli = caricaTavoli();
+
+  if (!tavoli.length) {
+    box.innerHTML = '<div class="text-sm text-slate-400 col-span-full">Nessun tavolo aperto al momento.</div>';
+    return;
+  }
+
+  const nomeUtente = (typeof socioCorrente !== 'undefined' && socioCorrente?.nome)
+    ? (socioCorrente.nome + (socioCorrente.cognome ? ' ' + socioCorrente.cognome : '')).trim().toLowerCase()
+    : (localStorage.getItem('giocalta_nome_ospite') || '').trim().toLowerCase();
+
+  box.innerHTML = tavoli.map(t => {
+    const occupati = t.iscritti.length;
+    const liberi = Math.max(0, t.maxPosti - occupati);
+    const pieno = liberi === 0;
+    const giaIscritto = nomeUtente && t.iscritti.some(n => n.toLowerCase() === nomeUtente);
+
+    const badgeStato = pieno
+      ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">TAVOLO COMPLETO</span>'
+      : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">${liberi} posti liberi su ${t.maxPosti}</span>`;
+
+    const elencoIscritti = occupati
+      ? t.iscritti.map((n, i) => `<span class="inline-block bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-lg text-xs text-slate-200">${i + 1}. ${n}</span>`).join(' ')
+      : '<span class="text-xs text-slate-500 italic">Nessun iscritto ancora — sii il primo!</span>';
+
+    let btnHtml = '';
+    if (giaIscritto) {
+      btnHtml = `<button onclick="togglePrenotazioneTavolo('${t.id}')" class="w-full py-2 rounded-xl text-xs font-bold bg-slate-700 hover:bg-rose-600/80 text-white transition">✓ Sei iscritto (Annulla posto)</button>`;
+    } else if (pieno) {
+      btnHtml = `<button disabled class="w-full py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed">Posti esauriti</button>`;
+    } else {
+      btnHtml = `<button onclick="togglePrenotazioneTavolo('${t.id}')" class="w-full py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">🙋 Prenota il mio posto</button>`;
+    }
+
+    return `
+      <div class="bg-slate-900/90 border ${pieno ? 'border-slate-800' : 'border-amber-500/30'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="font-extrabold text-white text-base">${t.gioco}</h4>
+            ${badgeStato}
+          </div>
+          <p class="text-xs text-amber-300 font-semibold mt-1">📅 ${t.dataOra}</p>
+          ${t.note ? `<p class="text-xs text-slate-400 mt-1">${t.note}</p>` : ''}
+          <div class="mt-3">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Giocatori al tavolo (${occupati}/${t.maxPosti}):</div>
+            <div class="flex flex-wrap gap-1.5">${elencoIscritti}</div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-800">${btnHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderStaffTavoliLista() {
+  const box = document.getElementById('staffTavoliLista');
+  if (!box) return;
+  const tavoli = caricaTavoli();
+
+  if (!tavoli.length) {
+    box.innerHTML = '<div class="text-xs text-slate-400">Nessun tavolo creato al momento.</div>';
+    return;
+  }
+
+  box.innerHTML = tavoli.map(t => {
+    const nomi = t.iscritti.length
+      ? t.iscritti.map((n, i) => `${i + 1}. ${n}`).join(', ')
+      : 'Nessun iscritto';
+
+    return `
+      <div class="flex items-start justify-between gap-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs">
+        <div>
+          <div>
+            <strong class="text-white">${t.gioco}</strong>
+            <span class="text-slate-400">(${t.dataOra})</span>
+            <span class="ml-2 text-amber-400 font-bold">${t.iscritti.length}/${t.maxPosti}</span>
+          </div>
+          <div class="text-slate-300 mt-1">Iscritti: ${nomi}</div>
+          ${t.note ? `<div class="text-slate-500 mt-0.5">${t.note}</div>` : ''}
+        </div>
+        <button type="button" onclick="eliminaTavoloStaff('${t.id}')" class="text-rose-400 hover:text-rose-300 font-bold px-2 py-1 shrink-0">Elimina</button>
+      </div>
+    `;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTavoliPubblici();
+  renderStaffTavoliLista();
+}); 
 </script>
 </body>
 </html>
