@@ -5186,9 +5186,30 @@ let TAVOLI_CACHE = [];
     }).join('');
   }
 
+  function aggiornaVisibilitaSezioneTavoli_() {
+    const sec = document.getElementById('sezioneTavoliGioco');
+    const home = document.getElementById('viewHome');
+    if (!sec) return;
+
+    const hashStaff = window.location.hash && window.location.hash.toLowerCase().includes('staff');
+    const homeNascosta = home && (home.classList.contains('hidden') || window.getComputedStyle(home).display === 'none');
+
+    if (hashStaff || homeNascosta) {
+      sec.classList.add('hidden');
+      sec.style.display = 'none';
+    } else {
+      sec.classList.remove('hidden');
+      sec.style.display = '';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     sincronizzaTavoliDaSheet();
+    aggiornaVisibilitaSezioneTavoli_();
+    setInterval(aggiornaVisibilitaSezioneTavoli_, 300);
   });
+
+  window.addEventListener('hashchange', aggiornaVisibilitaSezioneTavoli_);;
   function getSocioLoggatoTavoli() {
     try {
       if (window.socioCorrenteGiocalta && (window.socioCorrenteGiocalta.email || window.socioCorrenteGiocalta.nome)) {
