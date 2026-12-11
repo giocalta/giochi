@@ -4844,7 +4844,100 @@ function ottieniNomeGiocatore() {
   localStorage.setItem('giocalta_nome_ospite', inserito.trim());
   return inserito.trim();
 }
+const prenotazioneInCorsoTavoli_ = new Set();
 
+  function getSocioLoggatoTavoli() {
+    try {
+      const candidati = [
+        window.socioCorrenteGiocalta,
+        window.utenteLoggato,
+        window.currentUser
+      ];
+
+      for (const c of candidati) {
+        if (c && typeof c === 'object') {
+          const email = String(c.email || c.mail || '').trim().toLowerCase();
+          const nome = String(c.nome || c.name || '').trim();
+          const idSocio = String(c.idSocio || c.id_socio || c.matricola || c.id || '').trim();
+          if (email || idSocio || nome) {
+            return {
+              ...c,
+              email,
+              nome,
+              cognome: String(c.cognome || c.surname || '').trim(),
+              idSocio
+            };
+          }
+        }
+      }
+
+      const chiaviStorage = [
+        'giocalta_socio_corrente',
+        'giocalta_utente_loggato',
+        'socio_loggato',
+        'utente_loggato'
+      ];
+
+      for (const chiave of chiaviStorage) {
+        const raw = localStorage.getItem(chiave);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          const email = String(parsed.email || parsed.mail || '').trim().toLowerCase();
+          const nome = String(parsed.nome || parsed.name || '').trim();
+          const idSocio = String(parsed.idSocio || parsed.id_socio || parsed.matricola || parsed.id || '').trim();
+          if (email || idSocio || nome) {
+            return {
+              ...parsed,
+              email,
+              nome,
+              cognome: String(parsed.cognome || parsed.surname || '').trim(),
+              idSocio
+            };
+          }
+        }
+      }
+
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getIdentificativoSocio(socio) {
+    if (!socio) return '';
+    const nomeCompleto = [socio.nome, socio.cognome].filter(Boolean).join(' ').trim();
+    return nomeCompleto || socio.idSocio || socio.email || '';
+  }
+
+  function isSocioGiaIscrittoTavolo_(tavolo, socio) {
+    if (!tavolo || !Array.isArray(tavolo.iscritti) || !socio) return false;
+    const emailUtente = String(socio.email || '').trim().toLowerCase();
+    const idUtente = String(socio.idSocio || '').trim().toLowerCase();
+    const nomeUtente = getIdentificativoSocio(socio).trim().toLowerCase();
+
+    return tavolo.iscritti.some(item => {
+      if (typeof item === 'string') {
+        const label = item.trim().toLowerCase();
+        return Boolean(
+          (emailUtente && label === emailUtente) ||
+          (idUtente && label === idUtente) ||
+          (nomeUtente && label === nomeUtente)
+        );
+      }
+      if (item && typeof item === 'object') {
+        const itemEmail = String(item.email || item.mail || '').trim().toLowerCase();
+        const itemId = String(item.idSocio || item.id_socio || item.id || '').trim().toLowerCase();
+        const itemNome = String(item.nome || [item.nome, item.cognome].filter(Boolean).join(' ') || '').trim().toLowerCase();
+        return Boolean(
+          (emailUtente && itemEmail && itemEmail === emailUtente) ||
+          (idUtente && itemId && itemId === idUtente) ||
+          (nomeUtente && itemNome && itemNome === nomeUtente)
+        );
+      }
+      return false;
+    });
+  }
 function togglePrenotazioneTavolo(tavoloId) {
   const nome = ottieniNomeGiocatore();
   if (!nome) return;
