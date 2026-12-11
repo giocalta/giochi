@@ -5121,7 +5121,7 @@ function renderTavoliPubblici() {
         btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${t.id}')" class="w-full py-2.5 rounded text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-sm transition">🙋 Prenota il mio posto</button>`;
       }
 
-      const sfondoUrl = convertiLinkDriveSfondo_(t.sfondo);
+    const sfondoUrl = convertiLinkDriveSfondo_(t.sfondo);
       const sfondoSicuro = /^https?:\/\//i.test(sfondoUrl) ? sfondoUrl.replace(/'/g, '%27').replace(/"/g, '%22') : '';
       const bgLayer = sfondoSicuro
         ? `<div class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none" style="background-image: url('${sfondoSicuro}');"></div>`
