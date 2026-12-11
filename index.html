@@ -4999,7 +4999,7 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     }
   }
 
-  function renderTavoliPubblici() {
+ function renderTavoliPubblici() {
     const box = document.getElementById('listaTavoliPubblici');
     if (!box) return;
 
@@ -5096,49 +5096,6 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
 
     box.innerHTML = formSocioHtml + cardsHtml;
   }
-
-  function renderStaffTavoliLista() {
-    const box = document.getElementById('staffTavoliLista');
-    if (!box) return;
-    const tavoli = caricaTavoli();
-
-    if (!tavoli.length) {
-      box.innerHTML = '<div class="text-xs text-slate-400 italic">Nessun tavolo presente.</div>';
-      return;
-    }
-
-    box.innerHTML = tavoli.map(t => {
-      const iscritti = Array.isArray(t.iscritti) ? t.iscritti : [];
-      const nomi = iscritti.length
-        ? iscritti.map((item, i) => `${i + 1}. ${typeof item === 'string' ? item : (item && item.nome) || 'Socio'}`).join(', ')
-        : 'Nessun iscritto';
-      const isAttesa = String(t.stato || '').toLowerCase() === 'in_attesa';
-      const badgeStato = isAttesa
-        ? '<span class="ml-2 px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-black text-[10px]">IN ATTESA CONFERMA</span>'
-        : '<span class="ml-2 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">APPROVATO</span>';
-
-      return `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2.5 text-xs">
-          <div>
-            <div>
-              <strong class="text-slate-900 text-sm">${escapeHtml(t.gioco)}</strong>
-              <span class="text-slate-600 ml-1">(${escapeHtml(t.dataOra)})</span>
-              <span class="ml-2 px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-bold">${iscritti.length}/${Number(t.maxPosti) || 5}</span>
-              ${badgeStato}
-            </div>
-            <div class="text-slate-700 mt-1">📍 <strong>${escapeHtml(t.luogo || 'In sede GIOCALTA')}</strong> • Proposto da: <strong>${escapeHtml(t.propostoDa || 'Staff')}</strong></div>
-            <div class="text-slate-700 mt-0.5"><strong>Iscritti:</strong> ${escapeHtml(nomi)}</div>
-            ${t.note ? `<div class="text-slate-500 mt-0.5">${escapeHtml(t.note)}</div>` : ''}
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${isAttesa ? `<button type="button" onclick="approvaTavoloStaff('${escapeHtml(t.id)}', 'approvato')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded font-bold px-2.5 py-1 transition">Approva</button>` : ''}
-            <button type="button" onclick="eliminaTavoloStaff('${escapeHtml(t.id)}')" class="text-rose-600 hover:bg-rose-50 border border-rose-200 rounded font-bold px-2.5 py-1 transition">Elimina</button>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
   document.addEventListener('DOMContentLoaded', function() {
     sincronizzaTavoliDaSheet();
   });
