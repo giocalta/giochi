@@ -4785,12 +4785,14 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     inizializzaTutto_();
   }
 
-  const areaPersonale = document.getElementById('boxAreaPersonale');
+ const areaPersonale = document.getElementById('boxAreaPersonale');
   if (areaPersonale) {
     const obsArea = new MutationObserver(aggiornaBoxStatoIscrizione_);
     obsArea.observe(areaPersonale, { attributes: true, attributeFilter: ['class'] });
   }
 })();
+</script>
+
 <script>
   let TAVOLI_CACHE = [];
 
