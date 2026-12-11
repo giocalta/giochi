@@ -4938,7 +4938,52 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
       alert((res && res.message) || 'Errore durante l\'invio della proposta.');
     }
   }
+async function modificaTavoloStaff(tavoloId) {
+    if (!staffAuthenticated || !staffSessionPassword) {
+      alert('Devi accedere al Pannello Staff per modificare un tavolo.');
+      return;
+    }
+    const tavolo = caricaTavoli().find(item => String(item.id) === String(tavoloId));
+    if (!tavolo) return;
 
+    const nuovoGioco = prompt('Nome del gioco:', tavolo.gioco || '');
+    if (nuovoGioco === null) return;
+    const nuovaDataOra = prompt('Giorno e ora:', tavolo.dataOra || '');
+    if (nuovaDataOra === null) return;
+    const nuovoLuogo = prompt('Luogo:', tavolo.luogo || 'In sede GIOCALTA');
+    if (nuovoLuogo === null) return;
+    const nuoviPostiRaw = prompt('Max partecipanti:', String(tavolo.maxPosti || 5));
+    if (nuoviPostiRaw === null) return;
+    const nuoveNote = prompt('Note (opzionali):', tavolo.note || '');
+    if (nuoveNote === null) return;
+    const nuovoSfondoRaw = prompt('URL Foto Sfondo (opzionale):', tavolo.sfondo || '');
+    if (nuovoSfondoRaw === null) return;
+
+    const res = await chiamaAppsScript({
+      action: 'modificaTavolo',
+      staffPassword: staffSessionPassword,
+      tavolo: {
+        id: tavolo.id,
+        gioco: nuovoGioco.trim() || tavolo.gioco,
+        dataOra: nuovaDataOra.trim() || tavolo.dataOra,
+        luogo: nuovoLuogo.trim() || 'In sede GIOCALTA',
+        maxPosti: Math.max(2, parseInt(nuoviPostiRaw, 10) || Number(tavolo.maxPosti) || 5),
+        note: nuoveNote.trim(),
+        sfondo: typeof convertiLinkSfondoTavolo_ === 'function'
+          ? convertiLinkSfondoTavolo_(nuovoSfondoRaw)
+          : nuovoSfondoRaw.trim()
+      }
+    });
+
+    if (res && res.status === 'success') {
+      if (typeof mostraFeedbackStaff === 'function') {
+        mostraFeedbackStaff('Tavolo aggiornato su Google Sheets.', 'ok');
+      }
+      await sincronizzaTavoliDaSheet();
+    } else {
+      alert((res && res.message) || 'Errore durante la modifica del tavolo.');
+    }
+  }
   async function approvaTavoloStaff(tavoloId, nuovoStato) {
     if (!staffAuthenticated || !staffSessionPassword) return;
     const res = await chiamaAppsScript({
@@ -5092,13 +5137,14 @@ function renderAreaSociProponiTavolo() {
         btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="w-full py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">🙋 Prenota il mio posto</button>`;
       }
 
-      const cardStyle = sfondoUrl
-        ? `style="background-image: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,251,235,0.86) 100%), url('${escapeHtml(sfondoUrl)}'); background-size: cover; background-position: center;"`
+     const imgSfondoHtml = sfondoUrl
+        ? `<img src="${escapeHtml(sfondoUrl)}" alt="${escapeHtml(t.gioco)}" class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none select-none" onerror="this.style.display='none'">`
         : '';
 
       return `
-        <div class="relative overflow-hidden bg-white/95 border ${pieno ? 'border-slate-200' : 'border-amber-300'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs" ${cardStyle}>
-          <div>
+        <div class="relative overflow-hidden bg-white/95 border ${pieno ? 'border-slate-200' : 'border-amber-300'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
+          ${imgSfondoHtml}
+          <div class="relative z-10">
             <div class="flex items-start justify-between gap-2">
               <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(t.gioco)}</h4>
               ${badgeStato}
@@ -5112,7 +5158,7 @@ function renderAreaSociProponiTavolo() {
               <div class="flex flex-wrap gap-1.5">${elencoIscritti}</div>
             </div>
           </div>
-          <div class="pt-2 border-t border-amber-200/70">${btnHtml}</div>
+          <div class="relative z-10 pt-2 border-t border-amber-200/70">${btnHtml}</div>
         </div>
       `;
     }).join('');
@@ -5151,7 +5197,8 @@ function renderAreaSociProponiTavolo() {
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${isAttesa ? `<button type="button" onclick="approvaTavoloStaff('${escapeHtml(t.id)}', 'approvato')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded font-bold px-2.5 py-1 transition">Approva</button>` : ''}
-              <button type="button" onclick="eliminaTavoloStaff('${escapeHtml(t.id)}')" class="text-rose-600 hover:bg-rose-50 border border-rose-200 rounded font-bold px-2.5 py-1 transition">Elimina</button>
+            <button type="button" onclick="modificaTavoloStaff('${escapeHtml(t.id)}')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded font-bold px-2.5 py-1 transition">Modifica</button>
+            <button type="button" onclick="eliminaTavoloStaff('${escapeHtml(t.id)}')" class="text-rose-600 hover:bg-rose-50 border border-rose-200 rounded font-bold px-2.5 py-1 transition">Elimina</button>
             </div>
           </div>
         `;
