@@ -4999,80 +4999,143 @@ let telefonoSocio = n.telefono || n.socioTelefono || n.cellulare || n.whatsapp |
     }
   }
 
- function renderTavoliPubblici() {
+function renderAreaSociProponiTavolo() {
+    const areaBox = document.getElementById('boxAreaPersonale');
+    if (!areaBox) return;
+
+    const socio = getSocioAttivoPerTavoli_();
+    let contenitore = document.getElementById('boxProponiTavoloSocioArea');
+
+    if (!socio) {
+      if (contenitore) contenitore.remove();
+      return;
+    }
+
+    if (!contenitore) {
+      contenitore = document.createElement('div');
+      contenitore.id = 'boxProponiTavoloSocioArea';
+      contenitore.className = 'mt-4 bg-amber-50/90 border border-amber-200 rounded-2xl p-4 space-y-3';
+      areaBox.appendChild(contenitore);
+    }
+
+    contenitore.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-slate-900">✋ Proponi un Tavolo come Socio</h3>
+        <span class="text-[11px] font-bold text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full">Richiede conferma Staff</span>
+      </div>
+      <form id="formProponiTavoloSocio" onsubmit="proponiTavoloSocio(event)" class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <input id="propTavoloGioco" type="text" required placeholder="Gioco (es. Wingspan)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
+          <input id="propTavoloDataOra" type="text" required placeholder="Data e ora (es. Sab 19 Dic ore 20:30)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
+          <input id="propTavoloLuogo" type="text" required placeholder="Luogo dell'evento (es. Sede / Locale)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
+          <input id="propTavoloMaxPosti" type="number" min="2" max="20" value="4" required placeholder="Max posti" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center text-xs">
+          <input id="propTavoloNote" type="text" placeholder="Note (opzionale)" class="sm:col-span-2 bg-white border border-amber-300 rounded-xl px-3 py-2">
+          <label class="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+            <input id="propTavoloIscrivimi" type="checkbox" checked class="accent-orange-600 rounded">
+            <span>Prenota subito il mio posto</span>
+          </label>
+        </div>
+        <button type="submit" class="bg-slate-900 hover:bg-slate-950 text-white font-bold text-xs px-4 py-2 rounded-xl transition">
+          Invia Proposta Tavolo
+        </button>
+      </form>
+    `;
+  }
+
+  function renderTavoliPubblici() {
     const box = document.getElementById('listaTavoliPubblici');
+    renderAreaSociProponiTavolo();
     if (!box) return;
 
     const socio = getSocioAttivoPerTavoli_();
     const tavoliVisibili = caricaTavoli().filter(t => String(t.stato || 'approvato').toLowerCase() === 'approvato');
 
-    const formSocioHtml = socio
-      ? `
-        <form id="formProponiTavoloSocio" onsubmit="proponiTavoloSocio(event)" class="col-span-full bg-amber-50/80 border border-amber-200 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-black text-slate-900">✋ Proponi un Tavolo come Socio</h3>
-            <span class="text-[11px] font-bold text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full">Richiede conferma Staff</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-            <input id="propTavoloGioco" type="text" required placeholder="Gioco (es. Wingspan)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
-            <input id="propTavoloDataOra" type="text" required placeholder="Data e ora (es. Sab 19 Dic ore 20:30)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
-            <input id="propTavoloLuogo" type="text" required placeholder="Luogo dell'evento (es. Sede / Locale)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
-            <input id="propTavoloMaxPosti" type="number" min="2" max="20" value="4" required placeholder="Max posti" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center text-xs">
-            <input id="propTavoloNote" type="text" placeholder="Note (opzionale)" class="sm:col-span-2 bg-white border border-amber-300 rounded-xl px-3 py-2">
-            <label class="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
-              <input id="propTavoloIscrivimi" type="checkbox" checked class="accent-orange-600 rounded">
-              <span>Prenota subito il mio posto</span>
-            </label>
-          </div>
-          <button type="submit" class="bg-slate-900 hover:bg-slate-950 text-white font-bold text-xs px-4 py-2 rounded-xl transition">
-            Invia Proposta Tavolo
-          </button>
-        </form>
-      `
-      : `
-        <div class="col-span-full bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs text-slate-700 flex items-center justify-between gap-2">
-          <span>Vuoi proporre un tavolo o prenotare un posto? Accedi alla tua Area Soci.</span>
-          <button type="button" onclick="cambiaSezione('registrazione')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-3 py-1.5 rounded-lg shrink-0">Area Soci</button>
-        </div>
-      `;
-
     if (!tavoliVisibili.length) {
-      box.innerHTML = formSocioHtml + '<div class="text-sm text-slate-500 col-span-full py-2">Nessun tavolo confermato al momento.</div>';
+      box.innerHTML = '<div class="col-span-full bg-amber-50/70 border border-amber-200 rounded-2xl p-4 text-sm text-slate-600">Nessun tavolo confermato al momento.</div>';
       return;
     }
 
-    const cardsHtml = tavoliVisibili.map(t => {
+    const righeHtml = tavoliVisibili.map(t => {
       const iscritti = Array.isArray(t.iscritti) ? t.iscritti : [];
       const occupati = iscritti.length;
       const maxPosti = Number(t.maxPosti) || 5;
       const liberi = Math.max(0, maxPosti - occupati);
       const pieno = liberi === 0;
       const giaIscritto = isSocioGiaIscritto_(iscritti, socio);
+      const sfondoUrl = typeof convertiLinkSfondoTavolo_ === 'function'
+        ? convertiLinkSfondoTavolo_(t.sfondo)
+        : String(t.sfondo || '').trim();
 
-      const badgeStato = pieno
-        ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">TAVOLO COMPLETO</span>'
-        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${liberi} posti liberi su ${maxPosti}</span>`;
+      const badgePosti = pieno
+        ? '<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">COMPLETO</span>'
+        : `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${liberi} liberi su ${maxPosti}</span>`;
 
       const elencoIscritti = occupati
         ? iscritti.map((item, i) => {
             const nomeMostrato = typeof item === 'string' ? item : (item && item.nome) || 'Socio';
             return `<span class="inline-block bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg text-xs text-slate-800 font-semibold">${i + 1}. ${escapeHtml(nomeMostrato)}</span>`;
           }).join(' ')
-        : '<span class="text-xs text-slate-400 italic">Nessun iscritto ancora — sii il primo!</span>';
+        : '<span class="text-xs text-slate-400 italic">Nessun iscritto ancora</span>';
 
-      let btnHtml = '';
+      let azioneHtml = '';
       if (!socio) {
-        btnHtml = `<button type="button" onclick="cambiaSezione('registrazione')" class="w-full py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-950 text-white transition">Accedi per prenotare il posto</button>`;
+        azioneHtml = `<button type="button" onclick="cambiaSezione('registrazione')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-950 text-white transition whitespace-nowrap">Accedi</button>`;
       } else if (giaIscritto) {
-        btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="w-full py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-rose-600 text-white transition">✓ Sei iscritto (Annulla posto)</button>`;
+        azioneHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-rose-600 text-white transition whitespace-nowrap">✓ Annulla posto</button>`;
       } else if (pieno) {
-        btnHtml = `<button type="button" disabled class="w-full py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed">Posti esauriti</button>`;
+        azioneHtml = `<button type="button" disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap">Esaurito</button>`;
       } else {
-        btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="w-full py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">🙋 Prenota il mio posto</button>`;
+        azioneHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition whitespace-nowrap">🙋 Prenota</button>`;
       }
 
+      const bgStyle = sfondoUrl
+        ? `style="background-image: linear-gradient(to right, rgba(255,255,255,0.92), rgba(255,251,235,0.88)), url('${escapeHtml(sfondoUrl)}'); background-size: cover; background-position: center;"`
+        : '';
+
+      return `
+        <tr class="relative border-t border-amber-100 hover:bg-amber-50/50 transition align-top" ${bgStyle}>
+          <td class="p-3.5">
+            <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(t.gioco)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Proposto da: <strong>${escapeHtml(t.propostoDa || 'Staff')}</strong></div>
+            ${t.note ? `<div class="text-xs text-slate-600 mt-1">${escapeHtml(t.note)}</div>` : ''}
+          </td>
+          <td class="p-3.5 text-xs">
+            <div class="font-bold text-orange-700">📅 ${escapeHtml(t.dataOra)}</div>
+            <div class="font-semibold text-slate-700 mt-1">📍 ${escapeHtml(t.luogo || 'In sede GIOCALTA')}</div>
+          </td>
+          <td class="p-3.5 text-xs">
+            <div class="mb-1.5">${badgePosti}</div>
+            <div class="flex flex-wrap gap-1">${elencoIscritti}</div>
+          </td>
+          <td class="p-3.5 text-right">
+            ${azioneHtml}
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="col-span-full bg-white/95 border border-amber-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-50/90 border-b border-amber-200 text-[11px] uppercase tracking-wider font-extrabold text-slate-900">
+                <th class="p-3.5">Gioco &amp; Note</th>
+                <th class="p-3.5">Quando &amp; Dove</th>
+                <th class="p-3.5">Posti &amp; Giocatori</th>
+                <th class="p-3.5 text-right">Partecipazione</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${righeHtml}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
       return `
         <div class="bg-white/95 border ${pieno ? 'border-slate-200' : 'border-amber-300'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
           <div>
