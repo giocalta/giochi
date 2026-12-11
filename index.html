@@ -4967,6 +4967,38 @@ function renderTavoliPubblici() {
       console.error('Errore caricamento tavoli:', e);
     }
   }
+  function renderStaffTavoliLista() {
+    const box = document.getElementById('staffTavoliLista');
+    if (!box) return;
+    const tavoli = typeof caricaTavoli === 'function' ? caricaTavoli() : (window.TAVOLI_CACHE || []);
+
+    if (!tavoli.length) {
+      box.innerHTML = '<div class="text-xs text-slate-400 italic">Nessun tavolo attivo al momento.</div>';
+      return;
+    }
+
+    box.innerHTML = tavoli.map(t => {
+      const iscritti = Array.isArray(t.iscritti) ? t.iscritti : [];
+      const nomi = iscritti.length
+        ? iscritti.map((item, i) => `${i + 1}. ${typeof item === 'string' ? item : item.nome}`).join(', ')
+        : 'Nessun iscritto';
+
+      return `
+        <div class="flex items-start justify-between gap-3 bg-amber-50/70 border border-amber-200 rounded-lg px-3.5 py-2.5 text-xs">
+          <div>
+            <div>
+              <strong class="text-slate-900 text-sm">${escapeHtml(t.gioco)}</strong>
+              <span class="text-slate-500 ml-1">(${escapeHtml(t.dataOra)})</span>
+              <span class="ml-2 px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-bold">${iscritti.length}/${t.maxPosti}</span>
+            </div>
+            <div class="text-slate-700 mt-1"><strong>Iscritti:</strong> ${escapeHtml(nomi)}</div>
+            ${t.note ? `<div class="text-slate-500 mt-0.5">${escapeHtml(t.note)}</div>` : ''}
+          </div>
+          <button type="button" onclick="eliminaTavoloStaff('${t.id}')" class="text-rose-600 hover:bg-rose-50 border border-rose-200 rounded font-bold px-2.5 py-1 shrink-0 transition">Elimina</button>
+        </div>
+      `;
+    }).join('');
+  }
 </script>
 
 </body>
