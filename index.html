@@ -4969,15 +4969,7 @@ function renderTavoliPubblici() {
   }
 </script>
   async function creaTavoloGioco() {
-    const gioco = document.getElementById('tavoloGioco')?.value.trim();
-    const dataOra = document.getElementById('tavoloDataOra')?.value.trim();
-    const maxPosti = parseInt(document.getElementById('tavoloMaxPosti')?.value, 10) || 5;
-    const note = document.getElementById('tavoloNote')?.value.trim() || '';
-    const sfondo = document.getElementById('tavoloSfondo')?.value.trim() || '';
-
-    if (!gioco || !dataOra) {
-      alert('Inserisci almeno il nome del gioco e il giorno/ora.');
-      return;
+    
     }
 
     try {
@@ -5218,3 +5210,5 @@ function renderTavoliPubblici() {
 </script>
 </body>
 </html>
+
+
