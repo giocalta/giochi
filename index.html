@@ -4937,20 +4937,7 @@ let TAVOLI_CACHE = [];
     return TAVOLI_CACHE;
   }
 
-  function convertiLinkDriveSfondo_(url) {
-    const pulito = String(url || '').trim();
-    if (!pulito) return '';
-    if (typeof pulisciUrlFoto === 'function') {
-      const res = pulisciUrlFoto(pulito);
-      if (res) return res;
-    }
-    const m1 = pulito.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-    if (m1 && m1[1]) return 'https://drive.google.com/uc?export=view&id=' + m1[1];
-    const m2 = pulito.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-    if (m2 && m2[1]) return 'https://drive.google.com/uc?export=view&id=' + m2[1];
-    return pulito;
-  }
-
+  </script>
 <script>
   let TAVOLI_CACHE = [];
 
@@ -4986,7 +4973,7 @@ let TAVOLI_CACHE = [];
       console.error('Errore caricamento tavoli:', e);
     }
   }
-
+</script>
   async function creaTavoloGioco() {
     const gioco = document.getElementById('tavoloGioco')?.value.trim();
     const dataOra = document.getElementById('tavoloDataOra')?.value.trim();
