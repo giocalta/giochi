@@ -777,30 +777,32 @@
           </div>
 
         </div>
-<!-- CREAZIONE E APPROVAZIONE TAVOLI DA GIOCO (STAFF) -->
-<div id="boxGestioneTavoliStaff" data-staff-sezione="tavoli" class="relative overflow-hidden bg-white border border-amber-200 rounded-2xl shadow-sm p-5 mt-4">
-  <div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&q=80');"></div>
-  <div class="relative z-10">
-    <div class="flex items-center justify-between mb-3">
-      <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-        <span>🎲</span> Crea o Approva Tavoli di Gioco
-      </h4>
-      <span class="text-xs font-semibold text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">Pubblicazione immediata Staff</span>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-      <input id="tavoloGioco" type="text" placeholder="Nome del gioco (es. Root, Ticket to Ride...)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
-      <input id="tavoloDataOra" type="datetime-local" aria-label="Giorno e ora del tavolo" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 font-semibold focus:outline-none focus:border-orange-500">
-      <input id="tavoloLuogo" type="text" placeholder="Luogo (es. Sede GIOCALTA Via San Domenico Savio)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
-      <input id="tavoloMaxPosti" type="number" min="2" max="20" value="5" placeholder="Max partecipanti" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
-      <input id="tavoloNote" type="text" placeholder="Note opzionali (es. Tavolo 1 - Principianti)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
-      <input id="tavoloSfondo" type="text" placeholder="URL Foto Sfondo card in Home (opzionale)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
-    </div>
-    <button type="button" onclick="creaTavoloGioco()" class="mt-3.5 w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 rounded-xl text-xs md:text-sm shadow-sm transition">
-      + Pubblica Tavolo
-    </button>
-    <div id="staffTavoliLista" class="mt-4 space-y-2.5"></div>
-  </div>
-</div>
+<!-- SCHEDA 5: TAVOLI -->
+        <div id="staffPanel-tavoli" class="hidden space-y-4">
+          <div id="boxGestioneTavoliStaff" data-staff-sezione="tavoli" class="relative overflow-hidden bg-white border border-amber-200 rounded-2xl shadow-sm p-5">
+            <div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>🎲</span> Crea o Approva Tavoli di Gioco
+                </h4>
+                <span class="text-xs font-semibold text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">Pubblicazione immediata Staff</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input id="tavoloGioco" type="text" placeholder="Nome del gioco (es. Root, Ticket to Ride...)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
+                <input id="tavoloDataOra" type="datetime-local" aria-label="Giorno e ora del tavolo" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 font-semibold focus:outline-none focus:border-orange-500">
+                <input id="tavoloLuogo" type="text" placeholder="Luogo (es. Sede GIOCALTA Via San Domenico Savio)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
+                <input id="tavoloMaxPosti" type="number" min="2" max="20" value="5" placeholder="Max partecipanti" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
+                <input id="tavoloNote" type="text" placeholder="Note opzionali (es. Tavolo 1 - Principianti)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
+                <input id="tavoloSfondo" type="text" placeholder="URL Foto Sfondo card in Home (opzionale)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
+              </div>
+              <button type="button" onclick="creaTavoloGioco()" class="mt-3.5 w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 rounded-xl text-xs md:text-sm shadow-sm transition">
+                + Pubblica Tavolo
+              </button>
+              <div id="staffTavoliLista" class="mt-4 space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
         <!-- SCHEDA 1: NOLEGGI -->
         <div id="staffPanel-noleggi" class="bg-white p-5 md:p-6 border border-amber-200/80 shadow-sm space-y-6">
           <div>
@@ -3347,25 +3349,39 @@ if (typeof verificaStatoSessioneSocio === 'function') {
       } catch (_) {}
     }
 
-    function cambiaSchedaStaff(scheda) {
-      if (staffAuthenticated && !verificaSessioneStaffAttiva()) {
-        aggiornaVistaStaff();
-        return;
-      }
-      toccaAttivitaStaff();
+ function cambiaSchedaStaff(scheda) {
+    if (staffAuthenticated && !verificaSessioneStaffAttiva()) {
+      aggiornaVistaStaff();
+      return;
+    }
+    toccaAttivitaStaff();
 
-      ['noleggi', 'soci', 'sondaggi-agenda', 'catalogo'].forEach(id => {
-        const tab = document.getElementById('staffTab-' + id);
-        const panel = document.getElementById('staffPanel-' + id);
-        if (tab) {
-          tab.className = id === scheda
-            ? "py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all"
-            : "py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all";
-        }
-        if (panel) {
-          panel.classList.toggle('hidden', id !== scheda);
-        }
-      });
+    ['noleggi', 'soci', 'sondaggi-agenda', 'catalogo', 'tavoli'].forEach(id => {
+      const tab = document.getElementById('staffTab-' + id);
+      const panel = document.getElementById('staffPanel-' + id);
+      if (tab) {
+        tab.className = id === scheda
+          ? "py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all"
+          : "py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all";
+      }
+      if (panel) {
+        panel.classList.toggle('hidden', id !== scheda);
+      }
+    });
+
+    if (scheda === 'sondaggi-agenda') {
+      if (typeof caricaSondaggi === 'function') caricaSondaggi();
+      if (typeof renderStaffSondaggiLista === 'function') renderStaffSondaggiLista();
+      if (typeof renderStaffAgendaLista === 'function') renderStaffAgendaLista();
+    }
+    if (scheda === 'catalogo' && typeof renderStaffGiochiLista === 'function') {
+      renderStaffGiochiLista();
+    }
+    if (scheda === 'tavoli') {
+      if (typeof renderStaffTavoliLista === 'function') renderStaffTavoliLista();
+      if (typeof sincronizzaTavoliDaSheet === 'function') sincronizzaTavoliDaSheet();
+    }
+  }
 
      if (scheda === 'sondaggi-agenda') {
         if (typeof caricaSondaggi === 'function') caricaSondaggi();
