@@ -3349,7 +3349,7 @@ if (typeof verificaStatoSessioneSocio === 'function') {
       } catch (_) {}
     }
 
- function cambiaSchedaStaff(scheda) {
+function cambiaSchedaStaff(scheda) {
     if (staffAuthenticated && !verificaSessioneStaffAttiva()) {
       aggiornaVistaStaff();
       return;
@@ -3383,49 +3383,39 @@ if (typeof verificaStatoSessioneSocio === 'function') {
     }
   }
 
-     if (scheda === 'sondaggi-agenda') {
-        if (typeof caricaSondaggi === 'function') caricaSondaggi();
-        if (typeof renderStaffSondaggiLista === 'function') renderStaffSondaggiLista();
-        if (typeof renderStaffAgendaLista === 'function') renderStaffAgendaLista();
-      }
-      if (scheda === 'catalogo' && typeof renderStaffGiochiLista === 'function') {
-        renderStaffGiochiLista();
-      }
-    }
+  function resetFormSondaggioStaff() {
+    const form = document.getElementById('formCreaSondaggio');
+    if (!form) return;
+    form.reset();
+    document.getElementById('sondaggioModificaId').value = '';
+    document.getElementById('titoloFormSondaggioStaff').textContent = 'Crea Nuovo Sondaggio';
+    document.getElementById('btnSalvaSondaggioStaff').textContent = 'Pubblica Sondaggio';
+  }
 
-    function resetFormSondaggioStaff() {
-      const form = document.getElementById('formCreaSondaggio');
-      if (!form) return;
-      form.reset();
-      document.getElementById('sondaggioModificaId').value = '';
-      document.getElementById('titoloFormSondaggioStaff').textContent = 'Crea Nuovo Sondaggio';
-      document.getElementById('btnSalvaSondaggioStaff').textContent = 'Pubblica Sondaggio';
-    }
+  function estraiTestiOpzioniSondaggio_(opzioni) {
+    if (!Array.isArray(opzioni)) return [];
+    return opzioni.map(o => (typeof o === 'string' ? o : (o && o.testo) || '')).filter(Boolean);
+  }
 
-    function estraiTestiOpzioniSondaggio_(opzioni) {
-      if (!Array.isArray(opzioni)) return [];
-      return opzioni.map(o => (typeof o === 'string' ? o : (o && o.testo) || '')).filter(Boolean);
-    }
+  function getListaSondaggiCompletaStaff_() {
+    const dalServer = Array.isArray(sondaggiData) ? sondaggiData : [];
+    const locali = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
+    const cancellati = locali.filter(x => x && x._cancellato).map(x => String(x.id));
+    const sostituiti = locali.filter(x => x && !x._cancellato);
 
-    function getListaSondaggiCompletaStaff_() {
-      const dalServer = Array.isArray(sondaggiData) ? sondaggiData : [];
-      const locali = leggiListaStaff_(STORAGE_SONDAGGI_STAFF);
-      const cancellati = locali.filter(x => x && x._cancellato).map(x => String(x.id));
-      const sostituiti = locali.filter(x => x && !x._cancellato);
-
-      const mappa = new Map();
-      dalServer.forEach((s, idx) => {
-        if (!s) return;
-        const idStr = String(s.id || ('sond_srv_' + idx));
-        if (cancellati.includes(idStr)) return;
-        mappa.set(idStr, {
-          id: idStr,
-          titolo: s.titolo || 'Sondaggio',
-          opzioni: estraiTestiOpzioniSondaggio_(s.opzioni),
-          sfondo: s.sfondo || '',
-          trasparenza: s.trasparenza || ''
-        });
+    const mappa = new Map();
+    dalServer.forEach((s, idx) => {
+      if (!s) return;
+      const idStr = String(s.id || ('sond_srv_' + idx));
+      if (cancellati.includes(idStr)) return;
+      mappa.set(idStr, {
+        id: idStr,
+        titolo: s.titolo || 'Sondaggio',
+        opzioni: estraiTestiOpzioniSondaggio_(s.opzioni),
+        sfondo: s.sfondo || '',
+        trasparenza: s.trasparenza || ''
       });
+    });
 
       sostituiti.forEach((s, idx) => {
         if (!s) return;
