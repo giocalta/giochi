@@ -5256,10 +5256,15 @@ function renderAreaSociProponiTavolo() {
       const liberi = Math.max(0, maxPosti - occupati);
       const pieno = liberi === 0;
       const giaIscritto = isSocioGiaIscritto_(iscritti, socio);
-     const rawSfondo = t.sfondo || t.Sfondo || t.immagine || t.foto || '';
-      const sfondoUrl = typeof convertiLinkSfondoTavolo_ === 'function'
-        ? convertiLinkSfondoTavolo_(rawSfondo)
-        : String(rawSfondo || '').trim();
+     const rawSfondo =
+        t.sfondo || t.Sfondo || t.sfondoUrl || t.immagine || t.foto || t.Foto || '';
+      let sfondoUrl = String(rawSfondo || '').trim();
+      if (sfondoUrl.includes('drive.google.com')) {
+        const m = sfondoUrl.match(/\/d\/([^\/]+)/) || sfondoUrl.match(/[?&]id=([^&]+)/);
+        if (m && m[1]) {
+          sfondoUrl = 'https://lh3.googleusercontent.com/d/' + m[1] + '=s900';
+        }
+      }
 
       const badgeStato = pieno
         ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">TAVOLO COMPLETO</span>'
