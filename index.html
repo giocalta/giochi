@@ -632,8 +632,8 @@
 
         <div id="staffGlobalFeedback" class="hidden text-xs font-bold p-3 rounded border"></div>
 
-       <!-- 4 SCHEDE OPERATIVE -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 border border-amber-200/80 shadow-sm">
+       <!-- 5 SCHEDE OPERATIVE -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-white p-2 border border-amber-200/80 shadow-sm">
           <button type="button" onclick="cambiaSchedaStaff('noleggi')" id="staffTab-noleggi" class="py-2.5 px-3 text-xs font-black rounded bg-orange-600 text-white shadow-xs transition-all">
             📦 Noleggi
           </button>
@@ -645,6 +645,9 @@
           </button>
           <button type="button" onclick="cambiaSchedaStaff('catalogo')" id="staffTab-catalogo" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
             🎲 Catalogo
+          </button>
+          <button type="button" onclick="cambiaSchedaStaff('tavoli')" id="staffTab-tavoli" class="py-2.5 px-3 text-xs font-bold rounded bg-slate-50 text-slate-700 hover:bg-amber-50 transition-all">
+            🎯 Tavoli
           </button>
         </div>
 
@@ -775,7 +778,7 @@
 
         </div>
 <!-- CREAZIONE E APPROVAZIONE TAVOLI DA GIOCO (STAFF) -->
-<div id="boxGestioneTavoliStaff" class="relative overflow-hidden bg-white border border-amber-200 rounded-2xl shadow-sm p-5 mt-4">
+<div id="boxGestioneTavoliStaff" data-staff-sezione="tavoli" class="relative overflow-hidden bg-white border border-amber-200 rounded-2xl shadow-sm p-5 mt-4">
   <div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&q=80');"></div>
   <div class="relative z-10">
     <div class="flex items-center justify-between mb-3">
@@ -786,7 +789,7 @@
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
       <input id="tavoloGioco" type="text" placeholder="Nome del gioco (es. Root, Ticket to Ride...)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
-      <input id="tavoloDataOra" type="text" placeholder="Giorno e ora (es. Ven 18 Dic - ore 21:00)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
+      <input id="tavoloDataOra" type="datetime-local" aria-label="Giorno e ora del tavolo" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 font-semibold focus:outline-none focus:border-orange-500">
       <input id="tavoloLuogo" type="text" placeholder="Luogo (es. Sede GIOCALTA Via San Domenico Savio)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
       <input id="tavoloMaxPosti" type="number" min="2" max="20" value="5" placeholder="Max partecipanti" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
       <input id="tavoloNote" type="text" placeholder="Note opzionali (es. Tavolo 1 - Principianti)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-800 focus:outline-none focus:border-orange-500">
@@ -5070,7 +5073,7 @@ function renderAreaSociProponiTavolo() {
       <form id="formProponiTavoloSocio" onsubmit="proponiTavoloSocio(event)" class="space-y-2.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
           <input id="propTavoloGioco" type="text" required placeholder="Gioco (es. Wingspan)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
-          <input id="propTavoloDataOra" type="text" required placeholder="Data e ora (es. Sab 19 Dic ore 20:30)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
+         <input id="propTavoloDataOra" type="datetime-local" required class="bg-white border border-amber-300 rounded-xl px-3 py-2 text-slate-800 font-semibold">
           <input id="propTavoloLuogo" type="text" required placeholder="Luogo dell'evento (es. Sede / Locale)" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
           <input id="propTavoloMaxPosti" type="number" min="2" max="20" value="4" required placeholder="Max posti" class="bg-white border border-amber-300 rounded-xl px-3 py-2">
         </div>
@@ -5138,36 +5141,48 @@ function renderAreaSociProponiTavolo() {
       }
 
 const haSfondo = Boolean(sfondoUrl);
-      const imgSfondoHtml = haSfondo
-        ? `
-          <img src="${escapeHtml(sfondoUrl)}" alt="${escapeHtml(t.gioco)}" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" onerror="this.remove();">
-          <div class="absolute inset-0 bg-white/70 pointer-events-none"></div>
-        `
-        : '';
+const fotoFinale = sfondoUrl || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80';
+      const dataFormattata = typeof formattaDataOraTavolo_ === 'function'
+        ? formattaDataOraTavolo_(t.dataOra)
+        : String(t.dataOra || '');
 
       return `
-        <div class="relative overflow-hidden ${haSfondo ? 'bg-amber-100/60' : 'bg-amber-50/90'} border ${pieno ? 'border-slate-300' : 'border-amber-400'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-sm">
-          ${imgSfondoHtml}
-          <div class="relative z-10">
-            <div class="flex items-start justify-between gap-2">
-              <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(t.gioco)}</h4>
-              ${badgeStato}
+        <div class="bg-white border ${pieno ? 'border-slate-200' : 'border-amber-200/80'} rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div>
+            <div class="relative h-40 w-full bg-amber-50 overflow-hidden border-b border-amber-200/60">
+              <img
+                src="${escapeHtml(fotoFinale)}"
+                alt="${escapeHtml(t.gioco)}"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80';">
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-slate-800 border border-amber-200 shadow-xs">
+                  Proposto da: <strong>${escapeHtml(t.propostoDa || 'Staff')}</strong>
+                </span>
+                ${badgeStato}
+              </div>
             </div>
-            <p class="text-xs text-orange-700 font-bold mt-1">📅 ${escapeHtml(t.dataOra)}</p>
-            <p class="text-xs text-slate-700 font-semibold mt-0.5">📍 ${escapeHtml(t.luogo || 'In sede GIOCALTA')}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">Proposto da: <strong>${escapeHtml(t.propostoDa || 'Staff')}</strong></p>
-            ${t.note ? `<p class="text-xs text-slate-600 mt-1">${escapeHtml(t.note)}</p>` : ''}
-            <div class="mt-3">
-              <div class="text-[11px] uppercase tracking-wider text-slate-600 font-bold mb-1.5">Giocatori al tavolo (${occupati}/${maxPosti}):</div>
-              <div class="flex flex-wrap gap-1.5">${elencoIscritti}</div>
+
+            <div class="p-4 space-y-2">
+              <h4 class="font-black text-slate-900 text-base leading-snug">${escapeHtml(t.gioco)}</h4>
+              <p class="text-xs text-orange-700 font-bold">📅 ${escapeHtml(dataFormattata)}</p>
+              <p class="text-xs text-slate-700 font-semibold">📍 ${escapeHtml(t.luogo || 'In sede GIOCALTA')}</p>
+              ${t.note ? `<p class="text-xs text-slate-600">${escapeHtml(t.note)}</p>` : ''}
+
+              <div class="pt-2">
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1.5">Giocatori al tavolo (${occupati}/${maxPosti}):</div>
+                <div class="flex flex-wrap gap-1.5">${elencoIscritti}</div>
+              </div>
             </div>
           </div>
-          <div class="relative z-10 pt-2 border-t border-amber-200/70">${btnHtml}</div>
+
+          <div class="px-4 py-3 bg-amber-50/50 border-t border-amber-200/60">
+            ${btnHtml}
+          </div>
         </div>
       `;
     }).join('');
   }
-
   if (typeof renderStaffTavoliLista !== 'function') {
     function renderStaffTavoliLista() {
       const box = document.getElementById('staffTavoliLista');
