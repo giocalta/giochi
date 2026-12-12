@@ -5265,26 +5265,26 @@ function renderAreaSociProponiTavolo() {
         }
       }
 
-      const badgeStato = pieno
-        ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">TAVOLO COMPLETO</span>'
-        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${liberi} posti liberi su ${maxPosti}</span>`;
+    const badgeStato = pieno
+        ? '<span class="px-2.5 py-0.5 rounded-none text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">TAVOLO COMPLETO</span>'
+        : `<span class="px-2.5 py-0.5 rounded-none text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${liberi} posti liberi su ${maxPosti}</span>`;
 
       const elencoIscritti = occupati
         ? iscritti.map((item, i) => {
             const nomeMostrato = typeof item === 'string' ? item : (item && item.nome) || 'Socio';
-            return `<span class="inline-block bg-white/90 border border-amber-200 px-2 py-0.5 rounded-lg text-xs text-slate-800 font-semibold">${i + 1}. ${escapeHtml(nomeMostrato)}</span>`;
+            return `<span class="inline-block bg-white/90 border border-amber-200 px-2 py-0.5 rounded-none text-xs text-slate-800 font-semibold">${i + 1}. ${escapeHtml(nomeMostrato)}</span>`;
           }).join(' ')
         : '<span class="text-xs text-slate-500 italic">Nessun iscritto ancora — sii il primo!</span>';
 
       let btnHtml = '';
       if (!socio) {
-        btnHtml = `<button type="button" onclick="cambiaSezione('registrazione')" class="w-full py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-950 text-white transition">Accedi per prenotare il posto</button>`;
+        btnHtml = `<button type="button" onclick="cambiaSezione('registrazione')" class="w-full py-2 rounded-none text-xs font-bold bg-slate-900 hover:bg-slate-950 text-white transition">Accedi per prenotare il posto</button>`;
       } else if (giaIscritto) {
-        btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="w-full py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-rose-600 text-white transition">✓ Sei iscritto (Annulla posto)</button>`;
+        btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="w-full py-2 rounded-none text-xs font-bold bg-slate-800 hover:bg-rose-600 text-white transition">✓ Sei iscritto (Annulla posto)</button>`;
       } else if (pieno) {
-        btnHtml = `<button type="button" disabled class="w-full py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed">Posti esauriti</button>`;
+        btnHtml = `<button type="button" disabled class="w-full py-2 rounded-none text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed">Posti esauriti</button>`;
       } else {
-        btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="w-full py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">🙋 Prenota il mio posto</button>`;
+        btnHtml = `<button type="button" onclick="togglePrenotazioneTavolo('${escapeHtml(t.id)}')" class="w-full py-2 rounded-none text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">🙋 Prenota il mio posto</button>`;
       }
 
 const sfondoValido = validaFotoTavolo_(sfondoUrl);
@@ -5303,13 +5303,12 @@ const sfondoValido = validaFotoTavolo_(sfondoUrl);
                 class="w-full h-full object-cover"
                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80';">
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-slate-800 border border-amber-200 shadow-xs">
+                <span class="px-2.5 py-1 rounded-none text-[11px] font-bold bg-white/95 text-slate-800 border border-amber-200 shadow-xs">
                   Proposto da: <strong>${escapeHtml(t.propostoDa || 'Staff')}</strong>
                 </span>
                 ${badgeStato}
               </div>
             </div>
-
             <div class="p-4 space-y-2">
               <h4 class="font-black text-slate-900 text-base leading-snug">${escapeHtml(t.gioco)}</h4>
               <p class="text-xs text-orange-700 font-bold">📅 ${escapeHtml(dataFormattata)}</p>
